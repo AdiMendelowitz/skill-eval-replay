@@ -1,0 +1,117 @@
+{
+ "draws_per_pair": 1000,
+ "header": {
+  "commit": "f04695a680612fb24db871c23a6756ba16b65f97",
+  "inputs": {
+   "csv_md5": "245ffcba4014024627bbbdccba378552"
+  },
+  "numpy": "2.5.5",
+  "prereg_md5": "000dfb47b2c8e3ad2d2f31e4ae1b1747",
+  "scipy": "1.18.1"
+ },
+ "pairs": 392,
+ "result": "match: input md5 as PREREG, 392 skill and setup pairs",
+ "rules": {
+  "any_difference|3": {
+   "agrees": 110914,
+   "draws": 392000,
+   "harms": 102172,
+   "helps": 114491,
+   "nothing": 105298,
+   "opposite": 105749,
+   "pairs_with_a_resolved_draw": 348,
+   "pairs_with_a_verdict": 288,
+   "unresolved": 70039,
+   "unresolved_share": "0.178671",
+   "verdict_rate": "0.638785",
+   "wrong_sign_share": "0.494652"
+  },
+  "any_difference|5": {
+   "agrees": 124320,
+   "draws": 392000,
+   "harms": 113687,
+   "helps": 128918,
+   "nothing": 51815,
+   "opposite": 118285,
+   "pairs_with_a_resolved_draw": 348,
+   "pairs_with_a_verdict": 288,
+   "unresolved": 97580,
+   "unresolved_share": "0.248929",
+   "verdict_rate": "0.752201",
+   "wrong_sign_share": "0.492776"
+  },
+  "dotnet|3": "cannot speak",
+  "dotnet|5": {
+   "agrees": 389,
+   "draws": 392000,
+   "harms": 0,
+   "helps": 488,
+   "nothing": 293932,
+   "opposite": 99,
+   "pairs_with_a_resolved_draw": 348,
+   "pairs_with_a_verdict": 15,
+   "unresolved": 97580,
+   "unresolved_share": "0.248929",
+   "verdict_rate": "0.001404",
+   "wrong_sign_share": "0.632716"
+  },
+  "harness|3": "cannot speak",
+  "harness|5": "cannot speak",
+  "nvidia|3": {
+   "agrees": 47771,
+   "draws": 392000,
+   "harms": 33119,
+   "helps": 51711,
+   "nothing": 237131,
+   "opposite": 37059,
+   "pairs_with_a_resolved_draw": 348,
+   "pairs_with_a_verdict": 199,
+   "unresolved": 70039,
+   "unresolved_share": "0.178671",
+   "verdict_rate": "0.246748",
+   "wrong_sign_share": "0.499733"
+  },
+  "nvidia|5": {
+   "agrees": 48414,
+   "draws": 392000,
+   "harms": 32179,
+   "helps": 52474,
+   "nothing": 209767,
+   "opposite": 36239,
+   "pairs_with_a_resolved_draw": 348,
+   "pairs_with_a_verdict": 166,
+   "unresolved": 97580,
+   "unresolved_share": "0.248929",
+   "verdict_rate": "0.254678",
+   "wrong_sign_share": "0.510218"
+  },
+  "paired_t|3": {
+   "agrees": 1235,
+   "draws": 392000,
+   "harms": 624,
+   "helps": 1657,
+   "nothing": 319680,
+   "opposite": 1046,
+   "pairs_with_a_resolved_draw": 348,
+   "pairs_with_a_verdict": 74,
+   "unresolved": 70039,
+   "unresolved_share": "0.178671",
+   "verdict_rate": "0.006584",
+   "wrong_sign_share": "0.624226"
+  },
+  "paired_t|5": {
+   "agrees": 1885,
+   "draws": 392000,
+   "harms": 660,
+   "helps": 1961,
+   "nothing": 291799,
+   "opposite": 736,
+   "pairs_with_a_resolved_draw": 348,
+   "pairs_with_a_verdict": 41,
+   "unresolved": 97580,
+   "unresolved_share": "0.248929",
+   "verdict_rate": "0.007549",
+   "wrong_sign_share": "0.687601"
+  }
+ }
+}

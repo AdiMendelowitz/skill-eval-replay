@@ -1,0 +1,26 @@
+# Recomputes the core table and compares it with the committed files. Only the commit named in the header may differ.
+name: replay
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # the results header names the last commit that touched the code
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.15
+      - run: uv run python -m scripts.replay_run --workers 4 --out out/ci/replay-core
+      - run: uv run python -m scripts.replay_check out/ci/replay-core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-${{ matrix.os }}
+          path: out/ci/

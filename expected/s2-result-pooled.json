@@ -1,0 +1,65 @@
+{
+ "B": 1999,
+ "M": 19999,
+ "cells": 2437,
+ "excluded_infrastructure": 1054,
+ "median_trials_per_arm": 3.0,
+ "negatives": {
+  "alpha": 0.05,
+  "null_95th": 3.0,
+  "null_mean": 1.4573728686434322,
+  "observed": 12,
+  "p_is_floor": true,
+  "p_one_sided": 5e-05
+ },
+ "primary": {
+  "bootstrap_defined": 1999,
+  "interval_95": [
+   1.0038138390545097,
+   1.5727327906370245
+  ],
+  "odds_ratio": 3.572567586279792,
+  "shared_log_odds": 1.27328454912573
+ },
+ "reproduction": {
+  "band": [
+   13,
+   19
+  ],
+  "negative_tasks": 15,
+  "paper_subset_cells": 607,
+  "paper_value": 16,
+  "reproduced": true
+ },
+ "rows": 19792,
+ "secondary": {
+  "mu_interval": [
+   0.4700000000000002,
+   0.8300000000000001
+  ],
+  "mu_mean": 0.6500898500814214,
+  "p_tau_above_0_25": 1.0000000000000002,
+  "prior": {
+   "mu_sd": 1.0,
+   "tau_half_normal_sd": 0.5
+  },
+  "tau_median": 0.77
+ },
+ "seed": 20261122,
+ "sensitivity": {
+  "mu_interval": [
+   0.4750000000000001,
+   0.835
+  ],
+  "mu_mean": 0.6546864420776102,
+  "p_tau_above_0_25": 0.9999999999999997,
+  "prior": {
+   "mu_sd": 2.5,
+   "tau_half_normal_sd": 1.0
+  },
+  "tau_median": 0.785
+ },
+ "setups": 50,
+ "tasks": 89,
+ "verdict": "REPRODUCED; MORE NEGATIVE TASKS THAN A SHARED EFFECT PRODUCES"
+}

@@ -1,0 +1,210 @@
+{
+ "rows": [
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 60.0,
+    "passed": false,
+    "ties": 0,
+    "wins": 3
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 40.0,
+    "passed": true,
+    "ties": 0,
+    "wins": 3
+   },
+   "n": 3,
+   "skill": "coverage-analysis"
+  },
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 30.0,
+    "passed": false,
+    "ties": 1,
+    "wins": 3
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 40.0,
+    "passed": true,
+    "ties": 0,
+    "wins": 4
+   },
+   "n": 4,
+   "skill": "find-untested-sources"
+  },
+  {
+   "A": {
+    "losses": 1,
+    "mean_pct": 40.0,
+    "passed": true,
+    "ties": 1,
+    "wins": 7
+   },
+   "B": {
+    "losses": 2,
+    "mean_pct": 33.3,
+    "passed": false,
+    "ties": 2,
+    "wins": 5
+   },
+   "n": 9,
+   "skill": "test-tagging"
+  },
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 20.0,
+    "passed": false,
+    "ties": 3,
+    "wins": 3
+   },
+   "B": {
+    "losses": 1,
+    "mean_pct": 26.7,
+    "passed": false,
+    "ties": 0,
+    "wins": 5
+   },
+   "n": 6,
+   "skill": "test-gap-analysis"
+  },
+  {
+   "A": {
+    "losses": 1,
+    "mean_pct": 0.0,
+    "passed": false,
+    "ties": 1,
+    "wins": 1
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 13.3,
+    "passed": false,
+    "ties": 2,
+    "wins": 1
+   },
+   "n": 3,
+   "skill": "code-testing-agent"
+  },
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 40.0,
+    "passed": true,
+    "ties": 0,
+    "wins": 8
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 30.0,
+    "passed": true,
+    "ties": 2,
+    "wins": 6
+   },
+   "n": 8,
+   "skill": "test-anti-patterns"
+  },
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 40.0,
+    "passed": true,
+    "ties": 0,
+    "wins": 6
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 33.3,
+    "passed": true,
+    "ties": 1,
+    "wins": 5
+   },
+   "n": 6,
+   "skill": "detect-static-dependencies"
+  },
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 33.3,
+    "passed": true,
+    "ties": 1,
+    "wins": 5
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 26.7,
+    "passed": true,
+    "ties": 2,
+    "wins": 4
+   },
+   "n": 6,
+   "skill": "test-smell-detection"
+  },
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 43.3,
+    "passed": true,
+    "ties": 1,
+    "wins": 5
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 43.3,
+    "passed": true,
+    "ties": 1,
+    "wins": 5
+   },
+   "n": 6,
+   "skill": "crap-score"
+  },
+  {
+   "A": {
+    "losses": 0,
+    "mean_pct": 44.0,
+    "passed": false,
+    "ties": 1,
+    "wins": 4
+   },
+   "B": {
+    "losses": 0,
+    "mean_pct": 44.0,
+    "passed": false,
+    "ties": 1,
+    "wins": 4
+   },
+   "n": 5,
+   "skill": "migrate-static-to-wrapper"
+  },
+  {
+   "A": {
+    "losses": 1,
+    "mean_pct": 26.7,
+    "passed": false,
+    "ties": 0,
+    "wins": 5
+   },
+   "B": {
+    "losses": 1,
+    "mean_pct": 26.7,
+    "passed": false,
+    "ties": 0,
+    "wins": 5
+   },
+   "n": 6,
+   "skill": "assertion-quality"
+  }
+ ],
+ "scores": [
+  1.0,
+  0.4,
+  0.0,
+  -0.4,
+  -1.0
+ ],
+ "url": "https://github.com/dotnet/skills/issues/952"
+}

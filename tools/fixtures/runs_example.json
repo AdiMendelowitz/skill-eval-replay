@@ -1,0 +1,802 @@
+[
+ {
+  "task": "task01",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.6239
+ },
+ {
+  "task": "task01",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.9286,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.6163,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.7343
+ },
+ {
+  "task": "task01",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.2993,
+  "exposed": false
+ },
+ {
+  "task": "task01",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.9542,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.7066
+ },
+ {
+  "task": "task01",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.9841,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.373,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.6285
+ },
+ {
+  "task": "task01",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.8328,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.7716,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.5753
+ },
+ {
+  "task": "task01",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 1.2183,
+  "exposed": true
+ },
+ {
+  "task": "task01",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.5469,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.8166
+ },
+ {
+  "task": "task02",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.7247,
+  "exposed": false
+ },
+ {
+  "task": "task02",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.6632,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.8363
+ },
+ {
+  "task": "task02",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.535,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 1.1801,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.7773
+ },
+ {
+  "task": "task02",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.8566,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.4791,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.7663
+ },
+ {
+  "task": "task02",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.3128,
+  "exposed": false
+ },
+ {
+  "task": "task02",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.469,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.6212
+ },
+ {
+  "task": "task02",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 2.103,
+  "exposed": true
+ },
+ {
+  "task": "task02",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.4139,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.3772
+ },
+ {
+  "task": "task03",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 1.4849,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.326,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.2988
+ },
+ {
+  "task": "task03",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.8432,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.5637,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.739
+ },
+ {
+  "task": "task03",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.5104,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.7328,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.062
+ },
+ {
+  "task": "task03",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.7229,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.6077,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.2958
+ },
+ {
+  "task": "task03",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.703,
+  "exposed": true
+ },
+ {
+  "task": "task03",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.9136,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.9809
+ },
+ {
+  "task": "task04",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.3652,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.3292,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.4079
+ },
+ {
+  "task": "task04",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.3413,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.4877,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.8135
+ },
+ {
+  "task": "task04",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.8869,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.3681,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "baseline",
+  "success": false,
+  "cost": 1.0866
+ },
+ {
+  "task": "task04",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.9045,
+  "exposed": false
+ },
+ {
+  "task": "task04",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.7383,
+  "exposed": true
+ },
+ {
+  "task": "task04",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.3175
+ },
+ {
+  "task": "task04",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.7764,
+  "exposed": false
+ },
+ {
+  "task": "task04",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.7113,
+  "exposed": true
+ },
+ {
+  "task": "task05",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.0966
+ },
+ {
+  "task": "task05",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 1.1543,
+  "exposed": true
+ },
+ {
+  "task": "task05",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.7024,
+  "exposed": true
+ },
+ {
+  "task": "task05",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.7107
+ },
+ {
+  "task": "task05",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.9807,
+  "exposed": false
+ },
+ {
+  "task": "task05",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.3775,
+  "exposed": true
+ },
+ {
+  "task": "task05",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.7117
+ },
+ {
+  "task": "task05",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.7932,
+  "exposed": true
+ },
+ {
+  "task": "task05",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 1.4289,
+  "exposed": true
+ },
+ {
+  "task": "task05",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.2595
+ },
+ {
+  "task": "task05",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.6628,
+  "exposed": false
+ },
+ {
+  "task": "task05",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 1.5628,
+  "exposed": true
+ },
+ {
+  "task": "task05",
+  "arm": "baseline",
+  "success": true,
+  "cost": 0.7215
+ },
+ {
+  "task": "task05",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.9869,
+  "exposed": false
+ },
+ {
+  "task": "task05",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.5825,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "baseline",
+  "success": false,
+  "cost": 1.1592
+ },
+ {
+  "task": "task06",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 1.2596,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 1.2883,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.9843
+ },
+ {
+  "task": "task06",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.822,
+  "exposed": false
+ },
+ {
+  "task": "task06",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.8404,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "baseline",
+  "success": false,
+  "cost": 2.2307
+ },
+ {
+  "task": "task06",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 1.5836,
+  "exposed": false
+ },
+ {
+  "task": "task06",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.9559,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.4799
+ },
+ {
+  "task": "task06",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.8613,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.6859,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "baseline",
+  "success": false,
+  "cost": 1.0947
+ },
+ {
+  "task": "task06",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 1.0696,
+  "exposed": true
+ },
+ {
+  "task": "task06",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.568,
+  "exposed": true
+ },
+ {
+  "task": "task07",
+  "arm": "baseline",
+  "success": false,
+  "cost": 1.0784
+ },
+ {
+  "task": "task07",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.6188,
+  "exposed": false
+ },
+ {
+  "task": "task07",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 1.0423,
+  "exposed": true
+ },
+ {
+  "task": "task07",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.1469
+ },
+ {
+  "task": "task07",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.4943,
+  "exposed": false
+ },
+ {
+  "task": "task07",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 1.2624,
+  "exposed": true
+ },
+ {
+  "task": "task07",
+  "arm": "baseline",
+  "success": false,
+  "cost": 1.3009
+ },
+ {
+  "task": "task07",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 1.6921,
+  "exposed": true
+ },
+ {
+  "task": "task07",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.8279,
+  "exposed": true
+ },
+ {
+  "task": "task07",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.9407
+ },
+ {
+  "task": "task07",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.7228,
+  "exposed": true
+ },
+ {
+  "task": "task07",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.8324,
+  "exposed": true
+ },
+ {
+  "task": "task07",
+  "arm": "baseline",
+  "success": false,
+  "cost": 1.6599
+ },
+ {
+  "task": "task07",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.5013,
+  "exposed": false
+ },
+ {
+  "task": "task07",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 1.5605,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.4775
+ },
+ {
+  "task": "task08",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.708,
+  "exposed": false
+ },
+ {
+  "task": "task08",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 0.7827,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.9627
+ },
+ {
+  "task": "task08",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 1.4014,
+  "exposed": false
+ },
+ {
+  "task": "task08",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.6782,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.5073
+ },
+ {
+  "task": "task08",
+  "arm": "with_skill",
+  "success": false,
+  "cost": 0.9669,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.5598,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "baseline",
+  "success": false,
+  "cost": 0.8172
+ },
+ {
+  "task": "task08",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.8646,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "forced_skill",
+  "success": true,
+  "cost": 1.4051,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "baseline",
+  "success": true,
+  "cost": 1.0928
+ },
+ {
+  "task": "task08",
+  "arm": "with_skill",
+  "success": true,
+  "cost": 0.7555,
+  "exposed": true
+ },
+ {
+  "task": "task08",
+  "arm": "forced_skill",
+  "success": false,
+  "cost": 0.5075,
+  "exposed": true
+ }
+]

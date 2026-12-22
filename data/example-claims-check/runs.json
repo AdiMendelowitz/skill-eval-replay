@@ -1,0 +1,428 @@
+[
+ {
+  "task": "T01",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.01746819
+ },
+ {
+  "task": "T01",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.01873975
+ },
+ {
+  "task": "T01",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.01529342
+ },
+ {
+  "task": "T01",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.0137309
+ },
+ {
+  "task": "T01",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.01217972
+ },
+ {
+  "task": "T01",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.00877012
+ },
+ {
+  "task": "T02",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.31545197999999997
+ },
+ {
+  "task": "T02",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.24197981000000002
+ },
+ {
+  "task": "T02",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.26262314
+ },
+ {
+  "task": "T02",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.27610054
+ },
+ {
+  "task": "T02",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.24893504
+ },
+ {
+  "task": "T03",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.042935829999999994
+ },
+ {
+  "task": "T03",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.04337671
+ },
+ {
+  "task": "T03",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.0416578
+ },
+ {
+  "task": "T03",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.027612630000000003
+ },
+ {
+  "task": "T03",
+  "arm": "plain",
+  "success": false,
+  "cost": 0.028470660000000002
+ },
+ {
+  "task": "T03",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.03339578
+ },
+ {
+  "task": "T04",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.053511630000000004
+ },
+ {
+  "task": "T04",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.03632264
+ },
+ {
+  "task": "T04",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.13003244
+ },
+ {
+  "task": "T04",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.024423030000000002
+ },
+ {
+  "task": "T04",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.03279594
+ },
+ {
+  "task": "T04",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.01961649
+ },
+ {
+  "task": "T05",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.015098770000000003
+ },
+ {
+  "task": "T05",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.013280820000000002
+ },
+ {
+  "task": "T05",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.01712546
+ },
+ {
+  "task": "T05",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.00920264
+ },
+ {
+  "task": "T05",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.009037729999999999
+ },
+ {
+  "task": "T05",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.00854645
+ },
+ {
+  "task": "T06",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.01615026
+ },
+ {
+  "task": "T06",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.01728995
+ },
+ {
+  "task": "T06",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.01502935
+ },
+ {
+  "task": "T06",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.012409469999999999
+ },
+ {
+  "task": "T06",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.013033779999999998
+ },
+ {
+  "task": "T06",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.010415569999999999
+ },
+ {
+  "task": "T07",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.30099105000000004
+ },
+ {
+  "task": "T07",
+  "arm": "claims_check",
+  "success": false,
+  "cost": 0.33084458
+ },
+ {
+  "task": "T07",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.38476200999999993
+ },
+ {
+  "task": "T07",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.2314849
+ },
+ {
+  "task": "T07",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.20780815
+ },
+ {
+  "task": "T07",
+  "arm": "plain",
+  "success": false,
+  "cost": 0.2237704
+ },
+ {
+  "task": "T08",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.027541909999999996
+ },
+ {
+  "task": "T08",
+  "arm": "claims_check",
+  "success": false,
+  "cost": 0.035841529999999996
+ },
+ {
+  "task": "T08",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.03113743
+ },
+ {
+  "task": "T08",
+  "arm": "plain",
+  "success": false,
+  "cost": 0.01704911
+ },
+ {
+  "task": "T08",
+  "arm": "plain",
+  "success": false,
+  "cost": 0.01770111
+ },
+ {
+  "task": "T08",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.01835811
+ },
+ {
+  "task": "T09",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.34761566
+ },
+ {
+  "task": "T09",
+  "arm": "claims_check",
+  "success": false,
+  "cost": 0.34729706000000005
+ },
+ {
+  "task": "T09",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.27742624000000005
+ },
+ {
+  "task": "T09",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.22181848999999998
+ },
+ {
+  "task": "T09",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.23661073999999999
+ },
+ {
+  "task": "T09",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.22259634
+ },
+ {
+  "task": "T10",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.02301061
+ },
+ {
+  "task": "T10",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.0282099
+ },
+ {
+  "task": "T10",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.03146463
+ },
+ {
+  "task": "T10",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.01609373
+ },
+ {
+  "task": "T10",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.0221801
+ },
+ {
+  "task": "T10",
+  "arm": "plain",
+  "success": false,
+  "cost": 0.019125370000000003
+ },
+ {
+  "task": "T11",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.03551206
+ },
+ {
+  "task": "T11",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.04505156
+ },
+ {
+  "task": "T11",
+  "arm": "claims_check",
+  "success": false,
+  "cost": 0.03132119
+ },
+ {
+  "task": "T11",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.02624787
+ },
+ {
+  "task": "T11",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.02444565
+ },
+ {
+  "task": "T11",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.02309757
+ },
+ {
+  "task": "T12",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.03727888
+ },
+ {
+  "task": "T12",
+  "arm": "claims_check",
+  "success": true,
+  "cost": 0.25221778
+ },
+ {
+  "task": "T12",
+  "arm": "claims_check",
+  "success": false,
+  "cost": 0.10742509
+ },
+ {
+  "task": "T12",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.028663740000000004
+ },
+ {
+  "task": "T12",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.02665829
+ },
+ {
+  "task": "T12",
+  "arm": "plain",
+  "success": true,
+  "cost": 0.02750159
+ }
+]

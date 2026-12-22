@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.12", "3.15"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python ${{ matrix.python }}
+      - run: uv run python tools/run_tests.py
+      - run: uv run python tools/test_s2_reanalysis.py
+      - run: uv run python tools/test_replay.py
+      - run: uv run python tools/test_study_scripts.py
+      - run: uv run python -m scripts.replay_gates
+      - run: uv run python -m scripts.s2_verify
+      - run: uv run python -m scripts.build_readme --check --public

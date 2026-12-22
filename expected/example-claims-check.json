@@ -1,0 +1,40 @@
+{
+  "itt": {
+    "arm": "claims_check",
+    "pass_rate": {
+      "defined": true,
+      "df": 11,
+      "interval": [
+        -0.15641720427320183,
+        0.15641720427320183
+      ],
+      "margin": 0.05,
+      "mean": 0.0,
+      "non_inferior": false,
+      "sd": 0.2461829819586655
+    },
+    "ratio": {
+      "B": 1999,
+      "B_defined": 1999,
+      "a": -0.03466699131895605,
+      "coverage_note": "measured coverage of the nominal 95 per cent interval was about 0.90 at T = 12 and 0.93 to 0.96 at 87 tasks (docs/METHOD.md, section 8); with fewer than 87 tasks read this interval as roughly 90 per cent",
+      "defined": true,
+      "interval": [
+        -0.021281632890620506,
+        0.7243004143518591
+      ],
+      "interval_defined": true,
+      "level": 0.95,
+      "ratio": 1.4459598245374066,
+      "ratio_interval": [
+        0.978943223132669,
+        2.063287148864305
+      ],
+      "seed": 20261216,
+      "tasks": 12,
+      "theta": 0.36877333948987967,
+      "z0": -0.07090704565871186
+    },
+    "versus": "plain"
+  }
+}

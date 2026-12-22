@@ -1,0 +1,1073 @@
+{
+ "full": {
+  "left_out": null,
+  "margins": {
+   "correct_3x3_minus_9x1": "0.033188",
+   "false_3x3_minus_9x1": "0.037312"
+  },
+  "rates": {
+   "correct 3x3": [
+    "0.216306",
+    "0.214349",
+    "0.218263"
+   ],
+   "correct 9x1": [
+    "0.183118",
+    "0.181279",
+    "0.184956"
+   ],
+   "false 3x3": [
+    "0.089094",
+    "0.087742",
+    "0.090447"
+   ],
+   "false 9x1": [
+    "0.051782",
+    "0.050729",
+    "0.052835"
+   ]
+  },
+  "recommend": "9x1",
+  "rule": 2,
+  "setups": 17,
+  "spread_dependent": false
+ },
+ "models": {
+  "differ": [],
+  "runs": [
+   {
+    "left_out": "anthropic-claude-haiku-4-5-20251001",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033156",
+     "false_3x3_minus_9x1": "0.038100"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216356",
+      "0.214339",
+      "0.218374"
+     ],
+     "correct 9x1": [
+      "0.183200",
+      "0.181305",
+      "0.185095"
+     ],
+     "false 3x3": [
+      "0.090700",
+      "0.089294",
+      "0.092106"
+     ],
+     "false 9x1": [
+      "0.052600",
+      "0.051507",
+      "0.053693"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "anthropic-claude-opus-4-5-20251101",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033175",
+     "false_3x3_minus_9x1": "0.037344"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216213",
+      "0.214196",
+      "0.218229"
+     ],
+     "correct 9x1": [
+      "0.183038",
+      "0.181143",
+      "0.184932"
+     ],
+     "false 3x3": [
+      "0.088906",
+      "0.087514",
+      "0.090299"
+     ],
+     "false 9x1": [
+      "0.051562",
+      "0.050479",
+      "0.052646"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "anthropic-claude-opus-4-6",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033488",
+     "false_3x3_minus_9x1": "0.037931"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216662",
+      "0.214644",
+      "0.218681"
+     ],
+     "correct 9x1": [
+      "0.183175",
+      "0.181280",
+      "0.185070"
+     ],
+     "false 3x3": [
+      "0.090038",
+      "0.088637",
+      "0.091438"
+     ],
+     "false 9x1": [
+      "0.052106",
+      "0.051018",
+      "0.053195"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "anthropic-claude-opus-4-7",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.031787",
+     "false_3x3_minus_9x1": "0.035233"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.215073",
+      "0.212994",
+      "0.217152"
+     ],
+     "correct 9x1": [
+      "0.183287",
+      "0.181329",
+      "0.185245"
+     ],
+     "false 3x3": [
+      "0.086133",
+      "0.084715",
+      "0.087552"
+     ],
+     "false 9x1": [
+      "0.050900",
+      "0.049788",
+      "0.052012"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 15,
+    "spread_dependent": true
+   },
+   {
+    "left_out": "anthropic-claude-sonnet-4-5-20250929",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033812",
+     "false_3x3_minus_9x1": "0.037463"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216631",
+      "0.214613",
+      "0.218650"
+     ],
+     "correct 9x1": [
+      "0.182819",
+      "0.180925",
+      "0.184713"
+     ],
+     "false 3x3": [
+      "0.089831",
+      "0.088432",
+      "0.091230"
+     ],
+     "false 9x1": [
+      "0.052369",
+      "0.051278",
+      "0.053460"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "gemini-3.5-flash",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033638",
+     "false_3x3_minus_9x1": "0.038350"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216538",
+      "0.214520",
+      "0.218555"
+     ],
+     "correct 9x1": [
+      "0.182900",
+      "0.181006",
+      "0.184794"
+     ],
+     "false 3x3": [
+      "0.090169",
+      "0.088767",
+      "0.091570"
+     ],
+     "false 9x1": [
+      "0.051819",
+      "0.050733",
+      "0.052904"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "glm-glm-5.1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033625",
+     "false_3x3_minus_9x1": "0.037631"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216700",
+      "0.214681",
+      "0.218719"
+     ],
+     "correct 9x1": [
+      "0.183075",
+      "0.181180",
+      "0.184970"
+     ],
+     "false 3x3": [
+      "0.089306",
+      "0.087911",
+      "0.090702"
+     ],
+     "false 9x1": [
+      "0.051675",
+      "0.050591",
+      "0.052759"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "google-gemini-3-flash-preview",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032906",
+     "false_3x3_minus_9x1": "0.036987"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216150",
+      "0.214133",
+      "0.218167"
+     ],
+     "correct 9x1": [
+      "0.183244",
+      "0.181348",
+      "0.185139"
+     ],
+     "false 3x3": [
+      "0.088400",
+      "0.087011",
+      "0.089789"
+     ],
+     "false 9x1": [
+      "0.051412",
+      "0.050331",
+      "0.052494"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "google-gemini-3-pro-preview",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033181",
+     "false_3x3_minus_9x1": "0.037031"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216019",
+      "0.214003",
+      "0.218035"
+     ],
+     "correct 9x1": [
+      "0.182837",
+      "0.180944",
+      "0.184731"
+     ],
+     "false 3x3": [
+      "0.088550",
+      "0.087160",
+      "0.089940"
+     ],
+     "false 9x1": [
+      "0.051519",
+      "0.050436",
+      "0.052601"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "google-gemini-3.1-pro",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032853",
+     "false_3x3_minus_9x1": "0.036447"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.215720",
+      "0.213639",
+      "0.217801"
+     ],
+     "correct 9x1": [
+      "0.182867",
+      "0.180911",
+      "0.184823"
+     ],
+     "false 3x3": [
+      "0.088080",
+      "0.086648",
+      "0.089512"
+     ],
+     "false 9x1": [
+      "0.051633",
+      "0.050514",
+      "0.052753"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 15,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "minimax-MiniMax-M3",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033850",
+     "false_3x3_minus_9x1": "0.037894"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.217150",
+      "0.215130",
+      "0.219170"
+     ],
+     "correct 9x1": [
+      "0.183300",
+      "0.181404",
+      "0.185196"
+     ],
+     "false 3x3": [
+      "0.089294",
+      "0.087898",
+      "0.090689"
+     ],
+     "false 9x1": [
+      "0.051400",
+      "0.050319",
+      "0.052481"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openai-gpt-5.2-codex",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032544",
+     "false_3x3_minus_9x1": "0.036600"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.215994",
+      "0.213978",
+      "0.218010"
+     ],
+     "correct 9x1": [
+      "0.183450",
+      "0.181554",
+      "0.185346"
+     ],
+     "false 3x3": [
+      "0.087806",
+      "0.086421",
+      "0.089191"
+     ],
+     "false 9x1": [
+      "0.051206",
+      "0.050127",
+      "0.052286"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openai-gpt-5.5",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033807",
+     "false_3x3_minus_9x1": "0.037573"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216933",
+      "0.214848",
+      "0.219019"
+     ],
+     "correct 9x1": [
+      "0.183127",
+      "0.181169",
+      "0.185084"
+     ],
+     "false 3x3": [
+      "0.090160",
+      "0.088713",
+      "0.091607"
+     ],
+     "false 9x1": [
+      "0.052587",
+      "0.051458",
+      "0.053716"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 15,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "xai-grok-4.3",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032744",
+     "false_3x3_minus_9x1": "0.037612"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216069",
+      "0.214052",
+      "0.218085"
+     ],
+     "correct 9x1": [
+      "0.183325",
+      "0.181429",
+      "0.185221"
+     ],
+     "false 3x3": [
+      "0.089762",
+      "0.088364",
+      "0.091161"
+     ],
+     "false 9x1": [
+      "0.052150",
+      "0.051061",
+      "0.053239"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   }
+  ],
+  "same": 14,
+  "total": 14
+ },
+ "recommend": "9x1",
+ "setups": {
+  "differ": [],
+  "runs": [
+   {
+    "left_out": "claude-code|anthropic-claude-haiku-4-5-20251001|paper-v1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033156",
+     "false_3x3_minus_9x1": "0.038100"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216356",
+      "0.214339",
+      "0.218374"
+     ],
+     "correct 9x1": [
+      "0.183200",
+      "0.181305",
+      "0.185095"
+     ],
+     "false 3x3": [
+      "0.090700",
+      "0.089294",
+      "0.092106"
+     ],
+     "false 9x1": [
+      "0.052600",
+      "0.051507",
+      "0.053693"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "claude-code|anthropic-claude-opus-4-5-20251101|paper-v1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033175",
+     "false_3x3_minus_9x1": "0.037344"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216213",
+      "0.214196",
+      "0.218229"
+     ],
+     "correct 9x1": [
+      "0.183038",
+      "0.181143",
+      "0.184932"
+     ],
+     "false 3x3": [
+      "0.088906",
+      "0.087514",
+      "0.090299"
+     ],
+     "false 9x1": [
+      "0.051562",
+      "0.050479",
+      "0.052646"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "claude-code|anthropic-claude-opus-4-6|paper-v1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033488",
+     "false_3x3_minus_9x1": "0.037931"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216662",
+      "0.214644",
+      "0.218681"
+     ],
+     "correct 9x1": [
+      "0.183175",
+      "0.181280",
+      "0.185070"
+     ],
+     "false 3x3": [
+      "0.090038",
+      "0.088637",
+      "0.091438"
+     ],
+     "false 9x1": [
+      "0.052106",
+      "0.051018",
+      "0.053195"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "claude-code|anthropic-claude-opus-4-7|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032737",
+     "false_3x3_minus_9x1": "0.035831"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.215750",
+      "0.213735",
+      "0.217765"
+     ],
+     "correct 9x1": [
+      "0.183013",
+      "0.181118",
+      "0.184907"
+     ],
+     "false 3x3": [
+      "0.087369",
+      "0.085987",
+      "0.088751"
+     ],
+     "false 9x1": [
+      "0.051537",
+      "0.050455",
+      "0.052620"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": true
+   },
+   {
+    "left_out": "claude-code|anthropic-claude-sonnet-4-5-20250929|paper-v1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033812",
+     "false_3x3_minus_9x1": "0.037463"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216631",
+      "0.214613",
+      "0.218650"
+     ],
+     "correct 9x1": [
+      "0.182819",
+      "0.180925",
+      "0.184713"
+     ],
+     "false 3x3": [
+      "0.089831",
+      "0.088432",
+      "0.091230"
+     ],
+     "false 9x1": [
+      "0.052369",
+      "0.051278",
+      "0.053460"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "codex|openai-gpt-5.2-codex|paper-v1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032544",
+     "false_3x3_minus_9x1": "0.036600"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.215994",
+      "0.213978",
+      "0.218010"
+     ],
+     "correct 9x1": [
+      "0.183450",
+      "0.181554",
+      "0.185346"
+     ],
+     "false 3x3": [
+      "0.087806",
+      "0.086421",
+      "0.089191"
+     ],
+     "false 9x1": [
+      "0.051206",
+      "0.050127",
+      "0.052286"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "codex|openai-gpt-5.5|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033425",
+     "false_3x3_minus_9x1": "0.037700"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216681",
+      "0.214663",
+      "0.218700"
+     ],
+     "correct 9x1": [
+      "0.183256",
+      "0.181361",
+      "0.185152"
+     ],
+     "false 3x3": [
+      "0.090231",
+      "0.088829",
+      "0.091633"
+     ],
+     "false 9x1": [
+      "0.052531",
+      "0.051439",
+      "0.053624"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "gemini-cli|google-gemini-3-flash-preview|paper-v1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032906",
+     "false_3x3_minus_9x1": "0.036987"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216150",
+      "0.214133",
+      "0.218167"
+     ],
+     "correct 9x1": [
+      "0.183244",
+      "0.181348",
+      "0.185139"
+     ],
+     "false 3x3": [
+      "0.088400",
+      "0.087011",
+      "0.089789"
+     ],
+     "false 9x1": [
+      "0.051412",
+      "0.050331",
+      "0.052494"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "gemini-cli|google-gemini-3-pro-preview|paper-v1",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033181",
+     "false_3x3_minus_9x1": "0.037031"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216019",
+      "0.214003",
+      "0.218035"
+     ],
+     "correct 9x1": [
+      "0.182837",
+      "0.180944",
+      "0.184731"
+     ],
+     "false 3x3": [
+      "0.088550",
+      "0.087160",
+      "0.089940"
+     ],
+     "false 9x1": [
+      "0.051519",
+      "0.050436",
+      "0.052601"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "gemini-cli|google-gemini-3.1-pro|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033075",
+     "false_3x3_minus_9x1": "0.036675"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216063",
+      "0.214046",
+      "0.218079"
+     ],
+     "correct 9x1": [
+      "0.182987",
+      "0.181093",
+      "0.184882"
+     ],
+     "false 3x3": [
+      "0.088369",
+      "0.086980",
+      "0.089758"
+     ],
+     "false 9x1": [
+      "0.051694",
+      "0.050609",
+      "0.052778"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openhands|anthropic-claude-opus-4-7|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032325",
+     "false_3x3_minus_9x1": "0.036844"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.215706",
+      "0.213691",
+      "0.217721"
+     ],
+     "correct 9x1": [
+      "0.183381",
+      "0.181485",
+      "0.185277"
+     ],
+     "false 3x3": [
+      "0.088044",
+      "0.086657",
+      "0.089430"
+     ],
+     "false 9x1": [
+      "0.051200",
+      "0.050120",
+      "0.052280"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openhands|gemini-3.5-flash|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033638",
+     "false_3x3_minus_9x1": "0.038350"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216538",
+      "0.214520",
+      "0.218555"
+     ],
+     "correct 9x1": [
+      "0.182900",
+      "0.181006",
+      "0.184794"
+     ],
+     "false 3x3": [
+      "0.090169",
+      "0.088767",
+      "0.091570"
+     ],
+     "false 9x1": [
+      "0.051819",
+      "0.050733",
+      "0.052904"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openhands|glm-glm-5.1|runner04-20260609",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033625",
+     "false_3x3_minus_9x1": "0.037631"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216700",
+      "0.214681",
+      "0.218719"
+     ],
+     "correct 9x1": [
+      "0.183075",
+      "0.181180",
+      "0.184970"
+     ],
+     "false 3x3": [
+      "0.089306",
+      "0.087911",
+      "0.090702"
+     ],
+     "false 9x1": [
+      "0.051675",
+      "0.050591",
+      "0.052759"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openhands|google-gemini-3.1-pro|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032988",
+     "false_3x3_minus_9x1": "0.037137"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216000",
+      "0.213984",
+      "0.218016"
+     ],
+     "correct 9x1": [
+      "0.183012",
+      "0.181118",
+      "0.184907"
+     ],
+     "false 3x3": [
+      "0.088869",
+      "0.087476",
+      "0.090261"
+     ],
+     "false 9x1": [
+      "0.051731",
+      "0.050647",
+      "0.052816"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openhands|minimax-MiniMax-M3|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033850",
+     "false_3x3_minus_9x1": "0.037894"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.217150",
+      "0.215130",
+      "0.219170"
+     ],
+     "correct 9x1": [
+      "0.183300",
+      "0.181404",
+      "0.185196"
+     ],
+     "false 3x3": [
+      "0.089294",
+      "0.087898",
+      "0.090689"
+     ],
+     "false 9x1": [
+      "0.051400",
+      "0.050319",
+      "0.052481"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openhands|openai-gpt-5.5|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.033531",
+     "false_3x3_minus_9x1": "0.037169"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216519",
+      "0.214501",
+      "0.218537"
+     ],
+     "correct 9x1": [
+      "0.182987",
+      "0.181093",
+      "0.184882"
+     ],
+     "false 3x3": [
+      "0.088956",
+      "0.087563",
+      "0.090349"
+     ],
+     "false 9x1": [
+      "0.051788",
+      "0.050702",
+      "0.052873"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   },
+   {
+    "left_out": "openhands|xai-grok-4.3|",
+    "margins": {
+     "correct_3x3_minus_9x1": "0.032744",
+     "false_3x3_minus_9x1": "0.037612"
+    },
+    "rates": {
+     "correct 3x3": [
+      "0.216069",
+      "0.214052",
+      "0.218085"
+     ],
+     "correct 9x1": [
+      "0.183325",
+      "0.181429",
+      "0.185221"
+     ],
+     "false 3x3": [
+      "0.089762",
+      "0.088364",
+      "0.091161"
+     ],
+     "false 9x1": [
+      "0.052150",
+      "0.051061",
+      "0.053239"
+     ]
+    },
+    "recommend": "9x1",
+    "rule": 2,
+    "setups": 16,
+    "spread_dependent": false
+   }
+  ],
+  "same": 17,
+  "total": 17
+ }
+}

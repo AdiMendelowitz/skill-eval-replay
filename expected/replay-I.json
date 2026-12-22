@@ -1,0 +1,436 @@
+{
+ "header": {
+  "commit": "f04695a680612fb24db871c23a6756ba16b65f97",
+  "inputs": {
+   "commit": "caeb74c060f5c9523d101abc926b5a309f85d693",
+   "logs_sha256": "306ff51dff39426ec88ab0e2197ac7b6834769b2bb25ca952683cdf1b793443b"
+  },
+  "numpy": "2.5.5",
+  "prereg_md5": "000dfb47b2c8e3ad2d2f31e4ae1b1747",
+  "scipy": "1.18.1"
+ },
+ "placebo_pairs": {
+  "comparisons": 10,
+  "cost_ratio_interval_excludes_1": 3,
+  "detail": [
+   {
+    "diff_interval_pp": [
+     "0.000000",
+     "30.000000"
+    ],
+    "diff_pp": "13.333333",
+    "pair": "placebo-cc-1 vs placebo-cc-2",
+    "ratio": "1.083178",
+    "ratio_interval": [
+     "1.003406",
+     "1.161193"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "0.000000",
+     "30.000000"
+    ],
+    "diff_pp": "13.333333",
+    "pair": "placebo-cc-1 vs placebo-cc-3",
+    "ratio": "0.988669",
+    "ratio_interval": [
+     "0.855911",
+     "1.163648"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "0.000000",
+     "30.000000"
+    ],
+    "diff_pp": "13.333333",
+    "pair": "placebo-cc-1 vs placebo-cc-4",
+    "ratio": "0.976882",
+    "ratio_interval": [
+     "0.874107",
+     "1.089906"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "3.333333",
+     "33.333333"
+    ],
+    "diff_pp": "16.666667",
+    "pair": "placebo-cc-1 vs placebo-cc-5",
+    "ratio": "0.952593",
+    "ratio_interval": [
+     "0.861458",
+     "1.048069"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "-10.000000",
+     "10.000000"
+    ],
+    "diff_pp": "0.000000",
+    "pair": "placebo-cc-2 vs placebo-cc-3",
+    "ratio": "0.912749",
+    "ratio_interval": [
+     "0.823116",
+     "1.035249"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "0.000000",
+     "0.000000"
+    ],
+    "diff_pp": "0.000000",
+    "pair": "placebo-cc-2 vs placebo-cc-4",
+    "ratio": "0.901866",
+    "ratio_interval": [
+     "0.842248",
+     "0.971983"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "-6.666667",
+     "13.333333"
+    ],
+    "diff_pp": "3.333333",
+    "pair": "placebo-cc-2 vs placebo-cc-5",
+    "ratio": "0.879443",
+    "ratio_interval": [
+     "0.812296",
+     "0.950811"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "-10.000000",
+     "10.000000"
+    ],
+    "diff_pp": "0.000000",
+    "pair": "placebo-cc-3 vs placebo-cc-4",
+    "ratio": "0.988078",
+    "ratio_interval": [
+     "0.923633",
+     "1.048404"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "0.000000",
+     "10.000000"
+    ],
+    "diff_pp": "3.333333",
+    "pair": "placebo-cc-3 vs placebo-cc-5",
+    "ratio": "0.963510",
+    "ratio_interval": [
+     "0.886616",
+     "1.037550"
+    ],
+    "tasks": 15
+   },
+   {
+    "diff_interval_pp": [
+     "-6.666667",
+     "13.333333"
+    ],
+    "diff_pp": "3.333333",
+    "pair": "placebo-cc-4 vs placebo-cc-5",
+    "ratio": "0.975136",
+    "ratio_interval": [
+     "0.931403",
+     "1.027857"
+    ],
+    "tasks": 15
+   }
+  ],
+  "pass_difference_interval_excludes_0": 1,
+  "placebo_arms": 5,
+  "rules_on_pass_or_fail": {
+   "agent_skill_eval": {
+    "cannot_speak": 10,
+    "harms": 0,
+    "helps": 0,
+    "nothing": 0
+   },
+   "any_difference": {
+    "cannot_speak": 0,
+    "harms": 0,
+    "helps": 7,
+    "nothing": 3
+   },
+   "dotnet": {
+    "cannot_speak": 0,
+    "harms": 0,
+    "helps": 0,
+    "nothing": 10
+   },
+   "evalstats": {
+    "cannot_speak": 0,
+    "errors": 0,
+    "harms": 0,
+    "helps": 1,
+    "nothing": 9
+   },
+   "harness": {
+    "cannot_speak": 0,
+    "harms": 0,
+    "helps": 0,
+    "nothing": 10
+   },
+   "nvidia": {
+    "cannot_speak": 0,
+    "harms": 0,
+    "helps": 4,
+    "nothing": 6
+   },
+   "paired_t": {
+    "cannot_speak": 0,
+    "harms": 0,
+    "helps": 0,
+    "nothing": 10
+   },
+   "skillcheck": {
+    "cannot_speak": 0,
+    "harms": 0,
+    "helps": 4,
+    "nothing": 6
+   },
+   "vally": {
+    "cannot_speak": 0,
+    "harms": 0,
+    "helps": 0,
+    "nothing": 10
+   }
+  }
+ },
+ "result": "match: superpowers cost ratio 0.980 [0.911, 1.060] against 0.98 [0.91, 1.06]",
+ "skills": {
+  "agent-skills": {
+   "interval": [
+    "0.896192",
+    "0.987174"
+   ],
+   "placebo": "placebo-cc-5",
+   "published_interval": [
+    "0.895588",
+    "0.987390"
+   ],
+   "published_ratio": "0.946616",
+   "ratio": "0.946616",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "0.946616",
+    "ratio_interval": [
+     "0.775029",
+     "1.054314"
+    ]
+   }
+  },
+  "caveman": {
+   "interval": [
+    "0.913535",
+    "1.053201"
+   ],
+   "placebo": "placebo-cc-5",
+   "published_interval": [
+    "0.912947",
+    "1.055886"
+   ],
+   "published_ratio": "0.985822",
+   "ratio": "0.985822",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "0.912798",
+    "ratio_interval": [
+     "0.726216",
+     "1.014901"
+    ]
+   }
+  },
+  "compound-engineering": {
+   "interval": [
+    "0.907399",
+    "1.225286"
+   ],
+   "placebo": "placebo-cc-3",
+   "published_interval": [
+    "0.907249",
+    "1.226747"
+   ],
+   "published_ratio": "1.042773",
+   "ratio": "1.042773",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "1.042773",
+    "ratio_interval": [
+     "0.937831",
+     "1.301962"
+    ]
+   }
+  },
+  "i-have-adhd": {
+   "interval": [
+    "0.863724",
+    "0.979026"
+   ],
+   "placebo": "placebo-cc-3",
+   "published_interval": [
+    "0.864385",
+    "0.981121"
+   ],
+   "published_ratio": "0.919115",
+   "ratio": "0.919115",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "0.919115",
+    "ratio_interval": [
+     "0.819867",
+     "1.051712"
+    ]
+   }
+  },
+  "karpathy": {
+   "interval": [
+    "0.933443",
+    "1.230356"
+   ],
+   "placebo": "placebo-cc-2",
+   "published_interval": [
+    "0.930413",
+    "1.231307"
+   ],
+   "published_ratio": "1.086364",
+   "ratio": "1.086364",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "1.129819",
+    "ratio_interval": [
+     "0.957907",
+     "1.342882"
+    ]
+   }
+  },
+  "mattpocock": {
+   "interval": [
+    "0.993764",
+    "1.116932"
+   ],
+   "placebo": "placebo-cc-2",
+   "published_interval": [
+    "0.993162",
+    "1.115594"
+   ],
+   "published_ratio": "1.051107",
+   "ratio": "1.051107",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "1.093152",
+    "ratio_interval": [
+     "1.016499",
+     "1.276743"
+    ]
+   }
+  },
+  "planning-with-files": {
+   "interval": [
+    "0.913569",
+    "1.193218"
+   ],
+   "placebo": "placebo-cc-1",
+   "published_interval": [
+    "0.914754",
+    "1.188002"
+   ],
+   "published_ratio": "1.045743",
+   "ratio": "1.045743",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "1.307179",
+    "ratio_interval": [
+     "1.086048",
+     "1.773576"
+    ]
+   }
+  },
+  "ponytail": {
+   "interval": [
+    "0.758721",
+    "0.975711"
+   ],
+   "placebo": "placebo-cc-4",
+   "published_interval": [
+    "0.758511",
+    "0.973531"
+   ],
+   "published_ratio": "0.876443",
+   "ratio": "0.876443",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "0.843982",
+    "ratio_interval": [
+     "0.694741",
+     "0.990319"
+    ]
+   }
+  },
+  "superpowers": {
+   "interval": [
+    "0.910775",
+    "1.060154"
+   ],
+   "placebo": "placebo-cc-3",
+   "published_interval": [
+    "0.911924",
+    "1.060718"
+   ],
+   "published_ratio": "0.980095",
+   "ratio": "0.980095",
+   "repository": {
+    "defined": true,
+    "interval_defined": true,
+    "ratio": "1.019299",
+    "ratio_interval": [
+     "0.933458",
+     "1.157641"
+    ]
+   }
+  }
+ },
+ "trials": {
+  "baseline": 30,
+  "placebo-cc-1": 30,
+  "placebo-cc-2": 30,
+  "placebo-cc-3": 30,
+  "placebo-cc-4": 30,
+  "placebo-cc-5": 30,
+  "skill-agent-skills": 30,
+  "skill-caveman": 30,
+  "skill-compound-engineering": 30,
+  "skill-i-have-adhd": 30,
+  "skill-karpathy": 30,
+  "skill-mattpocock": 30,
+  "skill-planning-with-files": 30,
+  "skill-ponytail": 30,
+  "skill-superpowers": 30
+ },
+ "trials_without_trajectory": 0
+}
