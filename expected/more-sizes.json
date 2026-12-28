@@ -1,0 +1,76 @@
+{
+ "header": {
+  "commit": "2dbbb9681a2099b4c368b10cdd8aa2ea2cc3f700",
+  "evals": 10000,
+  "input_md5": "25414de611eb222ca1ab5934b23981ac",
+  "numpy": "2.5.5",
+  "rules_md5": "3ea4504a6ffb07eff9e7eacd99ac579f",
+  "scipy": "1.18.1"
+ },
+ "rule": "skillcheck",
+ "sizes": {
+  "30x1|0.05": {
+   "harms": "0.005529",
+   "helps": "0.057476",
+   "left_out": 0,
+   "nothing": "0.936994",
+   "setups": 17
+  },
+  "30x1|0.15": {
+   "harms": "0.000229",
+   "helps": "0.270812",
+   "left_out": 0,
+   "nothing": "0.728959",
+   "setups": 17
+  },
+  "30x1|0.30": {
+   "harms": "0.000000",
+   "helps": "0.811059",
+   "left_out": 0,
+   "nothing": "0.188941",
+   "setups": 17
+  },
+  "30x3|0.05": {
+   "harms": "0.003788",
+   "helps": "0.136129",
+   "left_out": 0,
+   "nothing": "0.860082",
+   "setups": 17
+  },
+  "30x3|0.15": {
+   "harms": "0.000012",
+   "helps": "0.683306",
+   "left_out": 0,
+   "nothing": "0.316682",
+   "setups": 17
+  },
+  "30x3|0.30": {
+   "harms": "0.000000",
+   "helps": "0.997806",
+   "left_out": 0,
+   "nothing": "0.002194",
+   "setups": 17
+  },
+  "40x1|0.05": {
+   "harms": "0.003741",
+   "helps": "0.064988",
+   "left_out": 0,
+   "nothing": "0.931271",
+   "setups": 17
+  },
+  "40x1|0.15": {
+   "harms": "0.000053",
+   "helps": "0.353765",
+   "left_out": 0,
+   "nothing": "0.646182",
+   "setups": 17
+  },
+  "40x1|0.30": {
+   "harms": "0.000000",
+   "helps": "0.918518",
+   "left_out": 0,
+   "nothing": "0.081482",
+   "setups": 17
+  }
+ }
+}

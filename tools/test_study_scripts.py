@@ -15,7 +15,8 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts import build_chart, build_figures, build_readme, plan, replay_check
+from scripts import second_dataset          # first: it sets one BLAS thread before numpy loads
+from scripts import build_chart, build_figures, build_readme, plan, replay_check, second_fetch, swapped_folders
 
 
 class ReplayCheck(unittest.TestCase):
@@ -179,7 +180,7 @@ class Pictures(unittest.TestCase):
     def test_the_committed_pictures_are_a_fresh_build_and_nothing_else_is_there(self):
         folder, built = build_readme.ROOT/"docs"/"img", public()["images"]
         self.assertEqual(sorted(p.name for p in folder.iterdir()), sorted(built))
-        self.assertEqual(len(built), 102)
+        self.assertEqual(len(built), 108)
         for name, content in built.items():
             self.assertEqual((folder/name).read_bytes(), content.encode("utf-8"), name)
             for banned in ("<text", "<script", "<image", 'href="http', "url("):
@@ -217,6 +218,10 @@ class Pictures(unittest.TestCase):
                 add((zero["helps"] + zero["harms"])/10000)
                 add(setup["core"][f"D|central|0.20|{cell}"]["rules"]["skillcheck"]["helps"]/10000)
                 add(setup["c"]["cells"][cell]["rules"]["skillcheck"]["helps"]/10000)
+        second = expected("second-dataset")                               # shares of "helps" per pair of agents
+        for pair in second["pairs"].values():
+            for cell in ("9x1", "5x3", "10x3", "20x3"):
+                add(pair["R"][cell]["rules"]["skillcheck"]["helps"]/second["header"]["evals"])
         for text in public()["pages"].values():
             traced.update(number.findall(re.sub(r"<img [^>]*>", "", text)))
         # axis ticks, sizes of evals, section numbers and the mean of the worked acceleration
@@ -228,7 +233,7 @@ class Pictures(unittest.TestCase):
                    for n, src in build_readme.COMMENTED.findall(public()["pages"][p])}
         sources.update(build_readme.templated("docs/RESULTS.md", True, {})[1])
         names = [n for t in public()["pages"].values() for n in re.findall(r"^<!-- figure (\S+) -->$", t, re.M)]
-        self.assertEqual(len(names), 51)
+        self.assertEqual(len(names), 54)
         for name in names:
             for narrow in (False, True):
                 svg, alt, pen = build_figures.draw(name, data, narrow, sources.get(name))
@@ -298,6 +303,24 @@ class FigureGuards(unittest.TestCase):
                        lambda d: d.pages.update(method=d.pages["method"].replace(old, new)))
 
 
+class SwappedFolders(unittest.TestCase):
+    def test_the_stored_file_is_a_fresh_run(self):
+        self.assertEqual(swapped_folders.OUT.read_text(encoding="utf-8"), swapped_folders.text())
+
+    def test_the_registered_groups_give_the_stored_results_and_a_changed_count_is_caught(self):
+        doc = expected("second-dataset")
+        files = json.loads(second_fetch.FILES.read_text(encoding="utf-8"))["files"]
+        out = swapped_folders.study(doc, files, second_dataset.DATA)          # stops unless they reproduce
+        self.assertEqual(out["test4"]["registered"]["main"]["central"]["verdict"], "9x1")
+        for number, part, key, message in (("1", "P", "B|central|0.00|3x3", "test 4, main"),
+                                           ("7", "check1", "B|central|0.00|3x3", "test 4, temperature_0"),
+                                           ("1", "P", "D|central|0.20|5x3", "test 3")):
+            changed = json.loads(json.dumps(doc))
+            changed["settings"][number][part][key]["rules"]["skillcheck"]["helps"] += 500
+            with self.assertRaisesRegex(SystemExit, message):
+                swapped_folders.study(changed, files, second_dataset.DATA)
+
+
 class SentenceGuards(unittest.TestCase):
     names = ("replay-core", "leave-one-out", "replay-F", "replay-G", "replay-H", "replay-I")
 
@@ -335,6 +358,54 @@ class SentenceGuards(unittest.TestCase):
                    lambda f: f["replay-core"]["summary"]["part_e"]["all_setups"]["tasks"][0].update(harm=True))
         self.fails("0.2 points", lambda f: f["derived"].update(widest_interval=0.0021))
         self.fails("OpenHands", lambda f: f["derived"].update(openhands=6))
+
+    def test_each_wording_about_the_second_dataset_fails_when_it_stops_being_true(self):
+        page = public()["pages"]["docs/DEVIATIONS.md"]
+        build_readme.require_second({}, page)
+
+        def fails(sentence, change):
+            files = {name: expected(name) for name in ("second-dataset", "more-sizes")}
+            files["second"] = build_readme.second_derived()
+            change(files["second-dataset"], files["second"], files["more-sizes"])
+            with self.assertRaisesRegex(ValueError, re.escape(sentence), msg=sentence):
+                build_readme.require_second(files, page)
+
+        fails("sentences of the second dataset", lambda d, s, m: d["sentences"]["findings"].update({"1": "No."}))
+        fails("weakest of the four", lambda d, s, m: s.update(net_low=0.1))
+        fails("weakest of the four",
+              lambda d, s, m: d["checks"]["4"]["4"]["spreads"]["central"].update(verdict="trade-off"))
+        fails("every 95% interval",
+              lambda d, s, m: d["tests"]["2"]["quantities"]["all four rules"].update(result="unsettled"))
+        fails("With 18 runs", lambda d, s, m: s.update(noticed_high=0.72))
+        fails("With 18 runs", lambda d, s, m: s.update(missed_in_10=8))
+        with self.assertRaisesRegex(ValueError, "exact tie"):
+            build_readme.require_second({}, page.replace("1,270", "1,271"))
+        fails("misses gains too", lambda d, s, m: d["summary"]["R"]["medium"]["9x1"].update(above_cutoff="0.010000"))
+        fails("hardly differ", lambda d, s, m: s.update(close_3_high=0.09))
+        fails("true gaps", lambda d, s, m: s.update(sign_kept=13))
+        fails("Three more sizes", lambda d, s, m: m["sizes"]["30x1|0.05"].update(left_out=1))
+
+    def test_each_wording_about_the_swapped_folders_fails_when_it_stops_being_true(self):
+        page = public()["pages"]["docs/DEVIATIONS.md"]
+
+        def fails(sentence, change):
+            files = {"swapped-folders": expected("swapped-folders")}
+            change(files["swapped-folders"])
+            with self.assertRaisesRegex(ValueError, re.escape(sentence), msg=sentence):
+                build_readme.require_swapped(files, page)
+
+        build_readme.require_swapped({}, page)
+        fails("two source folders", lambda s: s["test4"]["exchanged"]["main"]["central"].update(verdict="9x1"))
+        fails("meet their marks", lambda s: s["planted"]["exchanged"]["3"].update(P="-0.010000"))
+        fails("probably swapped", lambda s: s["names"]["11"].update(starts_nano_agent=9))
+        fails("2,103 saved", lambda s: s["test4"]["exchanged"]["main"]["central"].update(saving=2103))
+        fails("(correlation 0.92)", lambda s: s["correlations"].update({"2-5": "0.920000"}))
+
+    def test_the_second_gaps_figure_fails_off_its_scale(self):
+        real = build_figures.gap_rows
+        with mock.patch.object(build_figures, "gap_rows", lambda: [(51.0, *real()[0][1:])]):
+            with self.assertRaisesRegex(ValueError, "off the scale"):
+                build_figures.draw("second-gaps", None, False)
 
     def test_the_setup_table_of_method_is_the_roster(self):
         page = public()["pages"]["docs/METHOD.md"]

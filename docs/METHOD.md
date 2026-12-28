@@ -7,7 +7,7 @@
 <!-- /figure -->
 </h1>
 
-`tools/skill_eval_stats.py` compares two versions of an agent, usually with and without a skill, on what a success costs and how often the agent succeeds. This page gives its exact formulas. Each section opens with the question it answers.
+What does a success cost, and how often does the agent succeed? `tools/skill_eval_stats.py` compares two versions of an agent on both, usually with and without a skill. This page gives its exact formulas.
 
 <!-- figure map -->
 <picture>
@@ -117,11 +117,11 @@ Constants come from `CONSTANTS`, and the pre-registration file overrides them.
 - `rule1_pass` is true when the primary test, the exclusion variant and the practical bar all pass.
 - `minimum_effect` is ln 0.85 by default and ln 0.80 in the shipped pre-registration.
 - The quality guard keeps the pre-registered `paired` method, so equal differences on every task give a zero-width interval, such as [0, 0] in the shipped result. The zero-spread rule of section 4 applies to new evaluations only.
-- A bootstrap of the mean of d (`bootstrap_resamples`, 10,000, drawn with `numpy.random.default_rng(bootstrap_seed).integers`) reports the 2.5 and 97.5 per cent quantiles. It is labelled as limited, since few tasks give few distinct resamples.
+- A bootstrap of the mean of d reports the 2.5 and 97.5 per cent quantiles (`bootstrap_resamples`, 10,000, drawn with `numpy.random.default_rng(bootstrap_seed).integers`). It is labelled as limited, because few tasks give few distinct resamples.
 
 ### The cache-adjusted cost
 
-Text the model has read before is cheaper, so an arm can look cheap only because more of its input was cached. Each run's cost is therefore recomputed at one shared cache-read share.
+Text the model has read before is cheaper. An arm can look cheap only because more of its input was cached, so each run's cost is recomputed at one shared cache-read share.
 
 ```math
 N = \mathrm{input} + \mathrm{read} + \mathrm{creation}, \qquad w = \frac{\mathrm{creation}}{\mathrm{input} + \mathrm{creation}}
@@ -158,7 +158,7 @@ t = \frac{\bar{x} - 0.9\,\bar{y}}{\sqrt{\mathrm{var}(x)/n_x + \mathrm{var}(0.9\,
 - Variances use ddof 1, and the degrees of freedom are Welch-Satterthwaite. The rule passes when $`p < \alpha`$.
 - It needs at least `preregistered_r` and at least 2 runs per arm, and reports "underpowered" below that. Zero variance in both arms does not pass.
 
-How many runs per arm does that need? The answer starts from the spread of a reference sample, raised to a cautious upper bound.
+How many runs per arm does that need? The spread of a reference sample, raised to a cautious upper bound, gives the answer.
 
 ```math
 \begin{gathered} \mathrm{cv}_{up} = \mathrm{cv} \sqrt{\frac{n - 1}{\chi^2_{0.20,\,n-1}}} \\ v_1 = \frac{(0.85\,\mathrm{cv}_{up})^2}{r}, \qquad v_2 = \frac{(0.9\,\mathrm{cv}_{up})^2}{r} \end{gathered}
@@ -263,7 +263,7 @@ Which arm succeeds more often on the same tasks?
 </picture>
 <!-- /figure -->
 
-- When every task has the same difference, the interval is undefined and non-inferiority does not hold, because a few equal tasks say little about the spread of the task population.
+- When every task has the same difference, the interval is undefined and non-inferiority does not hold. A few equal tasks say little about the spread of the task population.
 - Versions before 2026-12-12 returned a zero-width interval, and section 2 still does as part of the archived method.
 
 ## 5. Intention-to-treat and forced exposure
@@ -282,7 +282,7 @@ An agent can have a skill and never open it. Does the skill help when it is avai
 
 The trigger rate is the share of runs that loaded the skill. It comes with two 95 per cent intervals:
 
-- The task-cluster percentile bootstrap (`cluster_interval`) resamples tasks with replacement, with B as in section 3. Triggering usually depends on the task, so this is the one to read.
+- Read the task-cluster percentile bootstrap (`cluster_interval`), because triggering usually depends on the task. It resamples tasks with replacement, with B as in section 3.
 - The Clopper-Pearson interval treats runs as independent, and is too narrow when triggering depends on the task.
 
 The rate counts every run of the assigned arm that records `exposed`, so its task set can differ from the intention-to-treat one.
@@ -395,7 +395,7 @@ With both, this is the true value. It is $`\ln(r\,p_b / p_a)`$ when $`f = 1`$, a
 
 ## 8. Coverage study
 
-A 95 per cent interval should hold the true value 95 times in 100. Does it? Coverage is the share of synthetic datasets whose interval does. An undefined estimate or interval counts as a miss.
+Does a 95 per cent interval hold the true value 95 times in 100? Coverage is the share of synthetic datasets whose interval does. An undefined estimate or interval counts as a miss.
 
 ```math
 \begin{gathered} c = \frac{\mathrm{datasets\ covered}}{R}, \qquad \mathrm{se}_c = \sqrt{\frac{c\,(1 - c)}{R}} \\ \mathrm{under\text{-}covers\ when\ } c + 2\,\mathrm{se}_c < 0.95 \end{gathered}

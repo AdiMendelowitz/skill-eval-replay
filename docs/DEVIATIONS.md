@@ -7,7 +7,7 @@
 <!-- /figure -->
 </h1>
 
-The plan of this study was published before its results, so that the rules could not be bent to fit them. That plan, `docs/PREREG.md`, is frozen. This page lists the choices it left open and the changes made since, with the date and whether any result on the real rows had been seen.
+What changed after the plan of this study was published? The plan, `docs/PREREG.md`, came out before the results and is frozen. This page lists the choices it left open and the changes made since. Each has its date and says whether any result on the real rows had been seen.
 
 ## Before any result was seen (2026-12-22)
 
@@ -84,7 +84,7 @@ The author settled readings 2 and 8 to 10 after PREREG was public at commit `2de
 
 - The machine stopped jobs when memory ran low, so the runner now saves each finished setup. The second Windows run was computed from scratch in pieces. No rule, seed or number changed.
 - GitHub does not dispatch a workflow that is not on the default branch, so `replay.yml` had a `push` trigger on `replay` for the one Ubuntu run.
-- Part F needed `PYTHONUTF8=1` for the Windows console. It ran through `scripts/replay_f_harness.py`, which saves each cell and computes only the null cells that the published rate pools. Every cell keeps its own seed. Plots and result files were switched off.
+- Part F needed `PYTHONUTF8=1` for the Windows console. It ran through `scripts/replay_f_harness.py`, which saves each cell and computes only the null cells that the published rate pools. Every cell keeps its own seed, and plots and result files were switched off.
 - When part F ran, the core results and parts G, H and I had been seen.
 
 ## After the core results were seen
@@ -98,11 +98,11 @@ The author settled readings 2 and 8 to 10 after PREREG was public at commit `2de
 
 ### Leave-one-out check (2026-12-22)
 
-`scripts/leave_one_out.py` repeats the section 8 decision without each of the 17 setups and without each of the 14 models, and writes `expected/leave-one-out.json`. It is not in PREREG, and it cannot change the headline or the outcome sentence.
+`scripts/leave_one_out.py` repeats the section 8 decision without each of the 17 setups and without each of the 14 models, and writes `expected/leave-one-out.json`. It is not in PREREG and cannot change the headline or the outcome sentence.
 
 ### Check without three questioned tasks (2026-12-23)
 
-`scripts/without_audit_tasks.py` repeats the section 8 decision without `earthquake-plate-calculation`, `flood-risk-analysis` and `protein-expression-analysis`, whose grading an audit questioned ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)). It is not in PREREG. The method and the wording of its result were committed before it ran, and it cannot change the headline or the outcome sentence.
+`scripts/without_audit_tasks.py` repeats the section 8 decision without `earthquake-plate-calculation`, `flood-risk-analysis` and `protein-expression-analysis`, whose grading an audit questioned ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)). The method and the wording of its result were committed before it ran. It is not in PREREG and cannot change the headline or the outcome sentence.
 
 ### Counts over setups (2026-12-23)
 
@@ -114,9 +114,32 @@ These read the results and change none.
 
 ### Text of the public pages (2026-12-23)
 
-The README, RESULTS, METHOD, S2 and this file were edited for readers without a statistics background, and most tables became figures. No result, rule or seed changed. These statements were corrected or added:
+The README, RESULTS, METHOD, S2 and this file were edited for readers without a statistics background, and most tables became figures. No result, rule or seed changed. The following statements were corrected or added:
 
 - METHOD section 2 now says that the analysis stops when a compared task lacks valid runs in one arm. The earlier text implied that such tasks were skipped.
 - METHOD section 8 gives the grid U average at T = 12 as about 0.91, where it said about 0.90, and its rerun command now has the required `--out`.
 - S2 now prints the secondary model's results and links to the test of each task.
 - RESULTS gives the run times of two runs.
+
+On 2026-12-25 the pages were edited again. No number, result or rule changed, and the sentences fixed in advance stayed word for word.
+
+On 2026-12-28 four statements were corrected or added. No number, result or rule changed.
+
+- The README said that the `plan` command recommends a layout. It does so only for 18 runs with a 20-point gain, and the README now says that.
+- The README gives the margin of 0.4 points right after its main finding.
+- RESULTS says that the rule counts a false verdict and a missed gain as equally bad, and that this is a choice.
+- S2 names the paper whose count it reproduces.
+
+## The second dataset (2026-12-23 and 2026-12-24)
+
+- The rules of part 2 were corrected twice before their fingerprint was saved: once for the names of the report files, and once because a check failed by chance on made-up data. No result file had been opened.
+- Both full runs stopped once because the computer ran low on memory. They went on from the saved parts with one worker instead of two. Each part has its own fixed random seed, so this can't change a number. The two runs gave identical files.
+- The code didn't change after the first result file was opened.
+
+Added on 2026-12-25, after the results:
+
+- **A tie that the program missed.** When gains vary little from task to task, nine tasks save exactly as many false verdicts as they lose correct ones: 1,270 in 60,000 evals. The rules prefer nine tasks when the saving is "at least as large", so they would recommend 9 x 1. The program compared rounded computer fractions and reported a trade-off. Its output stays as it is. That is also why the README says "This answer depends on how much a gain varies from task to task", which the rules would not have added. We kept that sentence because it is the more careful reading.
+- **An interval for the fourth finding.** The rules ask only for the net advantage of nine tasks. We added its 95% interval, worked out as for the first study.
+- **Words written after the results.** The sentences fixed in the rules are on the README word for word. The rest of what the README and RESULTS say about this dataset was written after the results. That includes the statements that the fourth finding is the weakest and that these runs don't settle which layout is better.
+- **Two folders are probably swapped in the source.** `nano-agent-agentica-org_DeepSWE-Preview` (setting 2, usual temperature) holds 10 reports whose names contain `r2egym` and `temp_0.0`. `r2e-gym-agentica-org__DeepSWE-preview__temp0` (setting 11) holds 10 reports whose names start with `nano-agent`. In the five other r2e-gym folders, the temperature in the names is the one on the label. Over the 500 tasks, the pass rates of setting 2 follow r2e-gym with DeepSWE (correlation 0.91) more closely than nano-agent with DeepSWE (0.76). Setting 11 does the opposite (0.75 and 0.91). The source doesn't mention a swap, so this is our inference. The rules noted the names of setting 11 before any report was opened, but we saw what they imply only after the results. Each folder's averages match the published ones for its label, so the rules keep both in place, and no registered result changes. That match doesn't settle the question, because the published table may carry the same swap.
+- **What an exchange would change.** `scripts/swapped_folders.py` moves setting 11 to the main roster and setting 2 to the temperature 0 one, and counts the stored evals again. At the central spread the main comparison goes from 2,199 saved and 2,060 lost (nine tasks) to 2,102 saved and 2,202 lost (neither layout). At temperature 0 it goes from 2,063 and 2,136 (neither) to 2,160 and 1,994 (nine tasks). The planted-gain results of tests 1 to 3 stay on the same side of their marks, without new intervals. The noticed share for each pair with a real gap stays the same, because each pair still compares the same runs, but the rules' column "What differs" would be wrong for every pair with setting 2 or 11. Checks 2 to 4 can't be repeated this way, because setting 11 was never run through them.

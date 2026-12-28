@@ -6,6 +6,8 @@ The code of this repository is under the MIT licence in `LICENSE`. What follows 
 
 `data/s2-rows-primary.jsonl.gz` and `data/s2-rows-pooled.jsonl.gz` come from the SkillsBench trial results (`benchflow/skillsbench-leaderboard` on Hugging Face, revision f104580363a9642563593c475620196ecd36687d), under the Apache License 2.0 (`LICENSES/Apache-2.0.txt`). The rows were reduced to the fields the analysis reads and filtered to the trials with and without skills.
 
+`data/second-dataset.json.gz` holds pass, fail and error marks taken from the evaluation reports in `ASSERT-KTH/agentic-evals-artifacts` on Hugging Face, revision 5db0c4b69382d160a313d7ceaded915398c63e13, by Bjarni Haukur Bjarnason, André Silva and Martin Monperrus (arXiv 2602.07150), under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/). The reports were reduced to one mark for each task and run. The authors did not review or endorse this analysis.
+
 ## NVIDIA SkillEvaluator, commit 54511aa
 
 Two threshold values are used in `replay/rules.py`. Apache License 2.0 (`LICENSES/Apache-2.0.txt`).

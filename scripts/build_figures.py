@@ -1222,6 +1222,51 @@ def placebo(f, d, nar):
         f"{' '.join(words)} in {v}" for v, words in Q) + "."
 
 
+def gap_rows():
+    """One row per pair of pairs 1 to 15, by the size of its gap: (gap in points, share of "helps" at 18, 30, 60 and
+    120 runs in per cent), rounded as they are printed."""
+    doc = read("second-dataset")
+    evals, pairs = doc["header"]["evals"], [doc["pairs"][str(n)] for n in range(1, 16)]
+    return [tuple(float(f"{v:.1f}") for v in (100*float(p["reference"]), *(
+        100*p["R"][c]["rules"]["skillcheck"]["helps"]/evals for c in ("9x1", "5x3", "10x3", "20x3"))))
+        for p in sorted(pairs, key=lambda p: float(p["reference"]))]
+
+
+def second_gaps(f, d, nar):
+    rows = gap_rows()
+    need(all(0 <= r[0] <= 50 and all(0 <= v <= 100 for v in r[1:]) for r in rows), "second-gaps: off the scale")
+    W, H = (440, 700) if nar else (890, 560)
+    x0, x1, y0, y1 = (62, 416, 500, 120) if nar else (84, 690, 436, 92)
+    X = lambda v: n1(x0 + (x1 - x0)*v/50)
+    Y = lambda v: n1(y0 - (y0 - y1)*v/100)
+    f.title(W, 42, ["How often a real gap", "is noticed"] if nar else
+            "How often a real gap between two agents is noticed")
+    for v in (0, 25, 50, 75, 100):
+        f.l((x0, Y(v)), (x1, Y(v)), S["h" if v else "k"], 1 if v else 1.6)
+        f.J(x0 - 10, Y(v) + 6, f"{v}%", 17, S["m"], "end")
+    for v in (0, 10, 20, 30, 40, 50):
+        f.l((X(v), y0), (X(v), y0 + 7), S["k"], 1.4)
+        f.J(X(v), y0 + 27, v, 17, S["m"])
+    sizes = ((120, "20 x 3", 4, S["i"]), (60, "10 x 3", 3, S["co"]), (30, "5 x 3", 2, S["k"]), (18, "9 x 1", 1, S["fa"]))
+    for _, _, column, colour in sizes:
+        f.pa("M" + "L".join(f"{num(X(r[0]))} {num(Y(r[column]))}" for r in rows), colour, 1.1)
+        for r in rows:
+            f.star(X(r[0]), Y(r[column]), 7 if nar else 8, colour)
+    for i, (runs, lay, _, colour) in enumerate(sizes):
+        x, y = ((236 if i % 2 else 40), 578 + (i//2)*30) if nar else (724, 150 + i*62)
+        f.star(x, y - 6, 9, colour)
+        f.J(x + 18, y, f"{runs} runs" + (f", {lay}" if nar else ""), 18 if nar else 20, S["i"], "start")
+        if not nar:
+            f.J(x + 18, y + 22, lay, 17, S["m"], "start")
+    f.J((x0 + x1)/2, y0 + 52, "Real gap between two agents, in points", 18 if nar else 17, S["m"])
+    f.caption(W, 652 if nar else 530,
+              ["SkillCheck's rule. One star for each of", "15 pairs of agents at each size."] if nar else
+              ["SkillCheck's rule. One star for each of 15 pairs of agents at each number of runs."], nar)
+    said = " ".join(f"Gap {r[0]:.1f} points: 18 runs {r[1]:g}%, 30 runs {r[2]:g}%, 60 runs {r[3]:g}%, "
+                    f"120 runs {r[4]:g}%." for r in rows)
+    return W, H, f"How often SkillCheck's rule notices a real gap between two agents, by the size of the gap. {said}"
+
+
 # ---------------------------------------------------------------- tables
 def cells_of(line):
     return re.sub(r"^\| ?| ?\|$", "", line).split(" | ")
@@ -1390,7 +1435,7 @@ FIGURES = {"fans": hero, "verdict-mix": two, "rules": rules, "budget": budget, "
            "method": method, "decide": decide, "setups": setups, "order": order, "worked": worked, "split": split,
            "own": own, "harm": harm, "evalstats": evalstats, "placebo": placebo, "costs": costs, "map": map_,
            "records": records, "bca": bca, "margin": margin, "exposure": exposure, "power": power, "dgp": dgp,
-           "coverage": coverage, "negatives": negatives, "cells": cells, "nulls": nulls, "band": band_, "runs": runs,
+           "coverage": coverage, "second-gaps": second_gaps, "negatives": negatives, "cells": cells, "nulls": nulls, "band": band_, "runs": runs,
            **{name: band(words) for name, words in TITLES.items()}}
 ALIASES = dict(hero="fans", two="verdict-mix")          # the page markers that keep the earlier file names
 

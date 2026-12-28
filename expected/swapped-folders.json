@@ -1,0 +1,157 @@
+{
+ "correlations": {
+  "11-5": "0.746485",
+  "11-8": "0.906985",
+  "2-5": "0.911778",
+  "2-8": "0.757240"
+ },
+ "evals_each_group": 60000,
+ "names": {
+  "10": {
+   "label_temperature": 10,
+   "reports": 10
+  },
+  "11": {
+   "r2egym": 0,
+   "reports": 10,
+   "starts_nano_agent": 10,
+   "temp_0": 0
+  },
+  "12": {
+   "label_temperature": 10,
+   "reports": 10
+  },
+  "2": {
+   "r2egym": 10,
+   "reports": 10,
+   "starts_nano_agent": 0,
+   "temp_0": 10
+  },
+  "4": {
+   "label_temperature": 10,
+   "reports": 10
+  },
+  "5": {
+   "label_temperature": 10,
+   "reports": 10
+  },
+  "6": {
+   "label_temperature": 10,
+   "reports": 10
+  }
+ },
+ "planted": {
+  "exchanged": {
+   "1": {
+    "P 3x3": "0.219650",
+    "P 9x1": "0.182950"
+   },
+   "2": {
+    "all four rules": "0.345228",
+    "without any positive difference": "0.017300"
+   },
+   "3": {
+    "P": "0.072300"
+   }
+  },
+  "registered": {
+   "1": {
+    "P 3x3": "0.219367",
+    "P 9x1": "0.185033"
+   },
+   "2": {
+    "all four rules": "0.349786",
+    "without any positive difference": "0.018744"
+   },
+   "3": {
+    "P": "0.072950"
+   }
+  }
+ },
+ "test4": {
+  "exchanged": {
+   "main": {
+    "central": {
+     "loss": 2202,
+     "net_advantage_of_9x1": "-0.166667",
+     "saving": 2102,
+     "verdict": "trade-off"
+    },
+    "high": {
+     "loss": 2665,
+     "net_advantage_of_9x1": "0.590000",
+     "saving": 3019,
+     "verdict": "9x1"
+    },
+    "low": {
+     "loss": 1267,
+     "net_advantage_of_9x1": "-0.005000",
+     "saving": 1264,
+     "verdict": "trade-off"
+    }
+   },
+   "temperature_0": {
+    "central": {
+     "loss": 1994,
+     "net_advantage_of_9x1": "0.276667",
+     "saving": 2160,
+     "verdict": "9x1"
+    },
+    "high": {
+     "loss": 2575,
+     "net_advantage_of_9x1": "0.460000",
+     "saving": 2851,
+     "verdict": "9x1"
+    },
+    "low": {
+     "loss": 1352,
+     "net_advantage_of_9x1": "-0.270000",
+     "saving": 1190,
+     "verdict": "trade-off"
+    }
+   }
+  },
+  "registered": {
+   "main": {
+    "central": {
+     "loss": 2060,
+     "net_advantage_of_9x1": "0.231667",
+     "saving": 2199,
+     "verdict": "9x1"
+    },
+    "high": {
+     "loss": 2762,
+     "net_advantage_of_9x1": "0.508333",
+     "saving": 3067,
+     "verdict": "9x1"
+    },
+    "low": {
+     "loss": 1270,
+     "net_advantage_of_9x1": "0.000000",
+     "saving": 1270,
+     "verdict": "trade-off"
+    }
+   },
+   "temperature_0": {
+    "central": {
+     "loss": 2136,
+     "net_advantage_of_9x1": "-0.121667",
+     "saving": 2063,
+     "verdict": "trade-off"
+    },
+    "high": {
+     "loss": 2478,
+     "net_advantage_of_9x1": "0.541667",
+     "saving": 2803,
+     "verdict": "9x1"
+    },
+    "low": {
+     "loss": 1349,
+     "net_advantage_of_9x1": "-0.275000",
+     "saving": 1184,
+     "verdict": "trade-off"
+    }
+   }
+  }
+ }
+}

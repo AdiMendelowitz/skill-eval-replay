@@ -245,7 +245,7 @@ class RatioOfCostPerSuccess(unittest.TestCase):
         self.assertNotIn("theta", res)
 
     def test_more_than_five_per_cent_undefined_replicates_voids_the_interval(self):
-        # Undefined now means zero successes in both arms (F10): here a quarter of the two-task resamples draw
+        # A replicate is undefined only when both arms have zero successes: here a quarter of the two-task resamples draw
         # task 2 twice, which has no success in either arm.
         res = ev.ratio_cps([1.0, 1.0], [1.0, 1.0], [3, 0], [1, 0], B=400, seed=1)
         self.assertTrue(res["defined"])
@@ -288,7 +288,7 @@ class PassRateDifference(unittest.TestCase):
         lower = ev.passrate_diff(*args)["interval"][0]
         self.assertFalse(ev.passrate_diff(*args, margin=-lower)["non_inferior"])
         self.assertTrue(ev.passrate_diff(*args, margin=-lower+1e-9)["non_inferior"])
-        # zero spread (F4): the interval is undefined, so no margin makes it non-inferior
+        # zero spread: the interval is undefined, so no margin makes it non-inferior
         flat = ev.passrate_diff([1, 1, 1], [4, 4, 4], [2, 2, 2], [4, 4, 4], margin=0.3)
         self.assertFalse(flat["defined"])
         self.assertFalse(flat["non_inferior"])
@@ -382,7 +382,7 @@ class PowerMdeRuns(unittest.TestCase):
         ds = dict(Ca=np.full(40, 5.0)+rng.normal(0, .1, 40), Cb=np.full(40, 10.0)+rng.normal(0, .1, 40),
                   Sa=9.0+np.arange(40) % 2, Sb=np.full(40, 9.0), na=n, nb=n)
         self.assertTrue(ev.decision(ds, 199, np.random.default_rng(2)))
-        # equal pass rates on every task: zero spread, undefined pass-rate interval, so the rule fails (F4)
+        # equal pass rates on every task: zero spread, undefined pass-rate interval, so the rule fails
         self.assertFalse(ev.decision(dict(ds, Sa=np.full(40, 9.0)), 199, np.random.default_rng(2)))
         self.assertFalse(ev.decision(ds, 199, np.random.default_rng(2), bar=0.4))
         worse = dict(ds, Sa=5.0+np.arange(40) % 2)            # differences -0.4 and -0.3: defined interval below -0.05
@@ -709,7 +709,7 @@ class AmendmentTwo(unittest.TestCase):
         for got, want in ((ds["Ca"], ca), (ds["Cb"], cb)):
             for g, w in zip(got.tolist(), want):
                 self.assertTrue(math.isclose(g, w, rel_tol=1e-12), (g, w))
-        for index, cov, undef in ((2, 0.95, 0.0), (3, 0.95, 0.0), (13, 0.7, 0.2)):     # cell 13 was (0.4, 0.5) before F10
+        for index, cov, undef in ((2, 0.95, 0.0), (3, 0.95, 0.0), (13, 0.7, 0.2)):     # cell 13 was (0.4, 0.5) when one empty arm voided a replicate
             row = ev.coverage_cell(index, R=20, B=199, chunk_seed=20261122)
             self.assertEqual((row["coverage"], row["undefined_fraction"]), (cov, undef), index)
 
@@ -883,7 +883,7 @@ class RoundThreeFixes(unittest.TestCase):
         self.assertAlmostEqual(itt["interval"][1], 0.1+half, delta=1e-9)
         self.assertEqual((itt["margin"], forced["margin"]), (0.5, 0.5))
         self.assertFalse(itt["non_inferior"])
-        # forced: 5/5-3/5 on both tasks, zero spread, so the interval is undefined (F4)
+        # forced: 5/5-3/5 on both tasks, zero spread, so the interval is undefined
         self.assertAlmostEqual(forced["mean"], 0.4, delta=1e-12)
         self.assertFalse(forced["defined"])
         self.assertNotIn("interval", forced)
@@ -938,7 +938,7 @@ class RoundThreeFixes(unittest.TestCase):
         Ca, Cb = [2.0, 4.0, 1.5, 3.0, 2.5, 3.5], [3.0, 3.0, 2.0, 3.5, 3.0, 2.5]
         Sa, Sb = [0, 2, 0, 2, 0, 1], [1, 1, 2, 1, 1, 2]
         res = ev.ratio_cps(Ca, Cb, Sa, Sb, B=1999, seed=5)
-        # Loop reference for F10: replicates with no arm-a success are +inf and stay in the ordering, B in the
+        # Loop reference: replicates with no arm-a success are +inf and stay in the ordering, B in the
         # denominator; the quantile interpolates linearly and returns the infinity when both neighbours are infinite.
         theta = math.log((sum(Ca)/sum(Sa))/(sum(Cb)/sum(Sb)))
         boot = []

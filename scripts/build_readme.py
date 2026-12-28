@@ -4,7 +4,7 @@ pictures of docs/METHOD.md, docs/S2.md and docs/DEVIATIONS.md between their figu
   uv run python -m scripts.build_readme [--public] [--check]
 
 A slot is `{{ path :: format }}`: the path starts with a file name in expected/ without .json (or `data`, counted from
-the data files, or `derived`, worked out from the per-setup counts) and goes down by keys and list positions, separated
+the data files, or `derived` and `second`, worked out from the results files) and goes down by keys and list positions, separated
 by "/". `a + b` adds two paths. A slot that starts with @ is a block the code writes. --public leaves out
 docs/README.earlier.md; --check writes nothing and exits 1 when a page or picture differs from a fresh build.
 """
@@ -17,7 +17,7 @@ import json
 import re
 from html import escape
 
-from scripts import build_chart, build_figures, plan
+from scripts import build_chart, build_figures, plan, second_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 SLOT = re.compile(r"\{\{ (.+?) \}\}")
@@ -53,7 +53,125 @@ def derived():
                 widest_interval=max((m[2] - m[1])/2 for m in means.values()))
 
 
+def second_derived():
+    """Values of the sentences about the second dataset that its results file doesn't hold as they are printed."""
+    doc, core = load("second-dataset"), load("replay-core")
+    evals, pairs = doc["header"]["evals"], doc["pairs"]
+    central = doc["tests"]["4"]["spreads"]["central"]
+    net = float(central["net_advantage_of_9x1"])
+    half = 100*sum(((float(v[2]) - float(v[1]))/2)**2 for v in central["rates"].values())**0.5
+
+    def share(n, cell, fields=("helps",)):
+        return sum(pairs[str(n)]["R"][cell]["rules"]["skillcheck"][f] for f in fields)/evals
+
+    groups = second_dataset.GROUPS
+    medium = [abs(float(pairs[str(n)]["reference"])) for n in groups["medium"]]
+    noticed = [share(n, "20x3") for n in groups["medium"]]
+    close = {k: [share(n, c, ("helps", "harms")) for n in groups["close"]] for k, c in (("3", "3x3"), ("9", "9x1"))}
+    checked = doc["checks"]["5"]
+    flipped = [n for n, c in checked.items() if float(c["reference"])*float(pairs[n]["reference"]) <= 0]
+    tasks = [s["tasks"] for s in core["setups"]]
+    return dict(settings=len(doc["settings"]), tasks=second_dataset.TASKS, runs_each=second_dataset.RUNS,
+                total_runs=len(doc["settings"])*second_dataset.TASKS*second_dataset.RUNS,
+                net=net, net_low=net - half, net_high=net + half,
+                medium_low=int(100*min(medium))/100, medium_high=max(medium), noticed_low=min(noticed), noticed_high=max(noticed),
+                missed_in_10=round(10*(1 - sum(share(n, "9x1") for n in groups["medium"])/len(medium))),
+                close_3_low=min(close["3"]), close_3_high=max(close["3"]), close_9_low=min(close["9"]),
+                close_9_high=max(close["9"]), sign_total=len(checked), sign_kept=len(checked) - len(flipped),
+                flipped=[abs(float(pairs[n]["reference"])) for n in flipped],
+                share_low=40/max(tasks), share_high=40/min(tasks))
+
+
+def low_spread_tie():
+    """(saving, loss, evals) of nine tasks at the low spread, counted over the main settings."""
+    doc = load("second-dataset")
+    units = [doc["settings"][str(n)]["P"] for n in second_dataset.MAIN]
+
+    def total(key, fields):
+        return sum(u[key]["rules"]["skillcheck"][f] for u in units for f in fields)
+
+    false, correct = ("helps", "harms"), ("helps",)
+    return (total("B|low|0.00|3x3", false) - total("B|low|0.00|9x1", false),
+            total("D|low|0.20|3x3", correct) - total("D|low|0.20|9x1", correct), len(units)*doc["header"]["evals"])
+
+
+def require_second(files, deviations):
+    """The wordings about the second dataset that no slot carries."""
+    doc = resolve("second-dataset/tests", files) and files["second-dataset"]
+    second = resolve("second/settings", files) and files["second"]
+    tests, evals = doc["tests"], doc["header"]["evals"]
+    spreads = tests["4"]["spreads"]
+    stored = dict(tests, **{"4": dict(tests["4"], spreads={
+        k: dict(v, net_advantage_of_9x1=float(v["net_advantage_of_9x1"])) for k, v in spreads.items()})})
+    built = second_dataset.sentences(stored, float(doc["planted_spread_at_3x3"]))
+    need(doc["sentences"] == built, "the sentences of the second dataset", built)
+
+    verdict = {s: v["verdict"] for s, v in spreads.items()}
+    shown = [f"{second[k]:.1f}" for k in ("net", "net_low", "net_high")]
+    checks = [doc["checks"][c]["4"]["spreads"]["central"]["verdict"] for c in "1234"]
+    weakest = (verdict["central"], shown, second["net_low"] < 0 < second["net_high"], checks)
+    wanted = ("9x1", ["0.2", "-0.3", "0.8"], True, ["trade-off"]*3 + ["9x1"])
+    need(weakest == wanted, "It is also the weakest of the four; all four findings met the mark; Three of the four repeat "
+         "checks choose neither layout. They are the checks for the six setups labelled temperature 0, with whole runs", weakest)
+    need([tests[n]["result"] for n in "1234"] == ["holds"]*4, "All four findings met the mark", tests)
+    need(all(q["result"] == "holds" for n in "123" for q in tests[n]["quantities"].values()), "every 95% interval", tests)
+
+    gaps = [round(100*second["noticed_low"]), round(100*second["noticed_high"]), second["missed_in_10"]]
+    need(gaps == [38, 71, 9], "With 18 runs", gaps)
+
+    saving, loss, drawn = low_spread_tie()
+    need(verdict["low"] == "trade-off" and saving == loss == 1270 and drawn == 60000 and
+         "1,270 in 60,000 evals" in deviations, "an exact tie", (verdict["low"], saving, loss, drawn))
+    need(verdict["central"] == verdict["high"] == "9x1", "the rules would not have added", verdict)
+
+    medium = doc["summary"]["R"]["medium"]["9x1"]
+    rule, cut = float(medium["rules"]["skillcheck"]["helps"]), float(medium["above_cutoff"])
+    null = doc["summary"]["P"]["B|central|0.00|9x1"]
+    false = (float(null["above_cutoff"]), float(null["rules"]["skillcheck"]["helps"]))
+    need(rule < cut < 0.5 and false[0] < false[1], "The rule misses gains too", (rule, cut, false))
+
+    references = [abs(float(doc["pairs"][str(n)]["reference"])) for n in second_dataset.GROUPS["close"]]
+    close = [f"{100*second[k]:.1f}" for k in ("close_3_low", "close_3_high", "close_9_low", "close_9_high")]
+    need(max(references) < 0.01 and close == ["1.0", "8.8", "0.6", "4.8"], "Agents that hardly differ", close)
+    flipped = second["flipped"]
+    need((second["sign_kept"], second["sign_total"], len(flipped)) == (14, 15, 1) and flipped[0] < 0.01,
+         "A check on the true gaps", (second["sign_kept"], second["sign_total"], flipped))
+    require_swapped(files, deviations)
+    sizes = resolve("more-sizes/sizes", files)
+    need(all((r["setups"], r["left_out"]) == (17, 0) for r in sizes.values()), "Three more sizes", sizes)
+
+
+def require_swapped(files, deviations):
+    """The wordings about the two folders that are probably swapped."""
+    swapped = resolve("swapped-folders/test4", files) and files["swapped-folders"]
+    four, points, names = swapped["test4"], swapped["planted"], swapped["names"]
+    central = {f"{v} {g}": four[v][g]["central"] for v in four for g in four[v]}
+    verdicts = {k: c["verdict"] for k, c in central.items()}
+    need(verdicts == {"registered main": "9x1", "registered temperature_0": "trade-off",
+                      "exchanged main": "trade-off", "exchanged temperature_0": "9x1"},
+         "The main comparison also chooses neither if we exchange two source folders", verdicts)
+    for version, tests in points.items():
+        under = all(float(v) < 0.5 for v in tests["1"].values())
+        over = all(float(v) > 0 for n in "23" for v in tests[n].values())
+        need(under and over, "the first three findings still meet their marks", (version, tests))
+    want = {"2": dict(reports=10, r2egym=10, temp_0=10, starts_nano_agent=0),
+            "11": dict(reports=10, r2egym=0, temp_0=0, starts_nano_agent=10),
+            **{str(n): dict(reports=10, label_temperature=10) for n in (4, 5, 6, 10, 12)}}
+    need(names == want, "Two folders are probably swapped", names)
+    r = {k: f"{float(v):.2f}" for k, v in swapped["correlations"].items()}
+    said = {k: (f"{c['saving']:,}", f"{c['loss']:,}") for k, c in central.items()}
+    (a, b), (c, d) = said["registered main"], said["exchanged main"]
+    (e, f), (g, h) = said["registered temperature_0"], said["exchanged temperature_0"]
+    for typed in (f"from {a} saved and {b} lost (nine tasks) to {c} saved and {d} lost (neither layout)",
+                  f"from {e} and {f} (neither) to {g} and {h} (nine tasks)",
+                  f"(correlation {r['2-5']}) more closely than nano-agent with DeepSWE ({r['2-8']})",
+                  f"({r['11-5']} and {r['11-8']})"):
+        need(typed in deviations, typed, "expected/swapped-folders.json says it, docs/DEVIATIONS.md does not")
+
+
 def load(name):
+    if name == "second":
+        return second_derived()
     if name == "data":
         return data_counts()
     if name == "derived":
@@ -100,7 +218,7 @@ def render(value, fmt):
         return f"match ({value[7:]})"
     if kind in ("pp0", "pp1"):
         return f"{100*float(value):.{kind[2]}f}"
-    if kind in ("num2", "num3"):
+    if kind in ("num1", "num2", "num3"):
         return f"{float(value):.{kind[3]}f}"
     if kind == "int":
         return f"{int(value):,}"
@@ -224,17 +342,17 @@ def require_sentences(files):
         need(max(values) - min(values) > abs(a - b), "the rule matters more than the layout", values)
     at18, at60 = rate("3x3"), rate("10x3")
     need(at60 > 2*at18, "more than doubles the chance", (at18, at60))
-    need(at60 < 50, "more than half of the evals miss it", at60)
+    need(at60 < 50, "more than half of the evals still miss it", at60)
     need(at60 - at18 > abs(correct[1] - correct[0]), "more runs help more than a better layout", (at18, at60, correct))
     small = rate("20x3", "D|central|0.10")
-    need(small < 30, "120 runs notice it less than 3 times in 10", small)
+    need(small < 30, "120 runs notice a 10-point gain less than 3 times in 10", small)
     need(extra["fewer_false"] == extra["setups"], "fewer false verdicts in all 17 agent setups", extra["fewer_false"])
     need(extra["covered"] < extra["setups"], "the saving covered the loss in only 12", extra["covered"])
     flips = 100*float(real["9x1"]["rules"]["skillcheck"]["flip_rate"])
     need(17 <= flips <= 23, "SkillCheck's answer changes about 1 time in 5", flips)
-    need(0.18 <= extra["recorded_gain"] <= 0.22, "skills gain about 20 points on average", extra["recorded_gain"])
+    need(0.18 <= extra["recorded_gain"] <= 0.22, "recorded gains average about 20 points (skills gain 20 points on average)", extra["recorded_gain"])
     placebo = [false("3x3", "A"), false("9x1", "A")]
-    need(all(3.5 <= v <= 4.5 for v in placebo), "a false verdict in about 4 evals in 100", placebo)
+    need(all(3.5 <= v <= 4.5 for v in placebo), "a false verdict in about 4 evals of 100 (4 evals in 100)", placebo)
     need(abs(placebo[0] - placebo[1]) < 1, "the two layouts are level", placebo)
     for name in ("setups", "models"):
         need(not loo[name]["differ"], "the recommendation stayed the same when any one was left out", loo[name]["differ"])
@@ -299,6 +417,7 @@ def build(public):
         page = Path(path).stem.lower()
         for number, source in COMMENTED.findall(pages[path]):
             sources[f"table-{page}-{number}"] = source
+    require_second(files, pages["docs/DEVIATIONS.md"])
     require_setup_table(pages["docs/METHOD.md"], files)
     data = build_figures.Data({Path(p).stem.lower(): text for p, text in pages.items()})
     images = {}

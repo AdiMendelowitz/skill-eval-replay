@@ -38,7 +38,7 @@ def outcome_sentences(headline):
 
 
 def rnd(seed):
-    """The mockup's generator, so that the sky is the one that was picked."""
+    """A small seeded generator for the background stars, so that every build draws the same sky."""
     state = seed & MASK
 
     def draw():
