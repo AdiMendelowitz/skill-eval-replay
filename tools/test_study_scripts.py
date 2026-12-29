@@ -440,7 +440,8 @@ class Pages(unittest.TestCase):
                     continue
                 self.assertTrue(file in pages or (build_readme.ROOT/file).is_file(), f"{path}: {link}")
                 if anchor:
-                    self.assertIn(anchor, anchors(pages[file]), f"{path}: {link}")
+                    page = pages[file] if file in pages else (build_readme.ROOT/file).read_text("utf-8")
+                    self.assertIn(anchor, anchors(page), f"{path}: {link}")
 
 
 class Outcome(unittest.TestCase):
@@ -473,6 +474,78 @@ class Readme(unittest.TestCase):
         for bad in ("{{ r/status }}", "{{r/status :: text}}", "{{ r/status :: pct1 }}"):
             with self.assertRaises(ValueError, msg=bad):
                 self.fill(bad)
+
+    def test_tasks_picture_counts_come_from_the_data(self):
+        from replay import draws
+        root = Path(__file__).resolve().parents[1]
+        gains = {}
+        for p in draws.roster(draws.task_table(root/"data"/"s2-rows-primary.jsonl.gz")):
+            for i, task in enumerate(p.tasks):
+                gains.setdefault(task, []).append(p.k1[i]/p.n1[i] - p.k0[i]/p.n0[i])
+        mean = [sum(v)/len(v) for v in gains.values()]
+        want = (sum(g >= 0.3 - 1e-9 for g in mean), sum(1e-9 < g < 0.3 - 1e-9 for g in mean),
+                sum(g < -1e-9 for g in mean), sum(abs(g) <= 1e-9 for g in mean))
+        alt = re.search(r'<img alt="Pass rates of the 89 tasks[^"]*"', (root/"README.md").read_text(encoding="utf-8"))[0]
+        said = re.search(r"(\d+) gained 30 points or more, (\d+) gained less, (\d+) did worse and (\d+) did not change", alt)
+        self.assertEqual(tuple(map(int, said.groups())), want)
+
+    def test_missing_rule_numbers_come_from_the_data(self):
+        from replay import draws
+        root = Path(__file__).resolve().parents[1]
+        rates = {}
+        for p in draws.roster(draws.task_table(root/"data"/"s2-rows-primary.jsonl.gz")):
+            for i, task in enumerate(p.tasks):
+                rates.setdefault(task, []).append((p.k0[i]/p.n0[i], p.k1[i]/p.n1[i]))
+        read = json.loads((root/"map"/"hidden-rules.json").read_text(encoding="utf-8"))
+        groups = {True: [], False: []}
+        for task, r in read.items():
+            start, end = (sum(x)/len(x) for x in zip(*rates[task]))
+            groups[r["A"]["hidden"] == r["B"]["hidden"] == "yes"].append((start, end))
+        (n, gain, hit, hard), (m, other, hit2, hard2) = (
+            (len(g), round(100*sum(e - s for s, e in g)/len(g)), sum(s < 0.1 and e >= 0.5 for s, e in g),
+             sum(s < 0.1 for s, _ in g)) for g in (groups[True], groups[False]))
+        main, more = ((root/f).read_text(encoding="utf-8") for f in ("README.md", "map/README.md"))
+        self.assertIn(f"{gain} points on {n} tasks, against {other} points on the other {m}.", main)
+        for said in (f"skills added {gain} points. On the other tasks they still added {other}.",
+                     f"added {gain} points on average and {hit} of the {hard} hardest tasks reached 50%",
+                     f"they added {other} points and {hit2} of {hard2} did.", f"| {n} | {gain} points (",
+                     f"| {m} | {other} points (", f"| {hit} of {hard} |", f"| {hit2} of {hard2} |"):
+            self.assertIn(said, more)
+
+    def test_ready_made_price_and_upgrade_numbers_come_from_the_data(self):
+        from replay import draws
+        root = Path(__file__).resolve().parents[1]
+        gains = {}
+        for p in draws.roster(draws.task_table(root/"data"/"s2-rows-primary.jsonl.gz")):
+            for i, task in enumerate(p.tasks):
+                gains.setdefault(task, []).append(p.k1[i]/p.n1[i] - p.k0[i]/p.n0[i])
+        read = json.loads((root/"map"/"hidden-rules.json").read_text(encoding="utf-8"))
+        yes = {q: {t for t, r in read.items() if r["A"][q] == r["B"][q] == "yes"} for q in ("hidden", "solution")}
+        seen = {t for t, r in read.items() if "yes" in (r[k][q] for k in "AB" for q in ("hidden", "solution"))}
+        points = lambda tasks: round(100*sum(sum(gains[t])/len(gains[t]) for t in tasks)/len(tasks))
+        ready, neither, both = yes["solution"], set(read) - seen, len(yes["solution"] & yes["hidden"])
+
+        setups = json.loads((root/"map"/"vals-breakdown.json").read_text(encoding="utf-8"))["setups"]
+        pairs = [(a, b) for a in setups for b in setups if b["without"]["cost"] > a["without"]["cost"]]
+        won = sum(a["with"]["passed"] > b["without"]["passed"] for a, b in pairs)
+        rise = {m["name"]: m["with"]["passed"] - m["without"]["passed"] for m in setups if m["program"] == "OpenHands"}
+        lines = (("Claude Opus 4.8", "Claude Opus 5", "Claude Opus 5.6"), ("Claude Sonnet 4.6", "Claude Sonnet 5", "Claude Sonnet 5.6"),
+                 ("DeepSeek V4 Flash 0731", "DeepSeek V4.1 Flash"), ("DeepSeek V4", "DeepSeek V4 Pro 0813"), ("GLM 5.2", "GLM 5.3"),
+                 ("Gemini 3.5 Flash", "Gemini 3.7 Flash", "Gemini 3.8 Flash"), ("Grok 4.3", "Grok 4.5", "Grok 4.6"),
+                 ("MiniMax-M3", "MiniMax-M4"), ("Muse Spark 1.1", "Muse Spark 1.2"))
+        steps = [s for line in lines for s in zip(line, line[1:])]
+        smaller = sum(rise[new] < rise[old] for old, new in steps)
+
+        main, more = ((root/f).read_text(encoding="utf-8") for f in ("README.md", "map/README.md"))
+        share = f"in {round(100*won/len(pairs))}% of {len(pairs)} pairs"
+        upgrades = f"In {smaller} of {len(steps)} upgrades"
+        for said in (f"added {points(ready)} points on {len(ready)} tasks, and {both} of those are among the {len(yes['hidden'])}.",
+                     f"On {len(neither)} tasks with no missing rule and no ready-made answer, they added {points(neither)} points.",
+                     share, upgrades):
+            self.assertIn(said, main)
+        for said in (f"| {len(ready)} | {points(ready)} points (", f"| {len(neither)} | {points(neither)} points (",
+                     f"because {both} tasks have both", share, upgrades):
+            self.assertIn(said, more)
 
 
 if __name__ == "__main__":

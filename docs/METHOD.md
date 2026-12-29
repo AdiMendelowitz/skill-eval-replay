@@ -18,6 +18,7 @@ What does a success cost, and how often does the agent succeed? `tools/skill_eva
 
 - Python 3.13 with numpy 2.5.3 and scipy 1.18.1 produced the shipped coverage files and the archived-record analysis. `uv.lock` now pins numpy 2.5.5 and the same scipy.
 - The archived records behind the first analysis are not in the public repository.
+- This page covers the tool only. The rules of the study itself are in [PREREG](PREREG.md) and [PREREG-2](PREREG-2.md), and its later checks in [AB-CHECKS](AB-CHECKS.md).
 
 ## 1. Data model
 

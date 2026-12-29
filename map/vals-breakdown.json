@@ -1,0 +1,944 @@
+{
+ "source": "https://www.vals.ai/benchmarks/skillsbench",
+ "updated": "2026-12-21",
+ "licence": "CC BY 4.0",
+ "read": "2026-12-29",
+ "setups": [
+  {
+   "name": "Claude Fable 5.1",
+   "program": "OpenHands",
+   "without": {
+    "passed": 44.828,
+    "cost": 4.54135,
+    "seconds": 701.094,
+    "turns": 29.3,
+    "measured": 87,
+    "input_tokens": 162140655,
+    "cache_read_tokens": 150845352,
+    "output_tokens": 4324162
+   },
+   "with": {
+    "passed": 61.552,
+    "cost": 4.516559,
+    "seconds": 661.978,
+    "turns": 32.3,
+    "measured": 87,
+    "input_tokens": 171877224,
+    "cache_read_tokens": 160241536,
+    "output_tokens": 4148970
+   }
+  },
+  {
+   "name": "Claude Opus 4.8",
+   "program": "OpenHands",
+   "without": {
+    "passed": 43.674,
+    "cost": 5.343307,
+    "seconds": 1012.31,
+    "turns": 34.5,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 59.227,
+    "cost": 4.766601,
+    "seconds": 930.403,
+    "turns": 33.6,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "Claude Opus 5",
+   "program": "OpenHands",
+   "without": {
+    "passed": 45.191,
+    "cost": 2.81595,
+    "seconds": 568.579,
+    "turns": 29,
+    "measured": 87,
+    "input_tokens": 154834324,
+    "cache_read_tokens": 142545393,
+    "output_tokens": 3876627
+   },
+   "with": {
+    "passed": 60.441,
+    "cost": 2.508594,
+    "seconds": 505.008,
+    "turns": 29.2,
+    "measured": 87,
+    "input_tokens": 143410634,
+    "cache_read_tokens": 132773913,
+    "output_tokens": 3415547
+   }
+  },
+  {
+   "name": "Claude Opus 5.6",
+   "program": "OpenHands",
+   "without": {
+    "passed": 48.621,
+    "cost": 3.391278,
+    "seconds": 553.335,
+    "turns": 22.2,
+    "measured": 87,
+    "input_tokens": 181370454,
+    "cache_read_tokens": 152606297,
+    "output_tokens": 5804949
+   },
+   "with": {
+    "passed": 61.149,
+    "cost": 3.210924,
+    "seconds": 528.001,
+    "turns": 20.8,
+    "measured": 87,
+    "input_tokens": 160264933,
+    "cache_read_tokens": 132722105,
+    "output_tokens": 5589280
+   }
+  },
+  {
+   "name": "Claude Sonnet 4.6",
+   "program": "OpenHands",
+   "without": {
+    "passed": 27.827,
+    "cost": 1.296656,
+    "seconds": 899.527,
+    "turns": 25.4,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 49.052,
+    "cost": 1.382228,
+    "seconds": 860.178,
+    "turns": 26.3,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "Claude Sonnet 5",
+   "program": "OpenHands",
+   "without": {
+    "passed": 35.123,
+    "cost": 3.852227,
+    "seconds": 1016.621,
+    "turns": 60.1,
+    "measured": 87,
+    "input_tokens": 600645466,
+    "cache_read_tokens": 540932731,
+    "output_tokens": 7639669
+   },
+   "with": {
+    "passed": 46.476,
+    "cost": 2.89733,
+    "seconds": 911.674,
+    "turns": 55,
+    "measured": 87,
+    "input_tokens": 419063334,
+    "cache_read_tokens": 376374787,
+    "output_tokens": 7007639
+   }
+  },
+  {
+   "name": "Claude Sonnet 5.6",
+   "program": "OpenHands",
+   "without": {
+    "passed": 51.521,
+    "cost": 2.510747,
+    "seconds": 463.497,
+    "turns": 31.9,
+    "measured": 87,
+    "input_tokens": 386041823,
+    "cache_read_tokens": 338220272,
+    "output_tokens": 6506158
+   },
+   "with": {
+    "passed": 55.549,
+    "cost": 2.711812,
+    "seconds": 518.213,
+    "turns": 34.8,
+    "measured": 87,
+    "input_tokens": 374851338,
+    "cache_read_tokens": 322476207,
+    "output_tokens": 7274582
+   }
+  },
+  {
+   "name": "DeepSeek V4",
+   "program": "OpenHands",
+   "without": {
+    "passed": 27.226,
+    "cost": 0.416957,
+    "seconds": 514.864,
+    "turns": 34.5,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 51.274,
+    "cost": 0.397123,
+    "seconds": 495.558,
+    "turns": 35.8,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "DeepSeek V4 Flash 0731",
+   "program": "OpenHands",
+   "without": {
+    "passed": 38.252,
+    "cost": 0.151888,
+    "seconds": 495.441,
+    "turns": 48.9,
+    "measured": 87,
+    "input_tokens": 213950281,
+    "cache_read_tokens": 203866368,
+    "output_tokens": 4487261
+   },
+   "with": {
+    "passed": 50.668,
+    "cost": 0.12607,
+    "seconds": 411.963,
+    "turns": 45.1,
+    "measured": 87,
+    "input_tokens": 179542059,
+    "cache_read_tokens": 171547264,
+    "output_tokens": 3761085
+   }
+  },
+  {
+   "name": "DeepSeek V4 Pro 0813",
+   "program": "OpenHands",
+   "without": {
+    "passed": 42.056,
+    "cost": 0.423503,
+    "seconds": 794.407,
+    "turns": 43.9,
+    "measured": 87,
+    "input_tokens": 190337051,
+    "cache_read_tokens": 182421632,
+    "output_tokens": 4638844
+   },
+   "with": {
+    "passed": 53.829,
+    "cost": 0.374596,
+    "seconds": 674.652,
+    "turns": 40.4,
+    "measured": 87,
+    "input_tokens": 166718228,
+    "cache_read_tokens": 159346304,
+    "output_tokens": 4001937
+   }
+  },
+  {
+   "name": "DeepSeek V4.1 Flash",
+   "program": "OpenHands",
+   "without": {
+    "passed": 61.658,
+    "cost": 0.092261,
+    "seconds": 249.381,
+    "turns": 42.4,
+    "measured": 87,
+    "input_tokens": 172613624,
+    "cache_read_tokens": 165510528,
+    "output_tokens": 4085562
+   },
+   "with": {
+    "passed": 69.802,
+    "cost": 0.085117,
+    "seconds": 223.451,
+    "turns": 39.4,
+    "measured": 87,
+    "input_tokens": 156646701,
+    "cache_read_tokens": 149755691,
+    "output_tokens": 3699470
+   }
+  },
+  {
+   "name": "GLM 5.2",
+   "program": "OpenHands",
+   "without": {
+    "passed": 32.223,
+    "cost": 0.860085,
+    "seconds": 1271.286,
+    "turns": 30.3,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 45.077,
+    "cost": 0.811017,
+    "seconds": 1191.665,
+    "turns": 29.9,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "GLM 5.3",
+   "program": "OpenHands",
+   "without": {
+    "passed": 29.636,
+    "cost": 0.745393,
+    "seconds": 833.991,
+    "turns": 33.2,
+    "measured": 87,
+    "input_tokens": 135110631,
+    "cache_read_tokens": 124548693,
+    "output_tokens": 4018136
+   },
+   "with": {
+    "passed": 47.509,
+    "cost": 0.71406,
+    "seconds": 787.365,
+    "turns": 33.8,
+    "measured": 87,
+    "input_tokens": 132531652,
+    "cache_read_tokens": 122715179,
+    "output_tokens": 3744141
+   }
+  },
+  {
+   "name": "GLM 5.3 Flash",
+   "program": "OpenHands",
+   "without": {
+    "passed": 32.516,
+    "cost": 0.079756,
+    "seconds": 835.02,
+    "turns": 33.9,
+    "measured": 87,
+    "input_tokens": 123175073,
+    "cache_read_tokens": 112330027,
+    "output_tokens": 3884238
+   },
+   "with": {
+    "passed": 40.159,
+    "cost": 0.078103,
+    "seconds": 728.997,
+    "turns": 32.9,
+    "measured": 87,
+    "input_tokens": 123134529,
+    "cache_read_tokens": 111406933,
+    "output_tokens": 3387256
+   }
+  },
+  {
+   "name": "GPT 5.4 (xhigh)",
+   "program": "OpenHands",
+   "without": {
+    "passed": 48.905,
+    "cost": 2.136352,
+    "seconds": 529.018,
+    "turns": 31.1,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 51.711,
+    "cost": 2.044198,
+    "seconds": 542.281,
+    "turns": 33.2,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "GPT 5.5",
+   "program": "Codex",
+   "without": {
+    "passed": 48.693,
+    "cost": 1.459473,
+    "seconds": 273.347,
+    "turns": null,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 62.555,
+    "cost": 1.572689,
+    "seconds": 279.51,
+    "turns": null,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "GPT 5.5",
+   "program": "OpenHands",
+   "without": {
+    "passed": 49.875,
+    "cost": 2.535292,
+    "seconds": 399.041,
+    "turns": 25.2,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 62.209,
+    "cost": 2.54346,
+    "seconds": 414.615,
+    "turns": 28.8,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "GPT-5.6 Luna",
+   "program": "OpenHands",
+   "without": {
+    "passed": 45.189,
+    "cost": 0.250725,
+    "seconds": 346.964,
+    "turns": 39.3,
+    "measured": 87,
+    "input_tokens": 363179928,
+    "cache_read_tokens": null,
+    "output_tokens": 3134060
+   },
+   "with": {
+    "passed": 60.447,
+    "cost": 0.206587,
+    "seconds": 320.466,
+    "turns": 37.8,
+    "measured": 87,
+    "input_tokens": 289132649,
+    "cache_read_tokens": 263576033,
+    "output_tokens": 2947795
+   }
+  },
+  {
+   "name": "GPT-5.6 Sol",
+   "program": "OpenHands",
+   "without": {
+    "passed": 43.312,
+    "cost": 4.075143,
+    "seconds": 799.069,
+    "turns": 42,
+    "measured": 87,
+    "input_tokens": 244694742,
+    "cache_read_tokens": 215808640,
+    "output_tokens": 3406754
+   },
+   "with": {
+    "passed": 54.1,
+    "cost": 4.13999,
+    "seconds": 787.486,
+    "turns": 43.9,
+    "measured": 87,
+    "input_tokens": 248577490,
+    "cache_read_tokens": null,
+    "output_tokens": 3366486
+   }
+  },
+  {
+   "name": "GPT-5.6 Terra",
+   "program": "OpenHands",
+   "without": {
+    "passed": 48.842,
+    "cost": 1.932564,
+    "seconds": 448.406,
+    "turns": 36.9,
+    "measured": 87,
+    "input_tokens": 216541737,
+    "cache_read_tokens": 191843707,
+    "output_tokens": 3665571
+   },
+   "with": {
+    "passed": 58.895,
+    "cost": 1.75247,
+    "seconds": 415.068,
+    "turns": 35.6,
+    "measured": 87,
+    "input_tokens": 198738807,
+    "cache_read_tokens": 175914584,
+    "output_tokens": 3397716
+   }
+  },
+  {
+   "name": "Gemini 3.5 Flash",
+   "program": "OpenHands",
+   "without": {
+    "passed": 40.971,
+    "cost": 1.395394,
+    "seconds": 478.715,
+    "turns": 51.4,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 52.737,
+    "cost": 1.253121,
+    "seconds": 435.011,
+    "turns": 49,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "Gemini 3.7 Flash",
+   "program": "OpenHands",
+   "without": {
+    "passed": 44.887,
+    "cost": 1.850461,
+    "seconds": 190.076,
+    "turns": 59.2,
+    "measured": 87,
+    "input_tokens": 353782248,
+    "cache_read_tokens": 293352030,
+    "output_tokens": 3512262
+   },
+   "with": {
+    "passed": 65.891,
+    "cost": 1.799454,
+    "seconds": 185.651,
+    "turns": 59.2,
+    "measured": 87,
+    "input_tokens": 339246665,
+    "cache_read_tokens": 278427507,
+    "output_tokens": 3141290
+   }
+  },
+  {
+   "name": "Gemini 3.8 Flash",
+   "program": "OpenHands",
+   "without": {
+    "passed": 41.046,
+    "cost": 2.612455,
+    "seconds": 276.145,
+    "turns": 109,
+    "measured": 87,
+    "input_tokens": 477984077,
+    "cache_read_tokens": 396638792,
+    "output_tokens": 6102649
+   },
+   "with": {
+    "passed": 57.985,
+    "cost": 2.336944,
+    "seconds": 235.201,
+    "turns": 97.4,
+    "measured": 87,
+    "input_tokens": 431449450,
+    "cache_read_tokens": 358409114,
+    "output_tokens": 5332298
+   }
+  },
+  {
+   "name": "Grok 4.3",
+   "program": "OpenHands",
+   "without": {
+    "passed": 19.305,
+    "cost": 0.361569,
+    "seconds": 278.486,
+    "turns": 32.5,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 40.638,
+    "cost": 0.419712,
+    "seconds": 277.173,
+    "turns": 36.4,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "Grok 4.5",
+   "program": "OpenHands",
+   "without": {
+    "passed": 48.808,
+    "cost": 0.624629,
+    "seconds": 164.363,
+    "turns": 18.5,
+    "measured": 87,
+    "input_tokens": 65297053,
+    "cache_read_tokens": 58793728,
+    "output_tokens": 1989869
+   },
+   "with": {
+    "passed": 66.034,
+    "cost": 0.578155,
+    "seconds": 135.652,
+    "turns": 17.6,
+    "measured": 87,
+    "input_tokens": 60938476,
+    "cache_read_tokens": 54906752,
+    "output_tokens": 1759727
+   }
+  },
+  {
+   "name": "Grok 4.6",
+   "program": "OpenHands",
+   "without": {
+    "passed": 38.167,
+    "cost": 1.043785,
+    "seconds": 923.375,
+    "turns": 21.7,
+    "measured": 87,
+    "input_tokens": 78273528,
+    "cache_read_tokens": 54599424,
+    "output_tokens": 2693563
+   },
+   "with": {
+    "passed": 55.766,
+    "cost": 0.921477,
+    "seconds": 808.117,
+    "turns": 19.7,
+    "measured": 87,
+    "input_tokens": 66552688,
+    "cache_read_tokens": 44729600,
+    "output_tokens": 2359594
+   }
+  },
+  {
+   "name": "Inkling",
+   "program": "OpenHands",
+   "without": {
+    "passed": 18.522,
+    "cost": 0.900978,
+    "seconds": 993.183,
+    "turns": 117,
+    "measured": 87,
+    "input_tokens": 268365098,
+    "cache_read_tokens": 254202752,
+    "output_tokens": 4816449
+   },
+   "with": {
+    "passed": 26.091,
+    "cost": 0.826622,
+    "seconds": 938.657,
+    "turns": 109.5,
+    "measured": 87,
+    "input_tokens": 250680675,
+    "cache_read_tokens": 237642368,
+    "output_tokens": 4358508
+   }
+  },
+  {
+   "name": "Inkling 2 Mini",
+   "program": "OpenHands",
+   "without": {
+    "passed": 37.056,
+    "cost": 0.226576,
+    "seconds": 265.24,
+    "turns": 80.5,
+    "measured": 87,
+    "input_tokens": 437997350,
+    "cache_read_tokens": 412145280,
+    "output_tokens": 6939882
+   },
+   "with": {
+    "passed": 43.236,
+    "cost": 0.208755,
+    "seconds": 236.593,
+    "turns": 74.6,
+    "measured": 87,
+    "input_tokens": 409608653,
+    "cache_read_tokens": 385719168,
+    "output_tokens": 6013457
+   }
+  },
+  {
+   "name": "Inkling Small",
+   "program": "OpenHands",
+   "without": {
+    "passed": 21.893,
+    "cost": 0.146387,
+    "seconds": 724.796,
+    "turns": 57,
+    "measured": 87,
+    "input_tokens": 132634067,
+    "cache_read_tokens": 125264384,
+    "output_tokens": 2507418
+   },
+   "with": {
+    "passed": 33.582,
+    "cost": 0.148059,
+    "seconds": 700.919,
+    "turns": 57.7,
+    "measured": 87,
+    "input_tokens": 135375154,
+    "cache_read_tokens": 128081365,
+    "output_tokens": 2506756
+   }
+  },
+  {
+   "name": "Kimi K2.7 Code",
+   "program": "OpenHands",
+   "without": {
+    "passed": 30.435,
+    "cost": 0.437463,
+    "seconds": 810.019,
+    "turns": 36.6,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 50.036,
+    "cost": 0.443192,
+    "seconds": 803.827,
+    "turns": 38,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "Ling 3.0 Flash",
+   "program": "OpenHands",
+   "without": {
+    "passed": 18.185,
+    "cost": 0.064236,
+    "seconds": 324.893,
+    "turns": 37,
+    "measured": 87,
+    "input_tokens": 137587646,
+    "cache_read_tokens": 95625410,
+    "output_tokens": 4479820
+   },
+   "with": {
+    "passed": 27.946,
+    "cost": 0.060905,
+    "seconds": 292.431,
+    "turns": 37.4,
+    "measured": 87,
+    "input_tokens": 137709477,
+    "cache_read_tokens": 97666485,
+    "output_tokens": 3774889
+   }
+  },
+  {
+   "name": "Mercury 2.5",
+   "program": "OpenHands",
+   "without": {
+    "passed": 9.133,
+    "cost": 0.074157,
+    "seconds": 36.37,
+    "turns": 45.2,
+    "measured": 87,
+    "input_tokens": 114596930,
+    "cache_read_tokens": 97107827,
+    "output_tokens": 1348921
+   },
+   "with": {
+    "passed": 18.061,
+    "cost": 0.101286,
+    "seconds": 49.364,
+    "turns": 60.8,
+    "measured": 87,
+    "input_tokens": 153305110,
+    "cache_read_tokens": 129175396,
+    "output_tokens": 1869914
+   }
+  },
+  {
+   "name": "MiniMax-M3",
+   "program": "OpenHands",
+   "without": {
+    "passed": 26.072,
+    "cost": 0.596591,
+    "seconds": 1063.092,
+    "turns": 59.9,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 51.497,
+    "cost": 0.504553,
+    "seconds": 927.977,
+    "turns": 56.2,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "MiniMax-M4",
+   "program": "OpenHands",
+   "without": {
+    "passed": 39.454,
+    "cost": 0.472588,
+    "seconds": 628.485,
+    "turns": 51.1,
+    "measured": 87,
+    "input_tokens": 267312296,
+    "cache_read_tokens": 254531604,
+    "output_tokens": 5859368
+   },
+   "with": {
+    "passed": 57.989,
+    "cost": 0.395324,
+    "seconds": 543.542,
+    "turns": 45.1,
+    "measured": 87,
+    "input_tokens": 224599325,
+    "cache_read_tokens": 214662383,
+    "output_tokens": 5067901
+   }
+  },
+  {
+   "name": "Muse Spark 1.1",
+   "program": "OpenHands",
+   "without": {
+    "passed": 46.266,
+    "cost": 0.462228,
+    "seconds": 364.452,
+    "turns": 34.1,
+    "measured": 87,
+    "input_tokens": 161447224,
+    "cache_read_tokens": 156230565,
+    "output_tokens": 2413748
+   },
+   "with": {
+    "passed": 59.189,
+    "cost": 0.449432,
+    "seconds": 376.268,
+    "turns": 34.9,
+    "measured": 87,
+    "input_tokens": 156965446,
+    "cache_read_tokens": 151204800,
+    "output_tokens": 2169185
+   }
+  },
+  {
+   "name": "Muse Spark 1.2",
+   "program": "OpenHands",
+   "without": {
+    "passed": 40.591,
+    "cost": 0.696442,
+    "seconds": 818.489,
+    "turns": 46.5,
+    "measured": 87,
+    "input_tokens": 200417920,
+    "cache_read_tokens": 184220685,
+    "output_tokens": 2990775
+   },
+   "with": {
+    "passed": 53.036,
+    "cost": 0.648998,
+    "seconds": 780.011,
+    "turns": 45.5,
+    "measured": 87,
+    "input_tokens": 190119972,
+    "cache_read_tokens": 175428243,
+    "output_tokens": 2772699
+   }
+  },
+  {
+   "name": "Qwen 3.7 Plus",
+   "program": "OpenHands",
+   "without": {
+    "passed": 31.145,
+    "cost": 0.147401,
+    "seconds": 811.189,
+    "turns": 30.2,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   },
+   "with": {
+    "passed": 54.296,
+    "cost": 0.137331,
+    "seconds": 724.46,
+    "turns": 29.5,
+    "measured": null,
+    "input_tokens": null,
+    "cache_read_tokens": null,
+    "output_tokens": null
+   }
+  },
+  {
+   "name": "Qwen 3.8 27B",
+   "program": "OpenHands",
+   "without": {
+    "passed": 19.117,
+    "cost": 0.829339,
+    "seconds": 428.836,
+    "turns": 30.4,
+    "measured": 87,
+    "input_tokens": 121702103,
+    "cache_read_tokens": 0,
+    "output_tokens": 3767133
+   },
+   "with": {
+    "passed": 38.106,
+    "cost": 0.81809,
+    "seconds": 401.009,
+    "turns": 30.6,
+    "measured": 87,
+    "input_tokens": 121205913,
+    "cache_read_tokens": 0,
+    "output_tokens": 3523618
+   }
+  },
+  {
+   "name": "Qwen 3.8 Max",
+   "program": "OpenHands",
+   "without": {
+    "passed": 30.255,
+    "cost": 0.558577,
+    "seconds": 997.703,
+    "turns": 25.7,
+    "measured": 87,
+    "input_tokens": 84467838,
+    "cache_read_tokens": 78288640,
+    "output_tokens": 2777604
+   },
+   "with": {
+    "passed": 42.011,
+    "cost": 0.524988,
+    "seconds": 948.433,
+    "turns": 24.6,
+    "measured": 87,
+    "input_tokens": 81579115,
+    "cache_read_tokens": 75471360,
+    "output_tokens": 2431763
+   }
+  }
+ ]
+}

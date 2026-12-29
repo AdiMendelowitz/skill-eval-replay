@@ -19,6 +19,7 @@ jobs:
       - run: uv run python tools/test_replay.py
       - run: uv run python tools/test_study_scripts.py
       - run: uv run python tools/test_second_dataset.py
+      - run: uv run python tools/test_ab_checks.py
       - run: uv run python -m scripts.replay_gates
       - run: uv run python -m scripts.s2_verify
       - run: uv run python -m scripts.build_readme --check --public

@@ -130,6 +130,16 @@ On 2026-12-28 four statements were corrected or added. No number, result or rule
 - RESULTS says that the rule counts a false verdict and a missed gain as equally bad, and that this is a choice.
 - S2 names the paper whose count it reproduces.
 
+### Later checks and the order of the README (2026-12-29)
+
+No number, result or rule changed.
+
+- The A/B-test checks, the skills map and the page on where skills help were added. All of them were chosen after the results.
+- The README now opens with what skills added on the benchmark. The outcome sentence of the main comparison is unchanged and moved to the section on nine tasks against three.
+- RESULTS now says that four tasks have only placeholders in their skill folders, as an audit found, and why it counts 14 tasks lower with skills where the README counts 13.
+- Two Claude readers judged the public files of 87 tasks by [a rule written before they started](../map/READING-RULE.md). They looked for rules that only the skill states, ready-made answers and graders that check something stated nowhere. The page on where skills help shows the results, and `map/without_hidden_rules.py` repeats the section 8 decision without the 22 tasks that have such a rule. It is not in PREREG and cannot change the headline or the outcome sentence.
+- The same page gained a section on agents, prices and upgrades. Its questions were chosen after the results.
+
 ## The second dataset (2026-12-23 and 2026-12-24)
 
 - The rules of part 2 were corrected twice before their fingerprint was saved: once for the names of the report files, and once because a check failed by chance on made-up data. No result file had been opened.

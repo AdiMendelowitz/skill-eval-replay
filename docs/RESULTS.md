@@ -38,12 +38,13 @@ Where does the answer in the [README](../README.md) come from? This page shows t
 - The saving is larger than the loss by 0.4 points, with a 95% interval from 0.1 to 0.7 for simulation noise alone.
 - The recommendation is the same when effects vary less or more between tasks, with only the task and setup pairs that have exactly 3 trials on each side, and with one setup per model.
 
-Four checks were added after the rules were published:
+Five checks were added after the rules were published:
 
 - With one setup left out at a time, 17 of 17 runs give the same recommendation.
 - With one model left out at a time, 14 of 14 do.
 - In 1 of the setup runs and 1 of the model runs, the decision changes when effects vary less or more between tasks.
 - Without the three tasks that an audit questioned ([limits](#limits)), the main comparison recommends 9 x 1. False verdicts are 8.3% at 3 x 3 and 5.0% at 9 x 1, and correct ones 21.4% and 18.4%. The same holds when effects vary less or more between tasks.
+- Without the 22 tasks where [only the skill states a rule that the grader checks](../map/README.md#when-do-skills-help-most), the main comparison also recommends 9 x 1. False verdicts are 7.1% at 3 x 3 and 4.4% at 9 x 1, and correct ones 20.6% and 18.2%. The recommendation changes to neither layout when effects vary less between tasks.
 
 ## What changes from setup to setup?
 
@@ -84,6 +85,8 @@ Three more sizes, with the same rule, averaged over the 17 setups:
 <!-- /figure -->
 
 The false verdicts of the main result assume that a skill helps some tasks and hurts others, with an average of zero. When it changes nothing on any task, the two layouts are level: 4.0% false verdicts at 3 x 3 and 4.4% at 9 x 1. So the case for nine tasks rests on tasks reacting differently, which [they do in this benchmark](S2.md).
+
+More tasks also beat more repeats on false verdicts at 36 and 60 runs, but they notice slightly fewer real gains ([the table](AB-CHECKS.md)).
 
 ## A second set of runs
 
@@ -228,6 +231,7 @@ Can a skill make an agent worse? We did not find significant harm on any of the 
 </picture>
 <!-- /figure -->
 
+- Averaged over the agent setups instead of over all runs, 13 of the 89 tasks score lower with skills, as the [README](../README.md#skills-helped-on-most-tasks) shows. One task changes sides.
 - Each task has its own permutation test for a lower pass rate with skills, stratified by setup, with Benjamini-Hochberg at 10%.
 - More tasks score lower with skills than one shared effect would produce, so the benefit varies by task ([the reanalysis](S2.md)).
 - A task with no true effect can still score lower by chance. An independent reanalysis ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)) also found no significant loss on any task.
@@ -303,10 +307,13 @@ In the first figure, the 10 comparisons pair the project's 5 placebo arms. The e
 - A task that always fails can only gain, and one that always passes can only lose, so planted effects depend on how hard the task is.
 - The leaderboard favours runs that finished and were scored ([arXiv 2602.12670](https://arxiv.org/abs/2602.12670), appendices D and N). These trials may share that selection, and evals with many timeouts could behave worse.
 - An audit ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)) found three tasks whose grading depends on something that only the skill states. Two were confirmed by running the grader and one by reading the source. They carry about 17% of the summed lift in its data. The main result keeps them.
-- The same audit found that one agent tool, OpenHands, listed 48 built-in skills in 155 of 184 runs with skills that it checked. Seven of the 17 setups here use OpenHands, so their runs may include skills other than the ones under test.
+- Two Claude readers later found such a rule in 22 of the 87 tasks that have public files. Skills added 37 points on those and 11 on the other 65, so [part of the average gain](../map/README.md#when-do-skills-help-most) comes from being told what the grader checks.
+- The same audit found that one agent tool, OpenHands, listed 48 built-in skills in 155 of 184 runs with skills that it checked. Seven of the 17 setups here use OpenHands, so their runs may include skills other than the ones under test. It also found four tasks whose skill folders hold only placeholders. We kept all of them.
 
 ## What was already known
 
+- The [SkillsBench paper](https://arxiv.org/abs/2602.12670) already reports that skills raise the average pass rate, and that some tasks score lower with them.
+- Zhang and Long ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)) audited the benchmark and analysed its trials again. They also find a real average gain and no task with a significant loss.
 - SkillCheck publishes a simulated table of its own false verdicts.
 - [dotnet/skills issue 952](https://github.com/dotnet/skills/issues/952) reran a real gate and saw verdicts flip.
 - Miller ([arXiv 2411.00640](https://arxiv.org/abs/2411.00640)) already splits the uncertainty of an eval between questions and repeats. The planning figures here apply that idea to skills.
@@ -333,6 +340,7 @@ uv run python -m scripts.build_readme --public --check
 uv run python tools/test_second_dataset.py
 uv run python -m scripts.second_dataset --out out/mine/second-dataset.json --parts out/mine/parts
 uv run python -m scripts.more_sizes
+uv run python -m scripts.ab_checks
 ```
 
 - Use a git clone. A zip download fails, because the runner reads the commit history.
@@ -347,6 +355,7 @@ uv run python -m scripts.more_sizes
 <!-- /figure -->
 
 - The rules were published before the results existed: [PREREG at commit 2de056c](https://github.com/AdiMendelowitz/skill-eval-replay/blob/2de056c3afeab99d18238e6bcc15ca363b5d7cb0/PREREG.md). The copy here is `docs/PREREG.md`.
+- The [A/B-test checks](AB-CHECKS.md) and the page on [where skills help](../map/README.md) were chosen after the results.
 - Later readings and changes are in [DEVIATIONS](DEVIATIONS.md).
 - The header of the results files names a commit of a private repository. `scripts.replay_check` compares everything else for the main study. For the second one, compare all but the header.
 - PREREG's `6612e34` refers to the function `passrate_diff` in `tools/skill_eval_stats.py`.

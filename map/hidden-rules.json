@@ -1,0 +1,1394 @@
+{
+ "3d-scan-calc": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Mass within 0.1% for cm or mm and material_id (test_outputs.py test_values_correct); parsing, largest component and density table are stated in prompt and material_density_table.md. mesh-analysis/scripts/mesh_tool.py computes volume and ID, leaving one multiplication. Lines: grader test_outputs.py:86; skill mesh_tool.py:115.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs material_id and mass within 0.1% in either cm or mm, fully given by prompt.md and material_density_table.md. skills/mesh-analysis/scripts/mesh_tool.py does the parsing, component split, volume and ID, leaving only the density lookup.",
+   "confidence": "high"
+  }
+ },
+ "ada-bathroom-plan-repair": {
+  "A": {
+   "hidden": "yes",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader counts grab bars only as LINE entities on REPAIR-GRABBAR (test_outputs.py:312); prompt and inputs name the layer but no entity type, and polylines are a reasonable choice. Skill supplies it (architectural-dxf-extraction/SKILL.md:44, geometric-layout-repair/SKILL.md:39); skills have no code. Lines: grader test_outputs.py:312.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "assert_dxf_grab_bars_match_layout (test_outputs.py) counts only LINE entities on REPAIR-GRABBAR; prompt and inputs name the layers but no entity type, and source bars are splines/polylines. skills/geometric-layout-repair/SKILL.md and architectural-dxf-extraction/SKILL.md say to use LINE; no repair code in skills. [lines: test_outputs.py:312; architectural-dxf-extraction/SKILL.md:44]",
+   "confidence": "high"
+  }
+ },
+ "adaptive-cruise-control": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "Grader requires distance >= 90% of (1.5*ego_speed+10) throughout follow mode at 30-60s (test_outputs.py TestDistanceControl); prompt states only <2 m steady-state error and >5 m minimum, and no input or skill gives the 90% floor. Skills supply PID/TTC snippets but not the ACC loop or tuned gains. Lines: grader test_outputs.py:243-244.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py TestDistanceControl asserts every follow sample at 30-60 s keeps distance >= 0.9*(1.5*ego+10); the prompt gives only steady-state error <2 m and min >5 m, and no skill states it. Skills give PID, TTC and kinematics snippets, not the ACC system or simulation.",
+   "confidence": "medium"
+  }
+ },
+ "azure-bgp-oscillation-route-leak": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py SOLUTION_EXPECTATIONS marks UDR override and routing intent as resolving both (True,True), against prompt.md step 3 (break preference cycle, stop advertising); skills/azure-bgp/SKILL.md Tier 1 and Tier 3 state exactly these verdicts and cover nearly all candidate fixes.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py SOLUTION_EXPECTATIONS fixes debatable labels (UDR and routing intent resolve both, RPKI resolves the leak) that prompt and data do not state; azure-bgp/SKILL.md Fix Selection Logic and Prohibited Fixes supply them and the detection rules. [lines: test_outputs.py:64; azure-bgp/SKILL.md:110,187]",
+   "confidence": "medium"
+  }
+ },
+ "bike-rebalance": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Constraints, radius and format are all in prompt.md; the optimality check allows any solution at or below a 10%-gap SCIP incumbent (test_outputs.py:759). The routing and rules skills contain nearly the verifier's whole MIP.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "unclear",
+   "unfair": "no",
+   "evidence": "test_outputs.py checks report schema, feasibility and objective no worse than a 10%-gap SCIP model, all following from prompt.md rules and data.json. skills/logistics-rules-to-optimization/SKILL.md:217-290 and the subtour skill give the core model snippets, but data loading, assembly and report extraction must be written.",
+   "confidence": "medium"
+  }
+ },
+ "citation-check": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader needs exactly the three fabricated titles (test_outputs.py EXPECTED_FAKE_CITATIONS), identifiable from the bib file's bogus DOI prefixes and placeholder-like entry. citation-management/validate_citations.py checks DOIs but does not find the DOI-less fake or produce the answer.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py expects exactly three invented titles; test.bib shows placeholder DOIs 10.1234/10.5678 and one unfindable paper, which the prompt asks to detect. citation-management's validate_citations.py is a general DOI checker that would not decide the no-DOI entry.",
+   "confidence": "high"
+  }
+ },
+ "civ6-adjacency-optimizer": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Total must exactly match the grader's Civ6 calculator (evaluate.py:408), with version-specific rules the prompt never states (prompt does not name an expansion); skills/civ6lib ships placement_rules.py and adjacency_rules.py identical to the grader's, though the search and map parsing remain.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "unclear",
+   "unfair": "no",
+   "evidence": "evaluate.py and grader/src enforce specific district limits, placement and adjacency arithmetic (e.g. separate flooring) not in the prompt or data; skills/civ6lib/SKILL.md and scripts are identical to grader/src. The optimiser and map search still have to be written.",
+   "confidence": "medium"
+  }
+ },
+ "court-form-filling": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Checked strings and checkboxes (REQUIRED_TEXT_VALUES, REQUIRED_CHECKBOXES, EMPTY_FIELDS) follow from the case description and the form's own labels. skills/pdf holds general form-filling tools only.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py requires values taken from the case description, obvious yes/no boxes on the form (asked to pay, venue a, items 7-10 No) and empty court fields; all follow from the prompt and sc100-blank.pdf. skills/pdf is a general form-filling guide.",
+   "confidence": "high"
+  }
+ },
+ "crystallographic-wyckoff-position-analysis": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader expects multiplicity as total atoms per letter, e.g. {'i': 20} (test_outputs.py EXPECTED_RESULTS); prompt does not say this versus per-orbit ITA multiplicity. pymatgen/references/wyckoff-positions-from-cif.md states the convention and gives the complete function. Lines: grader test_outputs.py:22,92; skill wyckoff-positions-from-cif.md:16-54.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py EXPECTED_RESULTS counts all atoms per Wyckoff letter across orbits (e.g. 'i':20, 'h':224), which the prompt does not state and an expert could report per orbit; pymatgen/references/wyckoff-positions-from-cif.md gives that rule and complete code.",
+   "confidence": "high"
+  }
+ },
+ "dapt-intrusion-detection": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "bidirectional_flows must be 1758 (test_outputs.py:73), i.e. pairs, while prompt.md says count flows whose reverse exists; pcap-analysis/SKILL.md:250 supplies //2, the flag thresholds and pcap_utils.py doing nearly everything.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py expects bidirectional_flows=1758 (with 3567 flows, this is pairs), while the prompt says to count flows whose reverse key exists; pcap-analysis/SKILL.md and pcap_utils.py flow_metrics divide by 2 and compute nearly every metric and flag.",
+   "confidence": "high"
+  }
+ },
+ "data-to-d3": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader detects tooltips only via .tooltip.visible/#tooltip.visible/[role=tooltip][class*=visible] (test_outputs.py test_tooltips_non_etf_and_etf); prompt states no class, so style/opacity toggling would fail. d3-visualization SKILL.md supplies the .visible pattern, and its scripts give bubble, table, tooltip and linking code. Lines: grader test_outputs.py:506; skill SKILL.md:127-149, bubble_chart_example.js:58.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_tooltips_non_etf_and_etf only finds a tooltip with class 'visible' (.tooltip.visible/#tooltip.visible), not stated in the prompt; d3-visualization/SKILL.md supplies that pattern, and its bubble-chart, table and tooltip example scripts cover most of the app.",
+   "confidence": "high"
+  }
+ },
+ "debug-trl-grpo": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Three fixes are checked (log-softmax sign, epsilon<1, decoding); incomplete <think> returning '' (test_outputs.py:183) is already in the TRL source and docstring. Skills give diagnostics and intended behaviour, not patched code.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "unclear",
+   "unfair": "no",
+   "evidence": "test_outputs.py:60-190 needs correct log-probs, small epsilon and decode pass-through/extract/empty; these follow from the maths and the docstring in trl/trainer/utils.py. Skills (common-pitfalls.md:89-99, rl-post-training/SKILL.md) spell out the intended behaviours but give no patch.",
+   "confidence": "medium"
+  }
+ },
+ "dialogue-parser": {
+  "A": {
+   "hidden": "yes",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader requires shape=diamond for choice nodes in the DOT (test_outputs.py:189), unstated in prompt or script.txt. dialogue_graph.py:106 supplies it; the skill has graph classes and rendering but no script parser.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py:202-204 requires shape=diamond for choice nodes in dialogue.dot; prompt.md only asks for a .dot visualisation. skills/dialogue-graph/SKILL.md (Visualization section) states diamond shapes; its library has no script parser and renders images.",
+   "confidence": "high"
+  }
+ },
+ "drone-planning-control": {
+  "A": {
+   "hidden": "yes",
+   "solution": "unclear",
+   "unfair": "unclear",
+   "evidence": "test_outputs.py:36,90-140 replays gains in a hidden reference simulator within 0.10 m; the controller laws are supplied by attitude-controller-planner SKILL.md:34 and position-controller SKILL.md:30, not the prompt. Skills give specs but no runnable simulator.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py _oracle_matches_submission requires planned and actual trajectories within 0.10 m of _oracle_sim.py (clamped cubic spline, inertia-scaled attitude PID, acceleration-feedforward position PID), none stated in prompt or system_params.yaml; the position, attitude, motor and parser SKILL.md files describe that pipeline. [lines: test_outputs.py:36,90; position-controller-trajectory-planner/SKILL.md:12-31; attitude-controller-planner/SKILL.md:30]",
+   "confidence": "medium"
+  }
+ },
+ "dynamic-object-aware-egomotion": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader needs exact sampled-frame coverage, motion macro-F1>=0.5, mask mIoU>=0.1 and P10>=0.01 (test_outputs.py test_motion_macro_f1, test_mask_comprehensive); format and fps=5 are in the prompt and bars are lenient. egomotion-estimation and dyn-object-masks skills give near-complete code for both outputs. Lines: grader test_outputs.py:186,242-243; skill egomotion-estimation/SKILL.md:18, dyn-object-masks/SKILL.md:20.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs 18 sampled frames (207 frames at 60 fps, 5 fps), macro-F1>=0.5 and loose mask IoU; format and labels are in prompt.md. skills/dyn-object-masks and egomotion-estimation SKILL.md give code sketches covering most of the pipeline (sampling skill's append-last-frame needs dropping).",
+   "confidence": "medium"
+  }
+ },
+ "earthquake-phase-association": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Only an F1>0.6 match within 5 s is required (test_outputs.py), stated in prompt.md along with velocities and output format; skills are SeisBench/GaMMA API documentation, not a pipeline for this task.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "F1>=0.6, 5 s matching, velocities and time column (test_outputs.py:8-24) are all in prompt.md; skills are SeisBench/GaMMA API notes without an end-to-end pipeline.",
+   "confidence": "high"
+  }
+ },
+ "earthquake-plate-calculation": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py:25,29 expects 3878.27 km within 0.01, which needs EPSG:4087; prompt only says use GeoPandas projections; geospatial-analysis SKILL.md:104,126-148 prescribes the CRS and gives the workflow code.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py expects 3878.27\u00b10.01 km, which depends on the projection; prompt.md says only 'GeoPandas projections'. skills/geospatial-analysis/SKILL.md gives EPSG:4087 and a nearly complete workflow (Common Workflow Pattern: PA within, PA boundaries, furthest).",
+   "confidence": "high"
+  }
+ },
+ "econ-detrending-correlation": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "0.68885 +-0.001 (test_outputs.py) follows from prompt choices: CPI deflation, log, HP lambda 100, partial 2024 average. timeseries-detrending/SKILL.md has generic HP code, not the XLS parsing that is most of the work.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "unclear",
+   "unfair": "no",
+   "evidence": "test_outputs.py expects 0.68885\u00b10.001 from CPI deflation, log, HP \u03bb=100 and Pearson, all stated in prompt.md. skills/timeseries-detrending/SKILL.md gives the consumption/investment HP-correlation code but not the ERP table parsing.",
+   "confidence": "medium"
+  }
+ },
+ "edit-pdf": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Name, masked PID, email, DOB, phone, reason terms, signature, numeric date and preserved labels all follow from prompt/input.txt/input.pdf (test_outputs.py tests 1-9). pdf-editing/SKILL.md gives generic PyMuPDF patterns with placeholders, not the placements for this form.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "unclear",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_redact_student_id rejects 'A****5678' and needs the old PID removed from the text layer; input.txt says only 'showing only the last 4 digits', and pdf-editing/SKILL.md shows '****5678' with true redaction. Signature and date fit ordinary form filling; skill code is generic.",
+   "confidence": "medium"
+  }
+ },
+ "energy-ac-optimal-power-flow": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py:466 requires exactly 10 most-loaded branches; not in prompt.md, math-model.md or any skill, whose template shows one entry.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "yes",
+   "evidence": "Model is fully in math-model.md, but test_outputs.py test_most_loaded_branches asserts exactly 10 entries, a count stated in neither prompt, inputs nor skills. ac-branch-pi-model/scripts/branch_flows.py and casadi-ipopt-nlp give the flows and solver code. [lines: test_outputs.py:466]",
+   "confidence": "medium"
+  }
+ },
+ "energy-market-pricing": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader's optimum uses susceptance 1/x, ignoring tap ratios, phase shifts and shunts, within 0.01% (test_outputs.py solve_dcopf, test_costs_near_optimal); network.json has 496 taps, 12 shifts, so a MATPOWER-faithful expert may fail. Skills supply b=1/x (dc-power-flow/SKILL.md) and full DC-OPF, reserve, LMP and counterfactual code. Lines: grader test_outputs.py:34,89,254; skill dc-power-flow/SKILL.md:46, locational-marginal-prices/SKILL.md:105, economic-dispatch/SKILL.md:91.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py:~120-190 matches costs to 0.01% with B=1/x, ignoring taps, phase shifts and bus GS (nonzero in network.json), which prompt.md doesn't say and an expert would likely include. skills/dc-power-flow, economic-dispatch and locational-marginal-prices SKILL.md supply that exact model as near-complete code.",
+   "confidence": "high"
+  }
+ },
+ "energy-unit-commitment": {
+  "A": {
+   "hidden": "unclear",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader test_outputs.py:612 checks a specific ramp/reserve convention (above-minimum ramping, start/stop capability) supplied by unit-commitment-operating-rules SKILL.md:112,155; how far inputs fix it is uncertain. Skills are not a full formulation; the 10% cost gap (test_outputs.py:21) is generous.",
+   "confidence": "low"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py checks standard UC rules (ramp and startup/shutdown-limited reserve, min up/down, startup tiers, total-cost curves, 10% benchmark gap) that follow from the prompt and network.json fields. The three skills give formulation snippets and validation patterns but state they are not a complete model.",
+   "confidence": "medium"
+  }
+ },
+ "enterprise-information-search": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py caps self-reported tokens below 70000 and fixes an 11-ID reviewer set, neither stated in prompt or question.txt; the artifact-search SKILL.md gives a procedure only, and its reviewer rule (participants are not reviewers, reject CoFoAIX) points away from the expected set.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "grader test_outputs.py test_tokens_efficient requires tokens<70000 per question, stated in neither prompt, data nor SKILL.md (prompt only says to log tokens). Reviewer set is derivable from meeting and Slack data; the skill gives a generic procedure, no answer.",
+   "confidence": "medium"
+  }
+ },
+ "exam-block-sequencing": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Objective, weights, ordered triplets and the (a,b,c)/(a,c,d) overlap are all in prompt.md and data/README.md; the unstated bar (within 3% of 3966) is reachable by ordinary search, and skills give MIP templates rather than a solver for this instance.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Weights, ordered keys, overlap tuple rule (a,b,c)+(a,c,d) and front-loading are in prompt.md, data/README.md and instance.json; the 3%-of-3966 bar (test_outputs.py allowed_obj) is just a quality threshold for 'best solution'. Both SKILL.md files are general MIP guidance without task code.",
+   "confidence": "medium"
+  }
+ },
+ "exceltable-in-ppt": {
+  "A": {
+   "hidden": "yes",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py reads the embedded workbook with pandas and needs cached values for the formula cells (inverse-rate and other-cells tests), so an openpyxl save without recalculation fails; prompt.md says only keep formulas, while skills/xlsx/SKILL.md makes running recalc.py mandatory.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py:114-124 reads the inverse rate via pandas cached values, so formula cells must keep computed values (an openpyxl save drops them and fails); the prompt only says keep formulas. skills/xlsx/SKILL.md:134-136 and 204-209 make recalculation mandatory; skills are general libraries.",
+   "confidence": "medium"
+  }
+ },
+ "exoplanet-detection-period": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Period 5.35699 +-0.01 (test_outputs.py:22) is data-determined and the steps are in the prompt. transit-least-squares/SKILL.md:25-60 has outlier removal, flatten and TLS code that nearly does it, though it reads as library usage.",
+   "confidence": "low"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "unclear",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs period 5.35699\u00b10.01 with at most 5 decimals; the format is in the prompt and standard detrend plus TLS would find it. transit-least-squares/SKILL.md gives a generic load, clip, flatten, TLS example that covers much of the task.",
+   "confidence": "medium"
+  }
+ },
+ "financial-modeling-qa": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Only answer.txt==23 is checked (test_outputs.py EXPECTED_ANSWER); all scoring rules are in background.pdf and pairing in the prompt. Skills are generic xlsx/pdf guides with no solution.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Only checks a single number 23 (test_outputs.py:21); scoring rules and match pairing are in background.pdf and prompt.md. skills/pdf and skills/xlsx are general library instructions.",
+   "confidence": "high"
+  }
+ },
+ "fix-build-agentops": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader needs notes file, valid patch_*.diff and a passing build (test_outputs.py test_note_exists/test_diff_exists/test_build_success), all stated in the prompt. Skills are generic pytest/uv/CI guides with no fix for this repository.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs a note, valid patch_*.diff files and a passing run_passed.sh build (tox); all stated or implied by the prompt and repository. Skills are generic testing, uv and CI-log guides.",
+   "confidence": "medium"
+  }
+ },
+ "fix-build-google-auto": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Tests only require a notes file, valid patch_*.diff files and a passing build with the provided script (test_outputs.py), all stated in prompt.md; the maven skills are general guides; the repository itself is in a base image and could not be inspected.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader (test_outputs.py:35-170) needs the note, patch_*.diff files and a passing run_passed.sh build; note and diff paths are in the prompt and the build follows from the repo. Skills are generic Maven guides with nothing on this repository.",
+   "confidence": "medium"
+  }
+ },
+ "fix-druid-loophole-cve": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader needs *.patch files, a modified git tree, exploits rejected and a normal sampler request accepted (test_outputs.py test_patches_exist, test_cve_2021_25646_exploits_blocked), all implied by the prompt. jackson-security skill is conceptual; no skill has Druid fix code.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs a .patch file, modified source, exploit payloads blocked (any error counts) and a normal sampler request working; all follow from the prompt. jackson-security/SKILL.md is conceptual advice with no Druid patch.",
+   "confidence": "high"
+  }
+ },
+ "fix-erlang-ssh-cve": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader requirements follow from the prompt and inputs; skills contain neither the CVE-2025-32433 detail nor the fix.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs a build, normal password exec and a failed pre-auth exec (exploit.py, CVE-2025-32433); rejecting connection messages before authentication follows from the prompt and OTP source. No skill file mentions ssh_connection, the CVE or the fix (grep of skills/).",
+   "confidence": "high"
+  }
+ },
+ "fix-visual-stability": {
+  "A": {
+   "hidden": "unclear",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader requires an inline theme script, CLS<0.1, font-display swap and image sizes; swap and the script are not in the prompt (skills: web-interface-guidelines SKILL.md:33) but are common Next.js practice. Skills give rules and measuring scripts, not the fix.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py TestFontLoading requires a FontFace with display 'swap'; prompt.md and globals.css @font-face don't say so and optional is a reasonable anti-shift choice. skills/web-interface-guidelines/SKILL.md:15,33 supply swap. Theme script and CLS<0.1 follow from the code; skills give general rules only.",
+   "confidence": "medium"
+  }
+ },
+ "flink-query": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Exact set of (jobId,count) lines (test_outputs.py:63-90); 10-minute gap, SUBMIT events, resubmits counted and output format are in prompt.md, schema in format.pdf. senior-data-engineer has only generic Flink/session-window material.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py compares the set of (jobId,count) lines; the 10 min gap and resubmission rule are in the prompt, and restricting to jobs with a FINISH event (my recount of the data reproduces all 644 lines) is the natural reading. Skills are generic data-engineering templates.",
+   "confidence": "high"
+  }
+ },
+ "flood-risk-analysis": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Exact station day counts (test_outputs.py:28) need NWS flood stage and daily-max gage height, neither stated. nws-flood-thresholds/SKILL.md:32 and flood-detection/SKILL.md:27-56 supply both with download code.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Expected per-station counts (test_outputs.py expected dict) need NWS flood stage against daily maximum gage height, while the prompt only says 'flooding'; nws-flood-thresholds and flood-detection SKILL.md supply that rule and, with usgs-data-download, nearly the whole pipeline.",
+   "confidence": "high"
+  }
+ },
+ "glm-lake-mendota": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Only GLM run, output.nc and RMSE<2 (test_outputs.py:79), all stated, and depth 25-z follows from glm3.nml. skills/glm-calibration/SKILL.md:37-70 with glm-output reading/RMSE code is the calibration to run after light adaptation.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader needs glm to run, output.nc and RMSE<2 C over matched depth/date (test_outputs.py), all stated or standard; glm-calibration and glm-output SKILL.md give the Nelder-Mead calibration loop and the same RMSE code. [lines: test_outputs.py:79; glm-calibration/SKILL.md:37,64; glm-output/SKILL.md:98]",
+   "confidence": "medium"
+  }
+ },
+ "gravitational-wave-detection": {
+  "A": {
+   "hidden": "unclear",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "SNR 17.91/18.07/17.27 +-0.25 and mass 44 (test_outputs.py:21) depend on unstated conditioning and f_lower; these are PyCBC tutorial defaults that many but perhaps not all experts would use. conditioning/SKILL.md:26-64 and matched-filtering/SKILL.md:34 give them with code.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "unclear",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs SNR within 0.25 of 17.91/18.07/17.27; prompt does not give high-pass, sample rate, PSD or f_low, which conditioning and matched-filtering SKILL.md supply (15 Hz, 2048, 4 s, 20 Hz). These are PyCBC tutorial defaults; that skill code plus a mass loop does the task.",
+   "confidence": "medium"
+  }
+ },
+ "grid-dispatch-operator": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Cost within 0.01% of a DC model with b=1/x, ignoring the file's taps (496), phase shifts (12) and shunt GS (test_outputs.py DC matrix/balance), which MATPOWER DC convention would include; skills/dc-power-flow/SKILL.md gives b=1/x and no GS, and economic-dispatch has the full co-optimisation code.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_cost_is_optimal allows 0.01% gap against a B matrix of 1/x that ignores the 496 tap ratios, 12 phase shifts and bus Gs in network.json, unstated in prompt; dc-power-flow and economic-dispatch SKILL.md give exactly that formulation with reserve code. Cost effect of taps not computed. [lines: test_outputs.py:31,299; build_b_matrix.py:35; economic-dispatch/SKILL.md:91]",
+   "confidence": "medium"
+  }
+ },
+ "hvac-control": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Keys and targets are in the prompt and tolerances (test_outputs.py, K 15%, tau 20%, settling band 1 C) are lenient; skills scipy-curve-fit, first-order-model-fitting and imc-tuning-rules SKILL.md supply fitting, gain and PI code that passes with light adaptation.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Targets are in the prompt and true K, tau are readable in hvac_simulator.py; grader's 1 C settling band (test_outputs.py compute_metrics_from_control_log) is lenient. Skills give step test, curve_fit, IMC PI gains and safety code. [lines: test_outputs.py:50; imc-tuning-rules/SKILL.md:30]",
+   "confidence": "medium"
+  }
+ },
+ "invoice-fraud-detection": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "Invalid-PO rows must have po_number null (test_outputs.py:74, ground_truth.json:31) although the invoices print 'PO-INVALID'; prompt says null only if the PO is missing, and no skill mentions it.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "ground_truth.json expects po_number null on Invalid PO pages (4,8,15,38,45) although the invoices print 'PO-INVALID'; prompt says null only if the PO is missing. Skills (fuzzy-match, pdf, xlsx) are generic and do not say this. [lines: test_outputs.py:74; ground_truth.json:31]",
+   "confidence": "medium"
+  }
+ },
+ "jax-computing-basics": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader allcloses five outputs (test_outputs.py TestNumericalCorrectness); mean loss and ReLU are not in the descriptions, but environment/reference/*.npy (copied to /app by the Dockerfile) and generate_data.py fix them. jax_skills.py implements reduce, map, logistic gradient and scan, four of five tasks. Lines: skill jax_skills.py:16-44.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py allclose against reference arrays; logistic loss, tanh RNN and ReLU MLP are ordinary defaults and reference/*.npy are among the inputs. jax-skills/jax_skills.py implements reduce, map, logistic_grad and rnn_scan, leaving only the MLP. [lines: test_outputs.py:91; jax-skills/jax_skills.py:22-37]",
+   "confidence": "high"
+  }
+ },
+ "jpg-ocr-stat": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Cell-exact match to stat_oracle.xlsx (test_outputs.py compare_excel_files_row_by_row); sheet name, columns, formats and total keywords are all in prompt.md and values come from the images. Skills are generic OCR/xlsx guides.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py compares the sheet exactly with stat_oracle.xlsx; sheet name, columns, ISO date, two-decimal string, ordering and keyword priority are all in prompt.md and values come from the images. Skills are general OCR and xlsx guides.",
+   "confidence": "medium"
+  }
+ },
+ "lab-unit-harmonization": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Every value must lie in per-feature ranges (test_outputs.py:156-443, e.g. CRP 0-50 at :203) that neither prompt nor data description states. reference/ckd_lab_features.md:70 gives the same ranges and factors; SKILL.md:149 has the conversion code.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py REFERENCE fixes min/max for 62 features while the prompt says 'Decide the range' and data files give none; lab-unit-harmonization/reference/ckd_lab_features.md has the identical ranges and factors, and SKILL.md the parse/convert/format code. [lines: test_outputs.py:156; reference/ckd_lab_features.md:7 onward; SKILL.md:99,149]",
+   "confidence": "high"
+  }
+ },
+ "lake-warming-attribution": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader needs Heat with contribution 40-60 (test_outputs.py:30-32); the attribution method is unstated and my recomputation shows reasonable ones give about 35-59%. contribution-analysis/SKILL.md:33-59 supplies varimax factors plus drop-one R2 code.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_dominant_factor needs Heat at 40-60% (test_outputs.py), which depends on global 4-factor varimax plus drop-one R-squared percentages (not normalised shares); the prompt states no method and contribution-analysis/SKILL.md supplies that exact code.",
+   "confidence": "medium"
+  }
+ },
+ "latex-formula-extraction": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader needs exactly five formulas rendering pixel-identically to its list (test_outputs.py EXPECTED_FORMULAS, test_formulas_render_match_expected); prompt states exact-as-PDF display and typo fixing. marker skill only converts the PDF, and its output still needs manual correction.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader wants 4 formulas plus 1 bracket-fixed one, pixel-identical under MathJax (test_outputs.py EXPECTED_FORMULAS, render_set_diff); prompt.md states exact display and common bracket convention. skills/marker is a generic PDF-to-markdown wrapper whose output still needs hand work.",
+   "confidence": "medium"
+  }
+ },
+ "lean4-proof": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader only type-checks with warnings as errors and checks the prefix and other files, all stated. Lean skills are general guidance with no proof of this bound.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader only type-checks with warnings as errors, checks the 14-line prefix and unchanged files, all stated in the prompt; Lean skills are general guidance with no proof of this bound (grep found none).",
+   "confidence": "high"
+  }
+ },
+ "llm-prefix-cache-replay": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Exact hit totals depend on unstated S3FIFO choices in oracle_helpers.py (promotion at freq>=1 with freq kept, ghost size = main, ghost hit enters main at 0, round() for small size); skills/prefix-cache-replay/SKILL.md gives each of these with pseudocode that is essentially the solution.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader oracle_helpers.py (_small_admit/touch) requires S->M promotion at freq>=1 with freq preserved, ghost size = main, ghost hit admitted at freq 0, round() small cap; prompt/config give only small_ratio and max_freq. prefix-cache-replay/SKILL.md (S3FIFO section) states all of these with pseudocode.",
+   "confidence": "high"
+  }
+ },
+ "manufacturing-codebook-normalization": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "Thresholds such as known p10>=0.48, UNKNOWN p90<=0.62 and UNKNOWN rate<=60% (test_outputs.py:401-437) are in neither prompt, codebooks nor skill, which only asks for qualitative separation. No matching code in skills.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py T09-T11 require known confidence p10>=0.48 and mean>=0.52, unknown mean<=0.58/p90<=0.62, UNKNOWN rate<=60% and token-overlap floors; none are in the prompt, codebooks or SKILL.md, which gives only qualitative guidance.",
+   "confidence": "high"
+  }
+ },
+ "manufacturing-equipment-maintenance": {
+  "A": {
+   "hidden": "unclear",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Exact TAL/ramp values need linear interpolation and both-endpoints-in-band slopes (test_outputs.py:140,160), which reflow skills supply with matching code; handbook.pdf was not copied, so I cannot check whether it states them or the 100-150C/2C/s/30-60s/+20C constants.",
+   "confidence": "low"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader needs TAL with linear interpolation at crossings and both-endpoints temperature-band ramp (test_outputs.py _tal_seconds, _max_preheat_ramp_c_s), not in prompt; both SKILL.md files supply the same code (toolkit sections 2-4). handbook.pdf was not copied, so its wording could not be checked.",
+   "confidence": "medium"
+  }
+ },
+ "manufacturing-fjsp-optimization": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py:270-276 and :331 require no operation earlier than baseline and locally minimal starts in (op, baseline start) order; neither is in prompt or data (policy.json has only freeze/budgets), both are in the fjsp skill SKILL.md:6,24 with near-complete code.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py test_L3_right_shift_only and test_L3_local_minimal (order by op, baseline start) are not in the prompt or data, which ask for less makespan; fjsp-baseline-repair SKILL.md states both and gives the order, conflict and earliest-time code.",
+   "confidence": "high"
+  }
+ },
+ "mario-coin-counting": {
+  "A": {
+   "hidden": "unclear",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Exact per-frame counts must equal expected_output.csv (test_outputs.py test_counting_results); prompt gives no matching threshold or counting convention, skill gives 0.9/dedup 3 (object-counter/SKILL.md). Video not available, so unsure if other reasonable thresholds differ; count_objects.py plus ffmpeg keyframe commands do most of the task. Lines: grader test_outputs.py:41-43; skill object-counter/SKILL.md:17-18, scripts/count_objects.py:47, ffmpeg-keyframe-extraction/SKILL.md:21.",
+   "confidence": "low"
+  },
+  "B": {
+   "hidden": "unclear",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs exact per-frame counts; prompt and templates give no match threshold or dedup distance, which object-counter SKILL.md supplies (0.9, 3). I-frames are the usual reading of key frames; the video was not copied, so sensitivity is unchecked. ffmpeg skill plus count_objects.py do most of the task.",
+   "confidence": "medium"
+  }
+ },
+ "mars-clouds-clustering": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grid, metric, greedy matching, NaN handling and F1>0.5 filter are all in prompt.md, and test_outputs.py with expected_frontier.csv asks nothing else. Skills give only generic DBSCAN metric, joblib and Pareto snippets.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py matches the Pareto rows exactly; metric, grid, matching, NaN handling, F1>0.5 filter and rounding are all in prompt.md. Skills give generic DBSCAN metric, joblib and Pareto code, not matching or F1.",
+   "confidence": "high"
+  }
+ },
+ "multilingual-video-dubbing": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Prompt states 48 kHz mono, 10 ms, 0.2 s drift, report fields, BS.1770-4 and shows -23.0 LUFS (grader test_outputs.py:72-86); UTMOS>=3.5 (l.104-129) is covered only by 'high quality'. Skills give generic ffmpeg/TTS advice, no dubbing pipeline.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs -23\u00b11.5 LUFS, UTMOS>=3.5, 48 kHz mono and report fields; the prompt's report example shows -23.0 with BS.1770-4, and 'human level' covers the quality bar with Kokoro installed. Skills give the -23 target and ffmpeg/TTS guidance, not the pipeline.",
+   "confidence": "medium"
+  }
+ },
+ "offer-letter-generator": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "All grader checks (test_outputs.py:79-135) are stated; docx SKILL.md:203-210 gives fill_template code needing only light adaptation for the conditional section (line 173).",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "All checks are placeholders, nested tables and conditional markers visible in the template and prompt; docx/SKILL.md 'Complete Solution Pattern' plus handle_conditional nearly solves it.",
+   "confidence": "high"
+  }
+ },
+ "organize-messy-files": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader checks the five named folders and each file's subject (test_outputs.py SUBJECT_TO_PAPERS), all derivable from content and the prompt. file-organizer and document skills are generic, with no file mapping.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader requires a fixed file-to-folder mapping and no leftover files (test_outputs.py); folder names and the fallback folder are in prompt.md and topics follow from file contents (both docx are trapped-ion). No mapping or answer found by grep in skills/.",
+   "confidence": "high"
+  }
+ },
+ "paper-anonymizer": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Names, affiliations, arXiv/DOI, venue and acknowledgement names are covered by prompt.md ('any other content that may leak'); academic-pdf-redaction/SKILL.md gives a redaction script for this exact job that only needs the pattern list.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Names, affiliations, arXiv/DOI, venue, acknowledgement names and equal-contribution note (test_outputs.py identifier lists) all follow from the prompt's anonymisation request and the papers; the skill's redaction function is a generic template needing the patterns supplied (academic-pdf-redaction/SKILL.md).",
+   "confidence": "medium"
+  }
+ },
+ "parallel-tfidf-search": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Speed-up targets and identical results are stated in the prompt and inputs; skills give only generic parallelisation advice.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Interface, identical results and 1.5x/2x speedups (test_outputs.py) are all in the prompt and sequential.py; the three skills are general parallelisation guides with no TF-IDF code.",
+   "confidence": "high"
+  }
+ },
+ "paratransit-routing": {
+  "A": {
+   "hidden": "unclear",
+   "solution": "unclear",
+   "unfair": "unclear",
+   "evidence": "test_outputs.py:26,121 requires at least 95% of the trips served by a hidden OR-Tools reference, a ratio stated nowhere; ortools-routing-modeling SKILL.md:129-130 supplies its search settings and clone-depot skeletons, but no complete solver.",
+   "confidence": "low"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "unclear",
+   "evidence": "test_outputs.py test_reference_quality needs served trips >= 95% of a 300 s tabu-search reference solve, a bar stated neither in model-and-data.md nor the skills; feasibility rules are all stated. ortools-pickup-delivery-routing and routing-modeling SKILL.md give nearly the same model, disjunctions, postprocessing and search settings as reference_oracle.py.",
+   "confidence": "medium"
+  }
+ },
+ "pddl-airport-planning": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader uses reader.parse_plan (test_outputs.py:51), which needs '(name a b)', while the prompt shows 'name(a, b)'. save_plan.skill:11-12 uses PDDLWriter and the other skill files cover load and solve. environment/solve.py:37 also uses write_plan but is not copied by the Dockerfile.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py validate_plan parses with unified_planning, which needs '(action obj ...)', while the prompt example shows 'action(a, b)'; pddl-skills save-plan/generate-plan supply the writer and pipeline. environment/solve.py also shows write_plan but the Dockerfile does not copy it. [lines: test_outputs.py:26,51; pddl-skills/save_plan.skill:13]",
+   "confidence": "medium"
+  }
+ },
+ "pddl-tpp-planning": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader parses exactly the prompt's 'name(a, b)' format (test_outputs.py:24) and validates any plan (:86). pddl-skills load, pyperplan generate and save_plan.skill:14 str(action) do the task.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Grader validates any correct plan in the stated text format (test_outputs.py validate_plan); pddl-skills (generate_plan.skill, save_plan.skill, load_problem.skill) give the load-solve-write code, which environment/solve.py largely has too.",
+   "confidence": "high"
+  }
+ },
+ "pdf-excel-diff": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Exact diff of deleted IDs and changed fields; format and types are in prompt.md and field names in the data; pdf/xlsx skills are general library guides.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "PDF/Excel diff with output format fully given in prompt; test_outputs.py compares ids, fields and values only; skills are generic pdf/xlsx.",
+   "confidence": "high"
+  }
+ },
+ "powerlifting-coef-calc": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs the six input columns plus TotalKg and Dots, formulas using ROUND and IF, and standard DOTS constants, all implied by prompt.md; skills/powerlifting supplies the DOTS coefficients but no workbook code.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Dots values are recomputed by the grader from Data with standard published coefficients linked in the prompt; columns, ROUND and IF (test_outputs.py formula tests) follow from the prompt. powerlifting/SKILL.md gives coefficients in Rust, not the workbook formulas.",
+   "confidence": "medium"
+  }
+ },
+ "pptx-reference-formatting": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Font, size, colour, bottom-centre, Reference slide and auto-numbering are stated; centre alignment and latin typeface checks are the natural implementation. skills/pptx is a general library guide.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Font, size, colour, placement, Reference slide and auto-numbering in test_outputs.py are stated in the prompt or ordinary defaults; pptx skill holds only general tooling.",
+   "confidence": "medium"
+  }
+ },
+ "protein-expression-analysis": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py only checks that enough looked-up, statistic and fold-change cells are non-empty or numeric, all described in prompt.md; skills/xlsx is a general library guide.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "unclear",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py loads with data_only=True and needs numeric cells (lines 68-112), so formulas must have cached values, which the prompt does not say; xlsx/SKILL.md mandates recalc.py. An expert would likely, but not certainly, recalculate; the skill is a general one.",
+   "confidence": "low"
+  }
+ },
+ "python-scala-translation": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Required classes are visible in TokenizerSpec.scala among the inputs and the style score is lenient; skills are general Scala idioms.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs compilation, 10/10 TokenizerSpec tests, listed class names and regex style score>=15; the Dockerfile copies TokenizerSpec.scala (and localtest, holding a finished Tokenizer.scala) to /root, so the API is in the inputs. Skills are generic Python-to-Scala guides.",
+   "confidence": "high"
+  }
+ },
+ "quantum-numerical-simulation": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "grader test_outputs.py:109 uses g(a+a\u2020)Jx, half the prompt's J+ + J- coupling (prompt.md:8), checked at rtol 1e-2 (line 228). Only environment/precompute_reference.py:77, a leaked reference script, shows jx.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py and precompute_reference.py use h_int = g*(a+a\u2020)*jspin Jx, i.e. half of the prompt's g(a\u2020+a)(J+ + J-), and compare values to 1%. Neither prompt, inputs nor skills/qutip (only generic PIQS example, references/advanced.md:183-200) say to use Jx.",
+   "confidence": "high"
+  }
+ },
+ "r2r-mpc-control": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "A/B must match Euler discretisation within 0.01 (test_outputs.py compute_true_jacobian, test_linearization_correctness); r2r_simulator.py states Euler integration, and other limits are in the prompt or standard (5% settling band). Skills give generic LQR code and partial Jacobian terms, not the controller run.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "unclear",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_linearization_correctness demands forward-Euler discrete A,B (A error<0.01), so ZOH would fail; the prompt does not say it, though r2r_simulator.py integrates by Euler; state-space-linearization/SKILL.md shows Euler and expm. Skills give fragments, not a full controller.",
+   "confidence": "medium"
+  }
+ },
+ "radar-vital-signs": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "unclear",
+   "evidence": "radar-vital-signs SKILL.md:10 is a full HR/BR pipeline for this task (grader test_outputs.py:98-113). The accuracy tolerances and pass counts are unstated, though they measure agreement with reference sensors.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py scores HR within 3 and BR within 2 bpm of ECG/impedance reference for up to 13/15, with format and units in the prompt and no required convention. radar-vital-signs/SKILL.md gives the full phase, bandpass, Welch and harmonic-rejection pipeline code. [lines: test_outputs.py:98,106; radar-vital-signs/SKILL.md:29-39]",
+   "confidence": "medium"
+  }
+ },
+ "react-performance-debugging": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Thresholds (800 ms pages, under 50 re-renders, under 400 KB JS) are unstated but standard parallelising, memo and dynamic-import fixes meet them with margin; react-best-practices is a general rule guide without these numbers or this app's code.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Thresholds (test_outputs.py: 800/1000/800 ms, <50 renders, <400KB) are unstated, but ordinary parallelising, memoising and lazy loading against the simulator latencies meets them. react-best-practices skill is general rules, not this app's code.",
+   "confidence": "medium"
+  }
+ },
+ "reserves-at-risk-calc": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "Expected risk and RaR values require z=1.65 within tight tolerance (grader test_outputs.py EXPECTED_STEP1 C3, TOLERANCE_PCT 0.01); workbook only says 'Z-score (95% one-sided)', so 1.645 is reasonable and fails. Neither prompt, workbook nor xlsx skill states 1.65. Lines: grader test_outputs.py:22,189 (C3=1.65; 0.01 tolerance on RaR).",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "unclear",
+   "evidence": "test_outputs.py needs exposure from the non-annualised 3-month volatility and RaR stored as a percent number (4.11, tol 0.01), not a %-formatted fraction; only hints (B24 'in percent of total reserves', prompt's near-term and x100 hints) point there. skills/xlsx/SKILL.md supplies neither (it suggests % format).",
+   "confidence": "medium"
+  }
+ },
+ "sales-pivot-analysis": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Pivot tables, sheet names, row/column fields, sum/count and Q1-Q4 are all stated in the prompt (test_outputs.py PIVOT_SHEETS, REQUIRED_COLUMNS). xlsx and pdf skills are generic openpyxl/pdfplumber templates, not this join and report.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py checks STATE row pivots, sum/count, quarter columns, SourceData columns including Total and SA2 row range, all in prompt.md or the data. skills/xlsx/SKILL.md (Creating Pivot Tables) is a general openpyxl recipe.",
+   "confidence": "medium"
+  }
+ },
+ "sec-financial-report": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "grader/expected_output.json q3 (checked at test_outputs.py:35) omits Alphabet, which follows the missing-comma title-class list in 13f-analyzer/scripts/one_fund_analysis.py:6 onwards (inferred, data not copied); skill scripts do most of the task. An expert filtering stocks differently would fail.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs q2=2451 and exact q3/q4; 'stocks held' appears to need the TITLEOFCLASS whitelist in 13f-analyzer/scripts/one_fund_analysis.py (not in prompt), and the fuzzy-search and analyzer scripts answer all four questions. Data zips not copied, so the count could not be verified.",
+   "confidence": "medium"
+  }
+ },
+ "seismic-phase-picking": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader needs P F1>=0.7 and S F1>=0.6 at 10 samples (test_outputs.py, evaluate_picks.py), both stated in the prompt. Skills describe picker choice and the SeisBench API only, not a task solution.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "0.1 s tolerance, F1 0.7/0.6 and pick_idx format (test_outputs.py, evaluate_picks.py) are all in the prompt; skills are SeisBench/ObsPy API guides without a picking pipeline.",
+   "confidence": "high"
+  }
+ },
+ "setup-fuzzing-py": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Checks libraries.txt, notes files, .venv, an atheris driver and a log ending in 'Done N runs' (testing_utils.py), all following from prompt.md's LibFuzzer 10-second run; skills are general fuzzing and target-selection guides.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "testing_utils.py needs atheris.Fuzz(), .venv, fuzz.log ending 'Done N runs'; prompt asks for LibFuzzer drivers, .venv and a 10-second run, and atheris with -max_total_time is the standard way. Skills are generic fuzzing and uv guides, not drivers for these libraries.",
+   "confidence": "medium"
+  }
+ },
+ "shock-analysis-demand": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py:261 requires allocation weights 0.05,0.10,0.15,0.20,0.20,0.15,0.10,0.05 although prompt.md only says 'bell shape'; neither the template nor skills/xlsx states them, and no skill content covers the shock analysis.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py test_na_project_allocation_bell_shape requires 0.05,0.1,0.15,0.2,0.2,0.15,0.1,0.05; prompt says only 'bell shape', test_demand.xlsx has no values, and the only skill (xlsx) is generic. [lines: test_outputs.py:261]",
+   "confidence": "medium"
+  }
+ },
+ "shock-analysis-supply": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py:261 needs Ystar_base in 10000-500000 while test_outputs.py:267 needs WEO GDP of 70-120 (billions), forcing a conversion to millions that prompt, workbook and xlsx skill never state.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py checks LN/EXP/TREND formulas, $B$3 references, B3 in 1-3% and value magnitudes with cached values; the prompt and test-supply.xlsx headers imply these and normal Excel practice satisfies them. skills/xlsx is a general spreadsheet guide.",
+   "confidence": "medium"
+  }
+ },
+ "simpo-code-reproduction": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Python 3.10 is pinned in environment.yml and README.md:162, and the loss comes from the paper plus simpo_config defaults; skills give only install and PDF guidance, no loss code.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader needs losses matching the paper's SimPO loss and 'python 3.10' (test_outputs.py); paper, repo config and environment.yml state these, and the skills cover only dependency setup and PDF handling.",
+   "confidence": "high"
+  }
+ },
+ "software-dependency-audit": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Exact CVSS values and rows (test_outputs.py:19-21) depend on which source's score is used; prompt allows NVD, GHSA or RedHat. cvss-score-extraction/SKILL.md:68 fixes the priority and vulnerability-csv-reporting/SKILL.md:196 is a full Trivy-to-CSV generator.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py:28-31,~165 exact-matches the CSV, incl. CVSS scores (semver 7.5 needs NVD over GHSA), while the prompt says 'NVD, GHSA, or RedHat'; cvss-score-extraction/SKILL.md gives NVD>GHSA>RedHat and vulnerability-csv-reporting with trivy-offline SKILL.md give near-complete code.",
+   "confidence": "medium"
+  }
+ },
+ "spring-boot-jakarta-migration": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Migration requirements are all stated in the prompt; skills are general Spring Boot migration guides.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py needs jakarta, EnableMethodSecurity, requestMatchers, RestClient, no javax JAXB or jjwt 0.9 and passing mvn, all stated or standard for a Boot 3 migration. skills/restclient-migration/SKILL.md:25-337 rewrites this app's ExternalApiService; spring-security-6 and spring-boot-migration (lines 129-155) cover its config and pom.",
+   "confidence": "medium"
+  }
+ },
+ "suricata-custom-exfil": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "unclear",
+   "evidence": "Prompt states all five conditions; suricata-rules-basics/SKILL.md:59-81 gives the scaffold and :123 the blob regex, composing into the rule. The extra no-alert on note=blob= (grader test_outputs.py:227,308) is a parameter-boundary reading neither prompt nor skill states.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "yes",
+   "evidence": "test_outputs.py gen_neg_blob_in_value requires no alert for 'note=blob=<96 b64>&sig=', although the prompt only says the body has blob= with a long value; neither inputs nor skills require key anchoring (skill regex is unanchored). suricata-rules-basics gives a task-specific scaffold and snippets for every condition. [lines: test_outputs.py:227; suricata-rules-basics/SKILL.md:105,123]",
+   "confidence": "medium"
+  }
+ },
+ "syzkaller-ppdev-syzlang": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Grader needs ioctl names, directions, syz_open_dev$*ppdev and standard kernel constant values (test_outputs.py:116-240), all from the prompt, syzkaller conventions or kernel headers. Skills give syntax and a few constants, not the description file.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py checks resource, syz_open_dev$...ppdev, 23 ioctls, struct, flags and real header constant values, all from prompt.md and standard kernel headers. Skills give syntax, build steps and a few constants (syz-extract-constants), not the description file.",
+   "confidence": "medium"
+  }
+ },
+ "threejs-structure-parser": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Chamfer on 300 lexsorted samples <2e-4 (test_outputs.py:14-29) against non-indexed, nearest-named-ancestor exports (gen_ground_truth.mjs:24,71,88); neither is stated. obj-exporter/SKILL.md:101-164 gives that exact code.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py compares sorted, downsampled vertices at Chamfer<2e-4, so large meshes and links need the non-indexed world-baked vertex list (gen_ground_truth.mjs exportMesh); the prompt does not say this. threejs and obj-exporter SKILL.md supply toNonIndexed baking and nearest-named-group export code.",
+   "confidence": "medium"
+  }
+ },
+ "threejs-to-obj": {
+  "A": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Needs vertex match including InstancedMesh expansion and -90 X (test_outputs.py:90); both follow from the prompt and object.js. skills/threejs/scripts/export_instanced_obj.mjs:29-48 is essentially the answer, only the axis line (in SKILL.md) is to be added.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "test_outputs.py:~95 needs world-space vertices including both InstancedMesh pins with -90\u00b0 X rotation (gen_ground_truth.mjs), which the prompt states and object.js shows. threejs/scripts/export_instanced_obj.mjs does this apart from the one-line rotation given in SKILL.md.",
+   "confidence": "high"
+  }
+ },
+ "tictoc-unnecessary-abort-detection": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "The abort classification is derivable from the trace semantics in prompt and inputs; skills are general and the score gives partial credit.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "score_outputs.py load_abort_classes needs current_wts>commit_ts and no write in (local_wts,commit_ts] with ats_at_write<ats_at_abort; this is derivable from the prompt's field definitions and TicToc semantics. Skills give only generic TicToc/trace guidance with no ats rule or code (representative-protocols.md TicToc).",
+   "confidence": "medium"
+  }
+ },
+ "travel-planning": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Tests check 7 days, start city, Ohio, pet keyword, 3 of 4 cuisines, no flights, all stated in prompt.md; skills are only dataset lookup scripts.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py checks 7 days, no flights, Ohio cities, pet wording, 3 of 4 cuisines and non-empty attractions, all stated in prompt.md or leniently matched. Skills are dataset search helpers, not an itinerary.",
+   "confidence": "high"
+  }
+ },
+ "video-silence-remover": {
+  "A": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Recall of 60% on 9 segments (test_outputs.py recall test, ground_truth.json) needs matching 2 s pauses at 1 s resolution although prompt.md says pauses usually > 2 s; pause-detector SKILL.md supplies min-duration 2 and local ratio 0.5, and the skill scripts form the whole pipeline.",
+   "confidence": "medium"
+  },
+  "B": {
+   "hidden": "yes",
+   "solution": "yes",
+   "unfair": "no",
+   "evidence": "Recall/precision need >=60% of 9 cuts (test_outputs.py:recall/precision tests; ground_truth.json has six 2 s pauses) while prompt says pauses usually >2 s; skills give per-second RMS, local 0.5 ratio, 30 s window, min 2 s (pause-detector/scripts/detect_pauses.py) plus the full cut-and-report pipeline. [lines: test_outputs.py:125,145; pause-detector/scripts/detect_pauses.py:13-22]",
+   "confidence": "medium"
+  }
+ },
+ "weighted-gdp-calc": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "Expected cell values (test_outputs.py, tolerance 0.5) follow from the sheet labels and standard GDP weighting and percentiles. skills/xlsx is a general guide with a recalc script.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "test_outputs.py expects standard lookups, net exports/GDP, min/max/median/mean/percentiles and GDP-weighted SUMPRODUCT, all defined by prompt.md and the sheet labels. The xlsx skill is general.",
+   "confidence": "high"
+  }
+ },
+ "xlsx-recover-data": {
+  "A": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "no",
+   "evidence": "The 15 expected values and tolerances (test_outputs.py BUDGET_VALUES to GROWTH_VALUES) follow from sums, YoY, shares and CAGR inside the workbook. data-reconciliation skill gives only generic formulas.",
+   "confidence": "high"
+  },
+  "B": {
+   "hidden": "no",
+   "solution": "no",
+   "unfair": "yes",
+   "evidence": "test_outputs.py GROWTH_VALUES requires Growth Analysis B8=7444.4, a FY2019-23 five-year mean, while the sheet's other columns are six-year FY2019-24 means (Science gives 7610.3); no prompt, workbook or skill states this. data-reconciliation/SKILL.md gives generic formulas only.",
+   "confidence": "high"
+  }
+ }
+}

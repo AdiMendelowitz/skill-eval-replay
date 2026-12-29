@@ -1,0 +1,442 @@
+{
+"source": "https://www.skillsbench.ai/tasks",
+"read": "2026-12-29",
+"what": "SkillsBench's own domain and difficulty for each task of its v1.1 set",
+"tasks": {
+"3d-scan-calc": {
+"domain": "industrial-physical-systems",
+"difficulty": "hard",
+"multimodal": true
+},
+"ada-bathroom-plan-repair": {
+"domain": "industrial-physical-systems",
+"difficulty": "hard",
+"multimodal": true
+},
+"adaptive-cruise-control": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"azure-bgp-oscillation-route-leak": {
+"domain": "software-engineering",
+"difficulty": "medium",
+"multimodal": false
+},
+"bike-rebalance": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "medium",
+"multimodal": false
+},
+"citation-check": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"civ6-adjacency-optimizer": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "hard",
+"multimodal": false
+},
+"court-form-filling": {
+"domain": "office-white-collar",
+"difficulty": "easy",
+"multimodal": false
+},
+"crystallographic-wyckoff-position-analysis": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"dapt-intrusion-detection": {
+"domain": "cybersecurity",
+"difficulty": "hard",
+"multimodal": false
+},
+"data-to-d3": {
+"domain": "software-engineering",
+"difficulty": "medium",
+"multimodal": false
+},
+"debug-trl-grpo": {
+"domain": "software-engineering",
+"difficulty": "hard",
+"multimodal": false
+},
+"dialogue-parser": {
+"domain": "software-engineering",
+"difficulty": "easy",
+"multimodal": false
+},
+"drone-planning-control": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"dynamic-object-aware-egomotion": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": true
+},
+"earthquake-phase-association": {
+"domain": "natural-science",
+"difficulty": "hard",
+"multimodal": false
+},
+"earthquake-plate-calculation": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"econ-detrending-correlation": {
+"domain": "finance-economics",
+"difficulty": "medium",
+"multimodal": false
+},
+"edit-pdf": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"energy-ac-optimal-power-flow": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"energy-market-pricing": {
+"domain": "industrial-physical-systems",
+"difficulty": "hard",
+"multimodal": false
+},
+"energy-unit-commitment": {
+"domain": "industrial-physical-systems",
+"difficulty": "hard",
+"multimodal": false
+},
+"enterprise-information-search": {
+"domain": "office-white-collar",
+"difficulty": "hard",
+"multimodal": false
+},
+"exam-block-sequencing": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "hard",
+"multimodal": false
+},
+"exceltable-in-ppt": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"exoplanet-detection-period": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"financial-modeling-qa": {
+"domain": "finance-economics",
+"difficulty": "hard",
+"multimodal": false
+},
+"fix-build-agentops": {
+"domain": "software-engineering",
+"difficulty": "easy",
+"multimodal": false
+},
+"fix-build-google-auto": {
+"domain": "software-engineering",
+"difficulty": "easy",
+"multimodal": false
+},
+"fix-druid-loophole-cve": {
+"domain": "cybersecurity",
+"difficulty": "hard",
+"multimodal": false
+},
+"fix-erlang-ssh-cve": {
+"domain": "cybersecurity",
+"difficulty": "hard",
+"multimodal": false
+},
+"fix-visual-stability": {
+"domain": "software-engineering",
+"difficulty": "hard",
+"multimodal": false
+},
+"flink-query": {
+"domain": "software-engineering",
+"difficulty": "hard",
+"multimodal": false
+},
+"flood-risk-analysis": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"glm-lake-mendota": {
+"domain": "natural-science",
+"difficulty": "hard",
+"multimodal": false
+},
+"gravitational-wave-detection": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"grid-dispatch-operator": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"hvac-control": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"invoice-fraud-detection": {
+"domain": "finance-economics",
+"difficulty": "hard",
+"multimodal": false
+},
+"jax-computing-basics": {
+"domain": "software-engineering",
+"difficulty": "medium",
+"multimodal": false
+},
+"jpg-ocr-stat": {
+"domain": "office-white-collar",
+"difficulty": "hard",
+"multimodal": true
+},
+"lab-unit-harmonization": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"lake-warming-attribution": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"latex-formula-extraction": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"lean4-proof": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "medium",
+"multimodal": false
+},
+"llm-prefix-cache-replay": {
+"domain": "software-engineering",
+"difficulty": "medium",
+"multimodal": false
+},
+"manufacturing-codebook-normalization": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"manufacturing-equipment-maintenance": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"manufacturing-fjsp-optimization": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"mario-coin-counting": {
+"domain": "media-content-production",
+"difficulty": "medium",
+"multimodal": true
+},
+"mars-clouds-clustering": {
+"domain": "natural-science",
+"difficulty": "hard",
+"multimodal": false
+},
+"multilingual-video-dubbing": {
+"domain": "media-content-production",
+"difficulty": "medium",
+"multimodal": true
+},
+"offer-letter-generator": {
+"domain": "office-white-collar",
+"difficulty": "easy",
+"multimodal": false
+},
+"organize-messy-files": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"paper-anonymizer": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"parallel-tfidf-search": {
+"domain": "software-engineering",
+"difficulty": "medium",
+"multimodal": false
+},
+"paratransit-routing": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "hard",
+"multimodal": false
+},
+"pddl-airport-planning": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "medium",
+"multimodal": false
+},
+"pddl-tpp-planning": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "medium",
+"multimodal": false
+},
+"pdf-excel-diff": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"powerlifting-coef-calc": {
+"domain": "office-white-collar",
+"difficulty": "easy",
+"multimodal": false
+},
+"pptx-reference-formatting": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"protein-expression-analysis": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"python-scala-translation": {
+"domain": "software-engineering",
+"difficulty": "medium",
+"multimodal": false
+},
+"quantum-numerical-simulation": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"r2r-mpc-control": {
+"domain": "industrial-physical-systems",
+"difficulty": "medium",
+"multimodal": false
+},
+"radar-vital-signs": {
+"domain": "natural-science",
+"difficulty": "medium",
+"multimodal": false
+},
+"react-performance-debugging": {
+"domain": "software-engineering",
+"difficulty": "hard",
+"multimodal": false
+},
+"reserves-at-risk-calc": {
+"domain": "finance-economics",
+"difficulty": "medium",
+"multimodal": false
+},
+"sales-pivot-analysis": {
+"domain": "office-white-collar",
+"difficulty": "medium",
+"multimodal": false
+},
+"sec-financial-report": {
+"domain": "finance-economics",
+"difficulty": "hard",
+"multimodal": false
+},
+"seismic-phase-picking": {
+"domain": "natural-science",
+"difficulty": "hard",
+"multimodal": false
+},
+"setup-fuzzing-py": {
+"domain": "cybersecurity",
+"difficulty": "medium",
+"multimodal": false
+},
+"shock-analysis-demand": {
+"domain": "finance-economics",
+"difficulty": "medium",
+"multimodal": false
+},
+"shock-analysis-supply": {
+"domain": "finance-economics",
+"difficulty": "hard",
+"multimodal": false
+},
+"simpo-code-reproduction": {
+"domain": "software-engineering",
+"difficulty": "hard",
+"multimodal": false
+},
+"software-dependency-audit": {
+"domain": "cybersecurity",
+"difficulty": "medium",
+"multimodal": false
+},
+"spring-boot-jakarta-migration": {
+"domain": "software-engineering",
+"difficulty": "hard",
+"multimodal": false
+},
+"suricata-custom-exfil": {
+"domain": "cybersecurity",
+"difficulty": "medium",
+"multimodal": false
+},
+"syzkaller-ppdev-syzlang": {
+"domain": "cybersecurity",
+"difficulty": "medium",
+"multimodal": false
+},
+"threejs-structure-parser": {
+"domain": "media-content-production",
+"difficulty": "medium",
+"multimodal": true
+},
+"threejs-to-obj": {
+"domain": "media-content-production",
+"difficulty": "medium",
+"multimodal": true
+},
+"tictoc-unnecessary-abort-detection": {
+"domain": "software-engineering",
+"difficulty": "hard",
+"multimodal": false
+},
+"travel-planning": {
+"domain": "mathematics-or-formal-reasoning",
+"difficulty": "medium",
+"multimodal": false
+},
+"video-silence-remover": {
+"domain": "media-content-production",
+"difficulty": "hard",
+"multimodal": true
+},
+"weighted-gdp-calc": {
+"domain": "finance-economics",
+"difficulty": "medium",
+"multimodal": false
+},
+"xlsx-recover-data": {
+"domain": "finance-economics",
+"difficulty": "medium",
+"multimodal": false
+}
+}
+}

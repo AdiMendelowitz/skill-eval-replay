@@ -8,6 +8,12 @@ The code of this repository is under the MIT licence in `LICENSE`. What follows 
 
 `data/second-dataset.json.gz` holds pass, fail and error marks taken from the evaluation reports in `ASSERT-KTH/agentic-evals-artifacts` on Hugging Face, revision 5db0c4b69382d160a313d7ceaded915398c63e13, by Bjarni Haukur Bjarnason, André Silva and Martin Monperrus (arXiv 2602.07150), under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/). The reports were reduced to one mark for each task and run. The authors did not review or endorse this analysis.
 
+`map/vals-costs.json` and `map/vals-breakdown.json` come from https://www.vals.ai/benchmarks/skillsbench by Vals AI, under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/). The first was reduced to the cost and pass rate of each setup, the second to its pass rate, cost, time, steps and token counts.
+
+`map/task-domains.json` holds SkillsBench's own domain and difficulty labels for its tasks, read from https://www.skillsbench.ai/tasks on 2026-12-29.
+
+`map/hidden-rules.json` holds the answers of two Claude readers about SkillsBench's public task files (https://github.com/benchflow-ai/skillsbench, Apache License 2.0, commit c4fd665). The SkillsBench authors did not review or endorse them. `map/skill-sizes.json` holds the size in bytes of the skill files of the same tasks, from the same commit.
+
 ## NVIDIA SkillEvaluator, commit 54511aa
 
 Two threshold values are used in `replay/rules.py`. Apache License 2.0 (`LICENSES/Apache-2.0.txt`).

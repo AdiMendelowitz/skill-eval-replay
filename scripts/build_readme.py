@@ -218,7 +218,7 @@ def render(value, fmt):
         return f"match ({value[7:]})"
     if kind in ("pp0", "pp1"):
         return f"{100*float(value):.{kind[2]}f}"
-    if kind in ("num1", "num2", "num3"):
+    if kind in ("num0", "num1", "num2", "num3"):
         return f"{float(value):.{kind[3]}f}"
     if kind == "int":
         return f"{int(value):,}"
@@ -378,9 +378,10 @@ def require_setup_table(page, files):
 
 def picture(name, alt, folder):
     file = build_figures.ALIASES.get(name, name)
+    width = ' width="740"' if folder == "docs/img/" else ""          # the main README only: a little smaller
     return (f"<!-- figure {name} -->\n<picture>\n"
             f'  <source media="(max-width: 768px)" srcset="{folder}{file}-phone-dark.svg">\n'
-            f'  <img alt="{escape(alt)}" src="{folder}{file}-dark.svg">\n</picture>\n<!-- /figure -->')
+            f'  <img alt="{escape(alt)}"{width} src="{folder}{file}-dark.svg">\n</picture>\n<!-- /figure -->')
 
 
 def templated(path, public, files):

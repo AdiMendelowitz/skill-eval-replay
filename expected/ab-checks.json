@@ -1,0 +1,154 @@
+{
+ "average": {
+  "without": 28.211190371751222,
+  "with_skills": 45.88911816985771,
+  "lost_without": 106,
+  "lost_with": 82,
+  "tasks": {
+   "gain": 17.677927798106488,
+   "low": 13.005183905494311,
+   "high": 22.71083249962723,
+   "tasks": 89
+  },
+  "audited_out": {
+   "gain": 15.770849888038914,
+   "low": 11.326772949788145,
+   "high": 20.46966496863287,
+   "tasks": 86
+  },
+  "errors_out": {
+   "gain": 17.908025985727573,
+   "low": 13.182282609620678,
+   "high": 22.84440443891865,
+   "tasks": 89
+  },
+  "lost_as_fails": {
+   "gain": 17.767246030004504,
+   "low": 13.141838288094544,
+   "high": 22.825992448348693,
+   "tasks": 89
+  },
+  "setups": 17,
+  "positive_setups": 17,
+  "lowest_setup": 7.954545454545454,
+  "highest_setup": 24.497991967871485,
+  "every_run_gain": 18.317347545132634,
+  "every_run_half": 2.022194344528599
+ },
+ "luck": {
+  "large": 18,
+  "tasks": 89,
+  "large_share": 68.09685101363391,
+  "share_where_picked": 77.6297688774675,
+  "share_elsewhere": 68.15470096343995,
+  "still_large": 76.66077022515208,
+  "three_miss_all": 50.328449156422806,
+  "did_worse": 13
+ },
+ "where": {
+  "bands": [
+   {
+    "gain": 26.113201875163124,
+    "tasks": 35.344
+   },
+   {
+    "gain": 15.037529424840562,
+    "tasks": 27.1305
+   },
+   {
+    "gain": 12.073732636621866,
+    "tasks": 16.018
+   },
+   {
+    "gain": 5.0401778861556386,
+    "tasks": 9.504
+   }
+  ],
+  "out_of_reach": 14,
+  "tasks": 89,
+  "lower_when_pooled": 14
+ },
+ "agents": {
+  "setups": 10,
+  "shared_tasks": 80,
+  "picked_tasks": 20.391,
+  "large": {
+   "with_skills": 51.10028816262769,
+   "without": 20.677312649605067
+  },
+  "others": {
+   "with_skills": 25.372530274427955,
+   "without": 44.38777905663996
+  },
+  "every": {
+   "with_skills": 29.166666666666664,
+   "without": 38.33333333333333
+  },
+  "pairs_ahead": 35,
+  "pairs": 45
+ },
+ "looking": [
+  {
+   "runs": 18,
+   "false_once": 8.794117647058822,
+   "false_every": 8.794117647058822,
+   "noticed_once": 21.471176470588237,
+   "noticed_every": 21.471176470588237,
+   "shown": 48.54673761785332
+  },
+  {
+   "runs": 36,
+   "false_once": 8.97529411764706,
+   "false_every": 14.782941176470587,
+   "noticed_once": 33.47294117647059,
+   "noticed_every": 39.799411764705894,
+   "shown": 35.70404367598404
+  },
+  {
+   "runs": 60,
+   "false_once": 8.11705882352941,
+   "false_every": 18.859411764705882,
+   "noticed_once": 47.161764705882355,
+   "noticed_every": 56.50705882352941,
+   "shown": 29.550520148925713
+  },
+  {
+   "runs": 120,
+   "false_once": 6.931764705882354,
+   "false_every": 22.558823529411764,
+   "noticed_once": 74.64823529411765,
+   "noticed_every": 80.66705882352942,
+   "shown": 23.383609392264102
+  }
+ ],
+ "splitting": [
+  {
+   "runs": 36,
+   "tasks": 6,
+   "repeats": 3,
+   "false": 8.928235294117648,
+   "noticed": 33.459411764705884
+  },
+  {
+   "runs": 36,
+   "tasks": 18,
+   "repeats": 1,
+   "false": 4.879411764705882,
+   "noticed": 29.808235294117647
+  },
+  {
+   "runs": 60,
+   "tasks": 10,
+   "repeats": 3,
+   "false": 7.977058823529412,
+   "noticed": 46.95823529411764
+  },
+  {
+   "runs": 60,
+   "tasks": 30,
+   "repeats": 1,
+   "false": 3.8594117647058828,
+   "noticed": 45.43235294117647
+  }
+ ]
+}

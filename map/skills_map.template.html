@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Where skills help</title>
+<meta name="claude:search" content="Interactive charts of public SkillsBench results: coding agents on {{ tasks }} tasks with and without skills. Opens with which tasks gain and why, with a conclusion for each chart. Other views show every task in every agent setup and the tasks that gain more or less than expected.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5a5a5a,#ababab);--line:light-dark(#dedede,#383838);
+--mid:light-dark(#ececec,#2d2d2d);--field:light-dark(#fff,#222);--band:light-dark(#1a5fb0,#123e73);--up:light-dark(#257de0,#338ced);--down:light-dark(#f47230,#e76624);--grey:light-dark(#858585,#999);--range:light-dark(#d5dde7,#3b434d);--pick:light-dark(#dfeafa,#1d3047);--nav:49px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:calc(var(--nav) + 12px)}tbody th,td.square{scroll-margin-block:200px 20px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+header,.bar,main,footer{padding-inline:max(2.5vw,16px)}header>*,.bar>*,main>*,footer>*{max-width:1280px;margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--bg);padding:8px 12px}
+header{background:var(--band);color:#fff;padding-block:18px 16px}header a{color:inherit}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.12;margin-block:0 6px;text-wrap:balance}header p{margin-block:0}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}h3{font-size:18px;line-height:1.25;margin:0 0 4px;text-wrap:balance}a{color:var(--up)}p{margin:0}
+.numbers{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:10px;font-size:14px}.numbers b{font-size:20px;margin-right:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar nav{display:flex;gap:26px;height:48px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;display:flex;align-items:center;white-space:nowrap;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent}.bar a:hover{color:var(--ink)}.bar a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--up)}
+main{padding-top:20px}.lead{margin-bottom:14px;color:var(--soft)}.end{border-left:3px solid var(--up);padding-left:16px}.end p{margin-bottom:10px}.end p:last-child{margin:0}.end b{display:block}.care{font-size:14px;color:var(--soft)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px;align-items:center}
+button,input,select{font:inherit;font-size:15px;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:3px;min-height:40px;padding:0 10px}button{cursor:pointer}button:hover{border-color:var(--up)}
+input[type=checkbox]{width:18px;min-height:18px;margin:0;accent-color:var(--up)}:focus-visible{outline:3px solid var(--up);outline-offset:1px}
+#view-patterns{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 36px;align-items:start}
+.rail{position:sticky;top:calc(var(--nav) + 20px);font-size:14px;display:grid}.rail b{margin:14px 0 2px;font-weight:600}.rail b:first-child{margin-top:0}
+.rail a{padding:4px 0 4px 12px;color:var(--soft);text-decoration:none;border-left:2px solid var(--line)}.rail a:hover{color:var(--ink)}.rail a[aria-current]{color:var(--ink);border-color:var(--up)}
+.pattern{padding-block:22px;border-bottom:1px solid var(--line)}.group{margin-top:30px}
+.kind{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;padding:6px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left}
+.kind:hover{background:var(--mid)}.kind i{width:11px;height:11px;border-radius:50%}.kind small{font-size:14px;color:var(--soft)}.kind small:first-of-type{grid-column:2}.kind strong,.kind small:last-child{text-align:right}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-block:14px 10px}.controls label{display:grid;gap:2px;font-size:14px;color:var(--soft)}.controls .tick{display:flex;align-items:center;gap:7px;min-height:40px;color:var(--ink)}#find{width:190px}#sort{width:200px}
+.status{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:6px}.key{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.key span{display:flex;align-items:center;gap:6px}.key i{width:13px;height:13px;border-radius:50%}.key .ramp{width:110px;border-radius:0}.key .box{width:26px;border-radius:0}
+.work{display:grid;grid-template-columns:minmax(0,720px) minmax(316px,1fr);gap:28px;align-items:start}.work:has(.wide){grid-template-columns:minmax(0,1fr) 316px}
+tr.more button{border:0;background:none;padding:0;min-height:28px;font-size:14px;color:var(--up)}tr.more button:hover{text-decoration:underline}
+.look{margin-bottom:12px;padding:8px 12px;background:var(--mid)}.look button{margin-left:10px;min-height:32px}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;font-size:14px;line-height:1.2;--cell:20px}
+table.wide{--cell:34px}table.wide .both{display:none}
+thead{position:sticky;top:var(--nav);z-index:3;background:var(--bg)}th{font-weight:400;text-align:left;padding:0}
+thead th{vertical-align:bottom;border-bottom:1px solid var(--line);background:var(--bg)}thead .program{font-weight:600;font-size:13px;border:0;padding:4px 0;white-space:nowrap}
+thead button{border:0;background:none;padding:0 0 5px;min-height:0;font-size:14px;width:100%;text-align:left;color:var(--soft)}thead button:hover,thead [aria-sort] button,thead .hot button{color:var(--ink)}thead [aria-sort] button{font-weight:700}
+thead .model button{writing-mode:vertical-rl;transform:rotate(180deg);padding:4px 0 0;height:102px;font-size:13px;display:flex;align-items:center}
+.name{width:auto}.gain{width:46px;text-align:right;padding-right:8px;font-variant-numeric:tabular-nums}thead .gain button{text-align:right}.both{width:80px}thead .both{padding-bottom:5px;font-size:13px;color:var(--soft);text-align:center}.square{width:var(--cell)}col.first{width:calc(var(--cell) + 6px)}table.wide col.both{width:0}.first{border-left:6px solid var(--bg)}
+tbody tr{height:21px}tbody th{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}tbody tr:not(.head):hover th,tr.on th{color:var(--up)}tr.on th{font-weight:700}
+tbody tr:not(.head):hover,tr.on{background:var(--pick)}tr.head{height:36px}tr.head th{vertical-align:bottom;padding-bottom:5px;font-weight:600;cursor:default;border-bottom:1px solid var(--line)}
+td.square{padding:1px;cursor:pointer;text-align:center;font-size:12px;color:var(--soft)}td.square i{display:grid;place-items:center;height:19px;font-style:normal;background:var(--mid);color:var(--ink)}td.square .none{background:none;color:var(--soft)}td.square .faded{opacity:.14}td.square:hover i,td.square:focus-visible i{outline:2px solid var(--ink)}td.square:focus-visible{outline:0}
+.track{position:relative;height:14px;margin-inline:7px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}.track i{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}.track .join{height:3px;border-radius:0;transform:translateY(-50%)}.track .open{background:var(--bg);border:2px solid var(--grey)}
+.up{background:var(--up)!important}.down{background:var(--down)!important}.even{background:var(--grey)!important}
+.stand .track{height:20px;background:none;margin-inline:0}.stand .track .span{height:14px;border-radius:0;background:var(--range);transform:translateY(-50%)}.stand tbody tr{height:24px}.stand .track .zero{width:1px;height:24px;border-radius:0;background:var(--grey)}.stand .name{width:225px}.stand .axis{position:relative;height:20px;color:var(--soft)}.stand .axis span{position:absolute;transform:translateX(-50%)}.stand tbody tr{cursor:pointer}
+aside{position:sticky;top:calc(var(--nav) + 12px);max-height:calc(100vh - var(--nav) - 24px);overflow:auto;border-left:1px solid var(--line);padding:0 8px 0 20px;scrollbar-width:thin}
+.detail h2{font-size:19px;overflow-wrap:anywhere}.detail>p{margin-bottom:8px;font-size:15px}.steps{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;color:var(--soft)}.steps button{min-height:34px}.steps .shut{margin-left:auto}
+.run{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 8px;align-items:center;padding:4px 0;font-size:14px;line-height:1.2;border-top:1px solid var(--line)}.run small{display:block;font-size:13px;color:var(--soft)}
+dialog{width:100%;max-width:none;max-height:86vh;margin:auto 0 0;padding:16px;border:0;border-top:3px solid var(--up);background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#0009}
+#tip{position:fixed;z-index:9;pointer-events:none;max-width:290px;background:var(--field);border:1px solid var(--line);box-shadow:0 4px 16px #0005;padding:7px 10px;font-size:14px;line-height:1.4}#tip b{display:block}
+.main-svg{background:none!important}.infolayer text,.cartesianlayer text:not(.bartext){fill:var(--ink)!important}.gridlayer path{stroke:var(--line)!important}
+footer{color:var(--soft);font-size:14px;padding-block:26px 40px}footer p{margin-bottom:8px}
+@media(max-width:1120px){.work{grid-template-columns:minmax(0,1fr)}aside{display:none}#view-patterns{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+@media(max-width:760px){.side{grid-template-columns:minmax(0,1fr)}.bar nav{gap:10px;justify-content:space-between}.bar a{flex:0 1 auto;white-space:normal;font-size:14px;line-height:1.2}.numbers{gap:0 18px}.key .line,.wide-only{display:none}
+.map thead,.map colgroup,.map .both{display:none}.map,.map tbody{display:block}.map tr{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));height:auto;padding:5px 0 3px}.map tr.head,.map tr.more{display:block;height:auto;padding-top:22px}.map tbody th{grid-column:1/15;font-size:15px;padding-bottom:2px}.map tr.head th{display:block}.map .gain{grid-column:15/18;padding:0;font-size:15px}.map td.square{width:auto}.map td.square i{height:13px;font-size:0}.map td.square .none{font-size:10px}.map .first{border-left:0}.numbers-choice{display:none!important}
+.stand .name{width:44%}.stand tbody th{white-space:normal;overflow-wrap:anywhere;padding-block:4px}.stand .gain{width:44px;padding:0}.controls label:not(.tick){flex:1 1 45%}#find,select{width:100%}}
+</style>
+<script src="plotly.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the graphs</a>
+<header>
+<h1>Skills help some tasks a lot and many not at all</h1>
+<p>Coding agents tried the same tasks with and without extra instructions called skills. The runs are public results from <a href="https://huggingface.co/datasets/benchflow/skillsbench-leaderboard">SkillsBench</a>.</p>
+<div class="numbers"><span><b>{{ tasks }}</b>tasks</span><span><b>{{ setups }}</b>agent setups, each a model in a program</span><span><b>+{{ gain }}</b>points, average gain per task</span></div>
+</header>
+<div class="bar"><nav aria-label="Views"><a href="#patterns">The big picture</a><a href="#map">Every task and agent</a><a href="#expected">Tasks that stand out</a></nav></div>
+<main id="content" tabindex="-1">
+
+<div id="view-patterns">
+<nav class="rail" aria-label="On this page"><b>All tasks</b><a href="#at-top" data-to="at-top">Where the gain is</a>
+{% for p in patterns %}{% if loop.first or p.group != loop.previtem.group %}<b>{{ p.group }}</b>{% endif %}<a href="#at-{{ p.id }}" data-to="at-{{ p.id }}">{{ p.short }}</a>
+{% endfor %}</nav>
+<div><section id="at-top"><h2>{{ kinds[0].tasks|length }} of {{ tasks }} tasks supply {{ kinds[0].share }} of the gain</h2>
+<p class="lead">Each dot is a task. The higher it sits above the line the more skills helped. Hover over a dot to read the task or click it to see its runs.</p>
+<div class="side">
+<div>{{ figures.landscape }}</div>
+<div>
+{% for k in kinds %}<button type="button" class="kind" data-go="{{ k.id }}"><i style="background:{{ k.colour }}{% if k.faint %};opacity:.6{% endif %}"></i><b>{{ k.name }}</b><strong>{{ k.tasks|length }} tasks</strong><small>{{ k.rule }}</small><small>{{ k.share }} of the gain</small></button>
+{% endfor %}<div class="end" style="margin-block:18px 12px"><b>Conclusion</b><p>A few tasks carry most of the gain and they lead again when other agents are tested. Find the group that looks like your work before you rely on the average.</p></div>
+<p class="care">Click a group to see its tasks. The limits between groups are a judgement. When half of the setups pick the {{ kinds[0].tasks|length }} tasks with the largest gains, those tasks still supply {{ steady }}% of the gain in the other half. The three dots with an orange ring are graded on a detail that only the skill states. Without them the average gain is {{ plain }} points.</p>
+</div>
+</div></section>
+{% for p in patterns %}{% if loop.first or p.group != loop.previtem.group %}<h2 class="group">{{ p.group }}</h2>
+{% endif %}<section class="pattern" id="at-{{ p.id }}"><h3>{{ p.title }}</h3>{% if p.get("text") %}
+<p class="lead">{{ p.text }}</p>{% endif %}
+<div class="side"><div>{{ figures[p.id] }}</div>
+<div class="end"><b>Conclusion</b><p>{{ p.end }}</p>{% if p.id != "cost" %}<button type="button" data-go="{{ p.id }}">See these tasks</button>{% endif %}</div></div>
+{% if p.care %}<p class="care" style="margin-top:10px">{{ p.care }}</p>
+{% endif %}</section>
+{% endfor %}</div></div>
+
+<div id="view-tasks" hidden>
+<div class="side" data-on="map" id="intro"><div><h2>Read a row before a square</h2><p class="lead">Each square is one task in one agent setup. Blue means skills raised the pass rate and orange means they lowered it. Click a row to read about the task<span class="wide-only"> or a column name to sort by it</span>.</p></div>
+<div class="end"><b>Conclusion</b><p>One square rests on only a few runs and can be luck. Trust a skill on tasks that are blue across the whole row.</p></div></div>
+<div class="side" data-on="expected"><div><h2>{{ more + less }} of {{ tasks }} tasks stand out</h2><p class="lead">Grey shows where each task would land if skills helped every task equally. A dot outside its grey range broke that pattern.</p></div>
+<div class="end"><b>Conclusion</b><p>{{ more }} tasks gained more than expected and {{ less }} gained less. One average can't describe every task so look up the tasks closest to yours.</p></div></div>
+<p class="look" id="look" hidden></p>
+<div class="controls">
+<label>Find a task<input type="search" id="find" placeholder="flood, Excel, security" autocomplete="off"></label>
+<label data-on="map">Agent program<select id="program"><option value="">All programs</option>{% for p in programs %}<option>{{ p }}</option>{% endfor %}</select></label>
+<label data-on="map">Sort tasks by<select id="sort"><option value="group">Group</option><option value="gain">Largest gain</option><option value="low">Smallest gain</option><option value="without">Pass rate without skills</option><option value="name">Name</option><optgroup label="Gain in one setup" id="by-setup"></optgroup></select></label>
+<label data-on="map">Colour by<select id="colour"><option value="gain">Gain with skills</option><option value="without">Pass rate without skills</option><option value="with">Pass rate with skills</option></select></label>
+<label data-on="expected">Show<select id="state"><option value="out">Tasks that stand out</option><option value="">All tasks</option><option value="1">Gained more than expected</option><option value="-1">Gained less than expected</option></select></label>
+<label data-on="map" class="tick numbers-choice"><input type="checkbox" id="numbers">Show numbers</label>
+<label class="tick"><input type="checkbox" id="starred" checked>Include tasks marked *</label>
+<button type="button" id="reset">Reset</button>
+</div>
+<div class="status"><span id="count" aria-live="polite"></span><span class="key" id="key"></span></div>
+<div class="work"><div id="list"></div><aside aria-label="Chosen task" id="panel"></aside></div>
+</div>
+</main>
+<footer>
+<p>* Graded on a detail that only the skill states (<a href="https://arxiv.org/abs/2611.33943">arXiv 2611.33943</a>). × marks fewer than 3 scored runs with or without skills.</p>
+<p>Runs by the <a href="https://www.skillsbench.ai/tasks">SkillsBench</a> team and contributors (<a href="https://arxiv.org/abs/2602.12670">paper</a>, <a href="https://huggingface.co/datasets/benchflow/skillsbench-leaderboard">dataset</a>, Apache 2.0). The analysis is independent and was made after the results were seen.</p>
+</footer>
+<script type="application/json" id="data">{{ data }}</script>
+<dialog id="sheet" aria-label="Chosen task"></dialog>
+<div id="tip" hidden></div>
+<script>
+{
+// The data, the graphs and the numbers in the texts come from skills_map.py. This part lists, searches, sorts and opens tasks.
+const $ = id => document.getElementById(id), D = JSON.parse($('data').textContent), all = (q, from = document) => [...from.querySelectorAll(q)];
+const START = {find: '', program: '', sort: 'group', colour: 'gain', state: 'out', numbers: false, starred: true}, FIELDS = Object.keys(START);
+let S = {...START}, view = '', look = null, chosen = '', order = [], open = new Set();
+const make = (tag, more = {}, ...inside) => { const {style, ...rest} = more, e = Object.assign(document.createElement(tag), rest); if (style) e.style.cssText = style; e.append(...inside); return e; };
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length, task = new Map(D.tasks.map((t, r) => [t.name, {...t, r}]));
+const low = c => c[0] / c[1], high = c => c[2] / c[3], gain = c => high(c) - low(c), sign = v => Math.abs(v) < 1e-9 ? 0 : Math.sign(v), SIDE = {'1': 'up', '0': 'even', '-1': 'down'};
+const whole = v => Math.round(100 * Math.abs(v)), signed = v => (whole(v) === 0 ? '' : v > 0 ? '+' : '\u2212') + whole(v), wide = matchMedia('(min-width:1121px)');
+const matches = t => (S.starred || !t.starred) && `${t.name} ${t.text} ${t.field}`.toLowerCase().includes(S.find.trim().toLowerCase());
+const track = (a, b) => make('div', {className: 'track'}, make('i', {className: 'join ' + SIDE[sign(b - a)], style: `left:${100 * Math.min(a, b)}%;width:${100 * Math.abs(b - a)}%`}), make('i', {className: 'open', style: `left:${100 * a}%`}), make('i', {className: SIDE[sign(b - a)], style: `left:${100 * b}%`}));
+const key = items => $('key').replaceChildren(...items.map(([cls, style, before, after = '', only = '']) => make('span', {className: only}, before, make('i', {className: cls, style}), after)));
+const none = () => { order = []; $('count').textContent = 'No task matches. Change the search or press Reset.'; $('list').replaceChildren(); $('panel').replaceChildren(); };
+
+function drawMap() {
+  const cols = D.setups.map((s, i) => i).filter(i => (!S.program || D.setups[i].program === S.program) && (!look?.setups || look.setups.includes(D.setups[i].name)));
+  const squares = look?.squares && new Set(look.squares.map(x => x.join('|'))), by = S.sort.startsWith('setup') ? Number(S.sort.slice(5)) : -1;
+  const rows = D.tasks.map((t, r) => ({...t, r, cells: cols.map(c => D.counts[r][c]).filter(Boolean)})).filter(t => t.cells.length && matches(t) && (!look?.tasks || look.tasks.includes(t.name)))
+    .map(t => ({...t, low: mean(t.cells.map(low)), high: mean(t.cells.map(high))}));
+  if (!rows.length) return none();
+  const kinds = Object.keys(D.kinds), lift = t => t.high - t.low, own = t => D.counts[t.r][by] ? gain(D.counts[t.r][by]) : -9;
+  rows.sort({group: (a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || lift(b) - lift(a), gain: (a, b) => lift(b) - lift(a), low: (a, b) => lift(a) - lift(b), without: (a, b) => b.low - a.low, name: () => 0}[S.sort] || ((a, b) => own(b) - own(a)));
+  const values = rows.flatMap(t => t.cells.map(gain)), count = v => values.filter(x => sign(x) === v).length;
+  $('count').textContent = `${rows.length} ${rows.length === 1 ? 'task' : 'tasks'}, average gain ${signed(mean(rows.map(lift)))} points. Squares: ${count(1)} higher with skills, ${count(0)} the same, ${count(-1)} lower.`;
+  key([S.colour === 'gain' ? ['ramp', 'background:linear-gradient(90deg,var(--down),var(--mid),var(--up))', '\u2212100', '+100 points'] : ['ramp', 'background:linear-gradient(90deg,var(--mid),var(--up))', '0%', '100% passed'], ['open', 'border:2px solid var(--grey)', '', 'without skills', 'line'], ['up', '', '', 'with skills', 'line']]);
+  const head = (cls, text, sort, tip = '') => { const th = make('th', {className: cls, scope: 'col', title: tip}, make('button', {type: 'button', onclick: () => set({sort})}, text)); th.setAttribute('role', 'columnheader'); if (S.sort === sort) th.setAttribute('aria-sort', sort === 'name' ? 'ascending' : 'descending'); return th; };
+  const starts = new Set(cols.filter((c, k) => !k || D.setups[c].program !== D.setups[cols[k - 1]].program)), firstOf = c => starts.has(c) ? ' first' : '';
+  const programs = make('tr', {}, make('th', {className: 'program name'}), make('th', {className: 'program gain'}), make('th', {className: 'program both'}), ...[...starts].map(c => make('th', {className: 'program first', colSpan: cols.filter(k => D.setups[k].program === D.setups[c].program).length}, D.setups[c].program)));
+  const average = c => { const v = rows.map(t => D.counts[t.r][c]).filter(Boolean).map(gain); return v.length ? signed(mean(v)) + ' points on average' : 'no runs'; };
+  const names = make('tr', {}, head('name', 'Task', 'name'), head('gain', 'Gain', 'gain'), make('th', {className: 'both'}, '0% to 100%'), ...cols.map(c => { const th = head('model square' + firstOf(c), D.setups[c].short, 'setup' + c, `${D.setups[c].name}, ${average(c)}`); th.dataset.c = c; return th; }));
+  const body = make('tbody'), grouped = S.sort === 'group', full = S.find.trim() || look, first = grouped ? 5 : 20, shown = {}; let kind = '';
+  for (const t of rows) {
+    if (grouped && t.kind !== kind) { kind = t.kind; body.append(make('tr', {className: 'head'}, make('th', {colSpan: cols.length + 3}, `${D.kinds[kind]} (${rows.filter(x => x.kind === kind).length})`))); }
+    const part = grouped ? t.kind : 'all', size = grouped ? rows.filter(x => x.kind === t.kind).length : rows.length; shown[part] = (shown[part] || 0) + 1;
+    if (!full && !open.has(part) && shown[part] > first && size > first + 1) {
+      if (shown[part] === first + 1) body.append(make('tr', {className: 'more'}, make('th', {colSpan: cols.length + 3}, make('button', {type: 'button', onclick: () => { open.add(part); draw(); all('#list tr[data-task]').find(x => x.dataset.task === t.name).firstChild.focus(); }}, `Show ${size - first} more`))));
+      continue;
+    }
+    const name = make('th', {scope: 'row', className: 'name', tabIndex: -1, title: t.shown}, t.shown); name.setAttribute('role', 'rowheader');
+    const tr = make('tr', {}, name, make('td', {className: 'gain'}, signed(lift(t))), make('td', {className: 'both'}, track(t.low, t.high)), ...cols.map(c => {
+      const x = D.counts[t.r][c], td = make('td', {className: 'square' + firstOf(c), tabIndex: -1}), v = x && {gain, without: low, with: high}[S.colour](x); td.dataset.c = c; td.setAttribute('role', 'gridcell'); td.setAttribute('aria-label', words(t, c).join('. '));
+      td.append(x ? make('i', {className: squares && !squares.has(t.name + '|' + D.setups[c].name) ? 'faded' : '', style: `background:color-mix(in oklab,var(--${v < 0 ? 'down' : 'up'}) ${whole(v)}%,var(--mid))`}, S.numbers ? (S.colour === 'gain' ? signed(v) : String(whole(v))) : '') : make('i', {className: 'none'}, '\u00d7')); return td; }));
+    tr.dataset.task = t.name; tr.setAttribute('role', 'row'); body.append(tr);
+  }
+  const table = make('table', {className: 'map' + (S.numbers ? ' wide' : '')}, make('colgroup', {}, ...['name', 'gain', 'both'].map(k => make('col', {className: k})), ...cols.map(c => make('col', {className: 'square' + firstOf(c)}))), make('thead', {}, programs, names), body); table.setAttribute('role', 'grid'); table.setAttribute('aria-label', 'Tasks by agent setup');
+  body.querySelector('tr:not(.head) th').tabIndex = 0; order = rows.map(t => t.name); $('list').replaceChildren(table);
+}
+function words(t, c) {
+  const x = D.counts[t.r][c], name = D.setups[c].name;
+  return x ? [`${signed(gain(x))} points`, t.shown, name, `Without skills ${x[0]} of ${x[1]} passed`, `With skills ${x[2]} of ${x[3]} passed`] : ['No result', t.shown, name, 'Fewer than 3 scored runs on one side'];
+}
+const expected = () => D.expected[S.starred ? 'all' : 'without'], MEANING = {'1': 'Gained more than expected', '0': 'As expected', '-1': 'Gained less than expected'};
+function drawExpected() {
+  const rows = expected().filter(r => matches(task.get(r.task)) && (S.state === '' || (S.state === 'out' ? r.state !== 0 : r.state === Number(S.state)))).sort((a, b) => b.state - a.state || (a.state < 0 ? a.gain - b.gain : b.gain - a.gain));
+  if (!rows.length) return none();
+  const at = v => 100 * (v + 0.45) / 1.5 + '%', axis = make('div', {className: 'axis'}, ...[-40, 0, 40, 80].map(v => make('span', {style: `left:${at(v / 100)}`}, signed(v / 100)))), body = make('tbody'); let state = null;
+  $('count').textContent = `${rows.length} ${rows.length === 1 ? 'task' : 'tasks'}`; key([['box', 'background:var(--range)', '', 'expected range'], ['up', '', '', 'more than expected'], ['down', '', '', 'less than expected']]);
+  for (const r of rows) {
+    if (r.state !== state) { state = r.state; body.append(make('tr', {className: 'head'}, make('th', {colSpan: 3}, `${MEANING[state]} (${rows.filter(x => x.state === state).length})`))); }
+    const t = task.get(r.task), line = make('div', {className: 'track'}, make('i', {className: 'span', style: `left:${at(r.low)};width:${100 * (r.high - r.low) / 1.5}%`}), make('i', {className: 'zero', style: `left:${at(0)}`}), make('i', {className: SIDE[r.state], style: `left:${at(r.gain)}`}));
+    const name = make('th', {scope: 'row', className: 'name', tabIndex: -1, title: t.shown}, t.shown), tr = make('tr', {}, name, make('td', {}, line), make('td', {className: 'gain'}, signed(r.gain)));
+    name.setAttribute('aria-label', `${t.shown}. ${signed(r.gain)} points. Expected ${signed(r.low)} to ${signed(r.high)}. ${MEANING[r.state]}`); tr.dataset.task = r.task; body.append(tr);
+  }
+  body.querySelector('tr:not(.head) th').tabIndex = 0; order = rows.map(r => r.task);
+  $('list').replaceChildren(make('table', {className: 'stand'}, make('thead', {}, make('tr', {}, make('th', {className: 'name'}, 'Task'), make('th', {}, axis), make('th', {className: 'gain'}, 'Gain'))), body));
+}
+function detail(name) {
+  const t = task.get(name), n = order.indexOf(name), runs = D.setups.map((s, i) => ({...s, c: D.counts[t.r][i]})).filter(x => x.c).sort((a, b) => gain(b.c) - gain(a.c)), count = v => runs.filter(x => sign(gain(x.c)) === v).length;
+  const e = expected().find(x => x.task === name) || D.expected.all.find(x => x.task === name), to = (k, text, label) => { const b = make('button', {type: 'button', disabled: !order[k], onclick: () => { pick(order[k]); $(wide.matches ? 'panel' : 'sheet').querySelector(`[aria-label="${label}"]`)?.focus(); }}, text); b.setAttribute('aria-label', label); return b; };
+  const link = make('a', {href: t.field ? 'https://www.skillsbench.ai/tasks/' + name : 'https://arxiv.org/abs/2602.12670', target: '_blank', rel: 'noopener'}, t.field ? 'Full task on SkillsBench' : 'the SkillsBench paper');
+  const steps = make('div', {className: 'steps'}, to(n - 1, '\u2190', 'Previous task'), to(n + 1, '\u2192', 'Next task'), n < 0 ? '' : `${n + 1} of ${order.length}`); if (!wide.matches) steps.append(make('button', {type: 'button', className: 'shut', onclick: () => $('sheet').close()}, 'Close'));
+  return make('div', {className: 'detail'}, steps, make('h2', {}, t.shown), make('p', {}, t.text), make('p', {className: 'care'}, ...(t.field ? [t.field + '. ', link] : ['Described from ', link, ' only, because the task is not in the current online list.'])),
+    make('p', {}, `Higher in ${count(1)} setups, the same in ${count(0)} and lower in ${count(-1)}. ${MEANING[e.state]} if skills helped every task equally.`), make('p', {className: 'care'}, 'Share of runs passed without skills (hollow) and with skills (filled).'),
+    ...runs.map(x => make('div', {className: 'run', title: `Without skills ${x.c[0]} of ${x.c[1]} passed. With skills ${x.c[2]} of ${x.c[3]} passed.`}, make('span', {}, x.short, make('small', {}, x.program)), track(low(x.c), high(x.c)))));
+}
+function pick(name, opened = true) {
+  chosen = name; all('#list tr[data-task]').forEach(tr => tr.classList.toggle('on', tr.dataset.task === name));
+  const box = $(wide.matches ? 'panel' : 'sheet'); if (!wide.matches && !opened) return;
+  box.replaceChildren(detail(name)); box.scrollTop = 0; if (!wide.matches && !box.open) box.showModal();
+}
+function draw() {
+  view === 'map' ? drawMap() : drawExpected();
+  if (order.length) pick(order.includes(chosen) ? chosen : order[0], false);
+}
+function fill() { FIELDS.forEach(id => { const e = $(id); e.type === 'checkbox' ? e.checked = S[id] : e.value = S[id]; }); }
+function set(more) { S = {...S, ...more}; fill(); draw(); }
+function show() {
+  const hash = location.hash.slice(1), name = hash.startsWith('task-') ? hash.slice(5) : '', at = name ? 'map' : hash, next = D.looks[at] || null, place = at.startsWith('at-') && $(at);
+  if (next !== look) { S = {...START, ...(next?.set || {})}; look = next; chosen = ''; fill(); }
+  view = look ? 'map' : at === 'map' || at === 'expected' ? at : 'patterns';
+  $('view-patterns').hidden = view !== 'patterns'; $('view-tasks').hidden = view === 'patterns'; if ($('sheet').open) $('sheet').close(); $('tip').hidden = true;
+  all('.bar a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  all('[data-on]').forEach(e => { e.hidden = e.dataset.on !== view; });
+  if (view === 'patterns') { all('#view-patterns .js-plotly-plot').forEach(g => Plotly.Plots.resize(g)); if (place) place.scrollIntoView(); return; }
+  $('intro').hidden = view !== 'map' || Boolean(look); $('look').hidden = !look;
+  $('look').replaceChildren(...(look ? [look.title + '.' + (look.squares ? ' The other squares are faded.' : ''), make('button', {type: 'button', onclick: reset}, 'Show everything')] : []));
+  if (task.has(name)) { chosen = name; open.add(task.get(name).kind).add('all'); }
+  draw();
+  if (task.has(name) && order.includes(name)) { pick(name); all('#list tr.on')[0].scrollIntoView({block: 'center'}); }
+}
+function reset() { S = {...START}; chosen = ''; open.clear(); fill(); look ? go('map') : draw(); }
+function go(hash) { location.hash = hash; if (!hash.startsWith('task-')) scrollTo({top: 0, behavior: 'instant'}); }
+
+const L = $('list'), rowOf = e => e.target.closest?.('tr[data-task]');
+const tip = (e, x, y) => {
+  const tr = rowOf(e), td = e.target.closest?.('td.square'), T = $('tip'); all('thead .hot').forEach(h => h.classList.remove('hot'));
+  if (td) all(`thead [data-c="${td.dataset.c}"]`).forEach(h => h.classList.add('hot'));
+  if (!tr || (!td && view === 'map')) { T.hidden = true; return; }
+  const t = task.get(tr.dataset.task), r = !td && expected().find(q => q.task === t.name), [first, ...rest] = td ? words(t, Number(td.dataset.c)) : [`${signed(r.gain)} points`, t.shown, `Expected ${signed(r.low)} to ${signed(r.high)} points`, `${whole(r.before)}% without skills, ${whole(r.after)}% with skills`, `${r.runs} runs`];
+  T.replaceChildren(make('b', {}, first), ...rest.map(q => make('div', {}, q))); T.hidden = false;
+  T.style.left = Math.max(8, Math.min(x + 14, innerWidth - T.offsetWidth - 8)) + 'px'; T.style.top = (y + 18 + T.offsetHeight > innerHeight ? y - T.offsetHeight - 12 : y + 18) + 'px';
+};
+L.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') tip(e, e.clientX, e.clientY); });
+L.addEventListener('pointerleave', () => { $('tip').hidden = true; });
+L.addEventListener('click', e => { const tr = rowOf(e); if (tr) pick(tr.dataset.task); });
+L.addEventListener('focusin', e => { if (e.target.matches('td.square:focus-visible')) { const b = e.target.getBoundingClientRect(); tip(e, b.right, b.bottom); } });
+L.addEventListener('focusout', () => { $('tip').hidden = true; });
+L.addEventListener('keydown', e => {
+  const tr = rowOf(e); if (!tr) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return pick(tr.dataset.task); }
+  const rows = all('tr[data-task]', L), cells = x => all('th,td.square', x), r = rows.indexOf(tr), c = cells(tr).indexOf(e.target.closest('th,td.square')), end = cells(tr).length - 1, last = rows.length - 1;
+  const goal = {ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], ArrowRight: [r, c + 1], ArrowLeft: [r, c - 1], PageDown: [Math.min(last, r + 10), c], PageUp: [Math.max(0, r - 10), c], Home: [e.ctrlKey ? 0 : r, 0], End: [e.ctrlKey ? last : r, end]}[e.key], cell = goal && rows[goal[0]] && cells(rows[goal[0]])[goal[1]];
+  if (!goal) return; e.preventDefault(); if (!cell) return;
+  all('[tabindex="0"]', L).forEach(x => { x.tabIndex = -1; }); cell.tabIndex = 0; cell.focus({preventScroll: true}); cell.scrollIntoView({block: 'nearest', behavior: 'instant'});
+});
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').close(); });
+$('by-setup').append(...D.setups.map((s, i) => make('option', {value: 'setup' + i}, s.name)));
+FIELDS.forEach(id => $(id).addEventListener('input', e => set({[id]: e.target.type === 'checkbox' ? e.target.checked : e.target.value})));
+$('reset').onclick = reset; all('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); });
+$('landscape').on('plotly_click', e => { const name = e.points[0].customdata; if (name) go('task-' + name); });
+const seen = new IntersectionObserver(list => { const hit = list.find(x => x.isIntersecting); if (hit) all('.rail a').forEach(a => a.dataset.to === hit.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }, {rootMargin: '-15% 0px -75% 0px'});
+all('#view-patterns section[id]').forEach(x => seen.observe(x));
+wide.addEventListener('change', () => { if ($('sheet').open) $('sheet').close(); if (view !== 'patterns') draw(); });
+addEventListener('scroll', () => { $('tip').hidden = true; }, {passive: true}); addEventListener('hashchange', show); fill(); show();
+}
+</script>
+</body>
+</html>
