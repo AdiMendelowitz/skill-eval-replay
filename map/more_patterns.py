@@ -21,8 +21,10 @@ from replay import draws
 
 MAKERS = {"Claude": "Anthropic", "GPT": "OpenAI", "Gemini": "Google", "Grok": "xAI", "GLM": "Z.ai", "Qwen": "Alibaba", "Muse": "Meta",
           "Inkling": "Thinking Machines", "Kimi": "Moonshot AI", "Ling": "Ant Group", "Mercury": "Inception"}
+# An upgrade is the next version of the same model line and size, with both run in OpenHands. This rule was written
+# before the gains of single upgrades were looked at.
 LINES = (("Claude Opus 4.8", "Claude Opus 5", "Claude Opus 5.6"), ("Claude Sonnet 4.6", "Claude Sonnet 5", "Claude Sonnet 5.6"),
-         ("DeepSeek V4 Flash 0731", "DeepSeek V4.1 Flash"), ("DeepSeek V4", "DeepSeek V4 Pro 0813"), ("GLM 5.2", "GLM 5.3"),
+         ("DeepSeek V4 Flash 0731", "DeepSeek V4.1 Flash"), ("GPT 5.4 (xhigh)", "GPT 5.5"), ("GLM 5.2", "GLM 5.3"),
          ("Gemini 3.5 Flash", "Gemini 3.7 Flash", "Gemini 3.8 Flash"), ("Grok 4.3", "Grok 4.5", "Grok 4.6"),
          ("MiniMax-M3", "MiniMax-M4"), ("Muse Spark 1.1", "Muse Spark 1.2"))
 
@@ -82,6 +84,8 @@ won = lambda a, b: a["with"]["passed"] > b["without"]["passed"]
 for name, low, high in (("all pairs", 1, 1e9), ("up to 2 times", 1, 2), ("2 to 5", 2, 5), ("5 to 10", 5, 10), ("10 to 30", 10, 30), ("over 30", 30, 1e9)):
     found = [won(a, b) for a, b in pairs if low <= paid(b)/paid(a) < high]
     print(f"  {name:14}{sum(found):3} of {len(found):3}, {100*sum(found)/len(found):.0f}%")
+for name, x, y in (("neither has skills", "without", "without"), ("both have skills", "with", "with")):
+    print(f"  {name}: {100*np.mean([a[x]['passed'] > b[y]['passed'] for a, b in pairs]):.0f}%")
 print(f"  of the pairs it won, the cheaper one still cost less per run in {100*np.mean([a['with']['cost'] < paid(b) for a, b in pairs if won(a, b)]):.0f}%")
 
 print("\n6. DO NEWER MODELS GAIN LESS FROM THE SAME SKILLS?")

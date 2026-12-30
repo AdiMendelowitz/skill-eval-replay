@@ -180,7 +180,7 @@ class Pictures(unittest.TestCase):
     def test_the_committed_pictures_are_a_fresh_build_and_nothing_else_is_there(self):
         folder, built = build_readme.ROOT/"docs"/"img", public()["images"]
         self.assertEqual(sorted(p.name for p in folder.iterdir()), sorted(built))
-        self.assertEqual(len(built), 108)
+        self.assertEqual(len(built), 110)
         for name, content in built.items():
             self.assertEqual((folder/name).read_bytes(), content.encode("utf-8"), name)
             for banned in ("<text", "<script", "<image", 'href="http', "url("):
@@ -233,7 +233,7 @@ class Pictures(unittest.TestCase):
                    for n, src in build_readme.COMMENTED.findall(public()["pages"][p])}
         sources.update(build_readme.templated("docs/RESULTS.md", True, {})[1])
         names = [n for t in public()["pages"].values() for n in re.findall(r"^<!-- figure (\S+) -->$", t, re.M)]
-        self.assertEqual(len(names), 54)
+        self.assertEqual(len(names), 55)
         for name in names:
             for narrow in (False, True):
                 svg, alt, pen = build_figures.draw(name, data, narrow, sources.get(name))
@@ -530,7 +530,7 @@ class Readme(unittest.TestCase):
         won = sum(a["with"]["passed"] > b["without"]["passed"] for a, b in pairs)
         rise = {m["name"]: m["with"]["passed"] - m["without"]["passed"] for m in setups if m["program"] == "OpenHands"}
         lines = (("Claude Opus 4.8", "Claude Opus 5", "Claude Opus 5.6"), ("Claude Sonnet 4.6", "Claude Sonnet 5", "Claude Sonnet 5.6"),
-                 ("DeepSeek V4 Flash 0731", "DeepSeek V4.1 Flash"), ("DeepSeek V4", "DeepSeek V4 Pro 0813"), ("GLM 5.2", "GLM 5.3"),
+                 ("DeepSeek V4 Flash 0731", "DeepSeek V4.1 Flash"), ("GPT 5.4 (xhigh)", "GPT 5.5"), ("GLM 5.2", "GLM 5.3"),
                  ("Gemini 3.5 Flash", "Gemini 3.7 Flash", "Gemini 3.8 Flash"), ("Grok 4.3", "Grok 4.5", "Grok 4.6"),
                  ("MiniMax-M3", "MiniMax-M4"), ("Muse Spark 1.1", "Muse Spark 1.2"))
         steps = [s for line in lines for s in zip(line, line[1:])]

@@ -13,7 +13,7 @@ The intervals come from drawing the tasks again at random, many times over.
 | Check | Why it matters | Result |
 |---|---|---|
 | Lost runs | If one version loses more runs, its pass rate can look better than it is | 106 lost without skills, 82 with them |
-| Lost runs counted as fails | The worst case for the runs that are missing | 17.8 points, 95% interval 13.1 to 22.8 |
+| Lost runs counted as fails | A lost run may have failed | 17.8 points, 95% interval 13.1 to 22.8 |
 | Runs that ended in an agent error left out | An error may say little about the skill | 17.9 points, 13.2 to 22.8 |
 | Tasks counted instead of runs | Runs of one task resemble each other | 17.7 points, 13.0 to 22.7 |
 | Three tasks with [questioned grading](https://arxiv.org/abs/2611.33943) left out | They are among the biggest gains | 15.8 points, 11.3 to 20.5 |
@@ -59,6 +59,8 @@ This compares the 10 setups with 80 tasks or more. Setups that weren't being com
 | All the others | 25% | 44% |
 | All 80 shared tasks | 29% | 38% |
 
+The first two rows average many random choices of the setups that pick the tasks and the ones that are compared. The last row compares all of the setups at once.
+
 The weakest agent with skills beats the strongest without them only on the tasks where skills help a lot. Between closer agents skills decide more often. Over all 80 tasks, giving the skills to the weaker agent of a pair put it ahead in 35 of 45 pairs. It happens less often [without the tasks where only the skill states a rule](../map/README.md#when-do-skills-help-most).
 
 ## What happens if you keep looking?
@@ -72,7 +74,7 @@ Suppose you check an eval after 18, 36, 60 and 120 runs and stop at the first ve
 | 60 | 8.1% | 18.9% | 47.2% | 56.5% |
 | 120 | 6.9% | 22.6% | 74.6% | 80.7% |
 
-Repeated checks notice more real gains, and they pay for it with about three times the false verdicts. Choose the number of runs in advance and check once.
+Repeated checks notice more real gains, but they give about three times the false verdicts. Choose the number of runs in advance and check once.
 
 ## How far off is the size of a gain?
 
@@ -89,7 +91,7 @@ A small eval needs a large difference to give a verdict, so the gains it reports
 
 ## More tasks or more repeats?
 
-This is the same number of runs split in two ways, on the runs with skills.
+Here the same number of runs is split in two ways. The evals were drawn separately from those in the README and in the table on looking, so the same size can differ by a few tenths of a point.
 
 | Runs | Split | False verdicts | 20-point gain noticed |
 |---|---|---|---|
@@ -107,6 +109,6 @@ uv run python -m scripts.ab_checks
 ## Limits
 
 - Averaged over agent setups, 13 tasks did worse with skills. The [harm test](RESULTS.md#harm-per-task) pools the runs of all setups and counts 14.
-- The tables on looking, size and splitting come from simulation on recorded runs, 10,000 evals or more for each setup.
+- The tables on looking, size and splitting come from simulation on recorded runs, 10,000 evals for each setup.
 - The gain of each agent setup counts every task with three or more runs on both sides.
 - Everything here comes from one benchmark, and a new one could look different.

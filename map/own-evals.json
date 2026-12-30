@@ -1,0 +1,50 @@
+{
+ "october": {
+  "source": "instrumented_skills: evals/results-2026-10.md of close-session, critique, handoff and retrospective",
+  "note": "One try per task and version. A task passes when every expectation passed. skill_only: at least one expectation asks for a format, a file place or a step that the prompt leaves out and only the skill states. Both the pass rule and this label were set on 2026-12-30, after the results.",
+  "tasks": [
+   {"task": "close-session 1", "with": 1, "without": 0, "skill_only": true},
+   {"task": "close-session 2", "with": 1, "without": 0, "skill_only": true},
+   {"task": "close-session 3", "with": 1, "without": 0, "skill_only": true},
+   {"task": "critique 1", "with": 1, "without": 0, "skill_only": true},
+   {"task": "critique 2", "with": 0, "without": 0, "skill_only": false},
+   {"task": "critique 3", "with": 1, "without": 1, "skill_only": false},
+   {"task": "handoff 1", "with": 0, "without": 0, "skill_only": true},
+   {"task": "handoff 2", "with": 1, "without": 0, "skill_only": true},
+   {"task": "handoff 3", "with": 1, "without": 1, "skill_only": false},
+   {"task": "retrospective 1", "with": 1, "without": 0, "skill_only": true},
+   {"task": "retrospective 2", "with": 1, "without": 0, "skill_only": true},
+   {"task": "retrospective 3", "with": 0, "without": 1, "skill_only": false}
+  ]
+ },
+ "kb_search": {
+  "source": "instrumented_skills: kb-search/evals/results-2026-11.md; per question from the result file of 2026-11-22",
+  "note": "With: kb-search. Without: grep. A question passes when the right section is in the top 5.",
+  "tasks": [
+   {"task": "Q01", "with": 1, "without": 1},
+   {"task": "Q02", "with": 1, "without": 1},
+   {"task": "Q03", "with": 1, "without": 1},
+   {"task": "Q04", "with": 1, "without": 1},
+   {"task": "Q05", "with": 1, "without": 1},
+   {"task": "Q07", "with": 1, "without": 1},
+   {"task": "Q08", "with": 1, "without": 1},
+   {"task": "Q09", "with": 1, "without": 1},
+   {"task": "Q10", "with": 1, "without": 1},
+   {"task": "Q11", "with": 0, "without": 0},
+   {"task": "Q12", "with": 0, "without": 0},
+   {"task": "Q13", "with": 1, "without": 0},
+   {"task": "Q14", "with": 1, "without": 1},
+   {"task": "Q15", "with": 1, "without": 0},
+   {"task": "Q16", "with": 0, "without": 0},
+   {"task": "Q17", "with": 1, "without": 1},
+   {"task": "Q19", "with": 1, "without": 0},
+   {"task": "Q20", "with": 1, "without": 1},
+   {"task": "Q21", "with": 0, "without": 0},
+   {"task": "Q22", "with": 0, "without": 0},
+   {"task": "Q23", "with": 1, "without": 1},
+   {"task": "Q24", "with": 1, "without": 1},
+   {"task": "Q25", "with": 1, "without": 1},
+   {"task": "Q26", "with": 1, "without": 0}
+  ]
+ }
+}

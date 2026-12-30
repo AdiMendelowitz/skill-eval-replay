@@ -17,22 +17,22 @@ This study uses {{ data/trials_study_setups :: int }} real agent runs from [Skil
 
 The average gain has a 95% interval of {{ ab-checks/average/tasks/low :: num0 }} to {{ ab-checks/average/tasks/high :: num0 }} points. [The A/B-test checks](docs/AB-CHECKS.md) show how sure each of these numbers is.
 
-**Skills helped most where they held a rule that the task left out: 37 points on 22 tasks, against 11 points on the other 65.** Two tasks have no public files, so they aren't in this comparison. [Where skills help](map/README.md) explains how the tasks were read, which ones gained and what predicts it.
+**Skills helped most where they held a rule that the task left out: 37 points on 22 tasks, against 11 points on the other 65.** This comparison was made after the results, so it can't prove that the rule causes the larger gain. Two tasks have no public files and are left out. [Where skills help](map/README.md) explains how the tasks were read, which ones gained and what predicts it.
 
 - **Ready-made answers help about as much.** Skills that already did most of the work added 34 points on 30 tasks, and 17 of those are among the 22.
 - **Skills with neither still helped.** On 45 tasks with no missing rule and no ready-made answer, they added 9 points.
-- **A cheaper agent with skills usually beats a more expensive one without.** It passed more tasks in 73% of 741 pairs, in separate runs by [Vals AI](https://www.vals.ai/benchmarks/skillsbench).
-- **Test again after an upgrade.** In 10 of 13 upgrades in those runs, the newer model gained less from the same skills.
+- **A cheaper agent with skills usually beats a more expensive one without.** "Cheaper" means a lower cost per run. It passed more tasks in 73% of 741 pairs, against 34% when neither had skills, in separate runs by [Vals AI](https://www.vals.ai/benchmarks/skillsbench).
+- **Test again after an upgrade.** In 9 of 13 upgrades in those runs, the newer model gained less from the same skills, though a count like that could still be luck.
 
 ## Most small evals miss a real gain
 
-Would you notice a skill that works? With 18 runs, only about 1 eval in 5 notices a skill that raises the success rate by 20 points, for example from 50% to 70%.
+Would you notice a skill that works? With 18 runs, nine with the skill and nine without, only about 1 eval in 5 notices a skill that raises the success rate by 20 points, for example from 50% to 70%.
 
 <!-- figure two -->
 
 **"No verdict" from a small eval says little about the skill.** Three tasks run three times give no verdict in about {{ replay-core/summary/main/D|central|0.20|3x3/rules/skillcheck/nothing :: per100 }} of 100 evals when the skill adds 20 points, and in about {{ replay-core/summary/main/B|central|0.00|3x3/rules/skillcheck/nothing :: per100 }} of 100 when it adds nothing on average. So don't drop a skill because of it.
 
-The recorded gains are about that size too: {{ ab-checks/average/tasks/gain :: num0 }} points averaged over the tasks, and {{ derived/recorded_gain :: pp0 }} averaged over the agent setups. On those runs, the rule says "helps" in about {{ replay-core/summary/real_labels/3x3/rules/skillcheck/helps :: per100 }} of 100 three-task evals and {{ replay-core/summary/real_labels/9x1/rules/skillcheck/helps :: per100 }} of 100 nine-task ones.
+The recorded gains are about that size too: {{ ab-checks/average/tasks/gain :: num0 }} points averaged over the tasks. In small evals drawn from the recorded runs as they are, the rule says "helps" in about {{ replay-core/summary/real_labels/3x3/rules/skillcheck/helps :: per100 }} of 100 three-task evals and {{ replay-core/summary/real_labels/9x1/rules/skillcheck/helps :: per100 }} of 100 nine-task ones.
 
 ## More runs help more than a better layout
 
@@ -58,7 +58,7 @@ The rules are adapted to pass or fail runs, so this doesn't judge the whole tool
 
 <!-- figure layouts -->
 
-**{{ @outcome }}** {{ @require_narrow }}The rule we fixed in advance prefers nine tasks by only {{ derived/saving_minus_loss :: pp1 }} points. The 18 runs are nine with the skill and nine without.
+**{{ @outcome }}** {{ @require_narrow }}The rule we fixed in advance prefers nine tasks by only {{ derived/saving_minus_loss :: pp1 }} points.
 
 When skills do nothing on average, three tasks still give a verdict in about {{ replay-core/summary/main/B|central|0.00|3x3/rules/skillcheck/helps + replay-core/summary/main/B|central|0.00|3x3/rules/skillcheck/harms :: per100 }} evals of 100, and nine tasks in about {{ replay-core/summary/main/B|central|0.00|9x1/rules/skillcheck/helps + replay-core/summary/main/B|central|0.00|9x1/rules/skillcheck/harms :: per100 }}.
 
@@ -84,7 +84,7 @@ We tested the four findings again on {{ second/total_runs :: int }} recorded run
 
 ## Try it
 
-Give the command your number of runs, with and without the skill counted together. It looks up the error rates in the published results, for sizes from 6 to 120 runs that the study simulated. It recommends a layout only for the study's main comparison, 18 runs with a 20-point gain.
+You need [uv](https://docs.astral.sh/uv/) to run it. Give the command your number of runs, with and without the skill counted together. It looks up the error rates in the published results, for sizes from 6 to 120 runs that the study simulated. It recommends a layout only for the study's main comparison, 18 runs with a 20-point gain.
 
 ```
 git clone https://github.com/AdiMendelowitz/skill-eval-replay
@@ -99,14 +99,15 @@ uv run python -m scripts.plan --runs 18 --lift 0.20
 - It describes curated skills across tasks and never one named skill.
 - The cases where skills do nothing or add 20 points are constructed from real runs.
 
-The [full list of limits](docs/RESULTS.md#limits) has six more.
+The [full list of limits](docs/RESULTS.md#limits) has seven more.
 
 ## Read more
 
+- [How skilful is your agent?](https://blog.adimendelowitz.dev/skills/how-skilful-is-your-agent.html), the blog post about this study, and [Where do skills help?](https://blog.adimendelowitz.dev/skills/where-do-skills-help.html), its companion page with interactive graphs
 - [More results](docs/RESULTS.md): every check, the second set of runs, a worked example and a search for harmful skills
 - [The A/B-test checks](docs/AB-CHECKS.md): does the average gain hold, and can a skill beat a stronger agent?
 - [Where skills help](map/README.md): what predicts a gain, what skills cost, and an interactive map of every task and agent setup
-- [Method](docs/METHOD.md): every formula
+- [Method](docs/METHOD.md): every formula of the statistics tool
 - [Reanalysis](docs/S2.md): does the benefit of skills vary by task?
 - [Earlier work](docs/RESULTS.md#what-was-already-known) that this study builds on
 - [Reproduce it](docs/RESULTS.md#reproduce-it), and [what changed along the way](docs/DEVIATIONS.md){{ @licence }}

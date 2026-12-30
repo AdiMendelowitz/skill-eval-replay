@@ -173,7 +173,7 @@ How many runs per arm does that need? The spread of a reference sample, raised t
 
 ### What the pre-registration does not fix
 
-Stated on 2026-12-12. `data/s1-prereg.json` is unchanged and pins versions, seeds, thresholds and constants. Two choices live outside it:
+Stated on 2026-12-12 about an earlier evaluation, whose files `data/s1-prereg.json` and `scripts/reproduce.py` are not in this public copy. `data/s1-prereg.json` is unchanged and pins versions, seeds, thresholds and constants. Two choices live outside it:
 
 - `expected_cells` is absent, so only cells seen in the records are checked for a valid run. `scripts/reproduce.py` prints any fixture with probe thresholds that has no context verdict.
 - `S1_CONFIG` in `scripts/reproduce.py` sets the five comparisons, their order and the primary one. Each is tested at one-sided 0.025 with no correction for the family. None passes, so a correction would change no conclusion.

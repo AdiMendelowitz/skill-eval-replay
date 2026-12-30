@@ -263,10 +263,11 @@ def patterns(counts, cells, costs, claims):
             if len(row) > 1:
                 ease = mean(before(o) for j, o in enumerate(row) if j != i)
                 levels[next(text for text, low, high in limits if low < ease <= high)].append(c)
-    tests = (("Gained", BLUE, lambda c: gain(c) > 1e-9), ("No change, runs passed", PALE, lambda c: abs(gain(c)) < 1e-9 and c[0] > 0),
+    tests = (("Gained", BLUE, lambda c: gain(c) > 1e-9), ("No change, some or all passed", PALE, lambda c: abs(gain(c)) < 1e-9 and c[0] > 0),
              ("No change, all failed", GREY, lambda c: abs(gain(c)) < 1e-9 and c[0] == 0), ("Lost", ORANGE, lambda c: gain(c) < -1e-9))
     outcomes = [(text, colour, [mean(map(test, found)) for found in levels.values()]) for text, colour, test in tests]
     gained, passed, failed, _ = (shares for _, _, shares in outcomes)
+    solved = mean(c[0] == c[1] and c[2] == c[3] for c in list(levels.values())[-1])
     claims |= {"levels: on the hardest tasks most pairs failed every run both ways": failed[0] > 0.5,
                "levels: on the easiest tasks no change mostly means runs that passed": passed[-1] > 5*failed[-1],
                "levels: at least a quarter of the pairs gained at every level": min(gained) > 0.25}
@@ -297,12 +298,12 @@ def patterns(counts, cells, costs, claims):
                   "The other setups decide which group a task is in, so no agent helps to choose its own large-gain tasks.",
              figure=draw_agents(agents), tasks=[t for t in both if kind_of(*rates(by_task[t])) == "big"], setups=[name(s) for s in wide]),
         dict(id="levels", short="No change", group="Behind the gains", title="\u201cNo change\u201d means too hard or already solved",
-             end=f"On the hardest tasks {whole(failed[0])}% of pairs failed every run, so a skill had no visible effect. On the easiest {whole(passed[-1])}% stayed the same because runs already passed. "
+             end=f"On the hardest tasks {whole(failed[0])}% of pairs failed every run, so a skill had no visible effect. On the easiest {whole(solved)}% passed every run both ways, so nothing was left to gain. "
                  "Test a skill on tasks that your agent solves some of the time.",
              care=f"A pair is one task in one agent setup, {sum(map(len, levels.values())):,} in all. Difficulty is how often the other setups solve the task without skills.",
              figure=draw_levels(list(levels), outcomes), squares=every(lambda x: abs(x) < 1e-9), set=dict(colour="with")),
-        dict(id="repeat", short="Gain or luck", group="Behind the gains", title="Gains repeat and most losses do not",
-             end=f"After a large gain another setup gains {whole(again)}% of the time. After a loss another setup loses only {whole(lost)}% of the time. "
+        dict(id="repeat", short="Gain or luck", group="Behind the gains", title="Most losses don't come back with another agent",
+             end=f"After a large gain another setup gains {whole(again)}% of the time. After a loss another setup loses only {whole(lost)}% of the time, against {whole(any_loss)}% for any setup. "
                  f"About {whole(luck)}% of all differences are luck from few runs, so run a loss again before you blame the skill.",
              care="A large gain is 67 points or more and a loss here is 33 points or more. The share of luck is an estimate.",
              figure=draw_bars([one("Another setup gains after a large gain", again, BLUE), one("Any setup gains", any_gain, GREY),

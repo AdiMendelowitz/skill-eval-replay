@@ -2,7 +2,7 @@
 
 <!-- figure title-results -->
 
-Where does the answer in the [README](../README.md) come from? This page shows the evidence behind it.
+Where do the numbers in the [README](../README.md) come from? This page shows the evidence behind them.
 
 ## Where the numbers come from
 
@@ -254,6 +254,25 @@ Does a skill do more than a placebo, a file that should have no effect? The reru
 
 In the first figure, the {{ replay-I/placebo_pairs/comparisons :: int }} comparisons pair the project's {{ replay-I/placebo_pairs/placebo_arms :: int }} placebo arms. The exact intervals of the second one are in `expected/replay-I.json`.
 
+## My own skills
+
+What does the same rule say about real skills? I put three evals of my own skills through SkillCheck's rule. They are separate from the SkillsBench results above, and no number there uses them.
+
+| Tested | Tasks x tries | Passed without it | Passed with it | Gain | Verdict |
+|---|---|---|---|---|---|
+| Four skills for reviews, handoffs, retrospectives and closing a session | 12 x 1 | 3 of 12 | 9 of 12 | 50 points | helps |
+| A search skill, against plain text search | 24 x 1 | 15 of 24 | 19 of 24 | 17 points | helps, narrowly |
+| A detailed brief for checking code comments, against a short one | 12 x 3 | 31 of 36 | 30 of 35 | about 0 | no verdict |
+
+- In the first eval, a task passed only when every check passed. In 8 of the 12 tasks, a check asked for something that only the skill states, such as a file name or a fixed section. The agent passed 7 of those with the skill and none without it. On the other 4 it passed 2 with the skill and 3 without.
+- So that gain shows the agent following the skill's own rules. Whether its work got better is still open.
+- The third eval is the [worked example](#worked-example-two-briefs-12-tasks) above. Its own rules excluded one run, and SkillCheck's verdict is the same whether that run counts as a pass or a fail.
+- These evals were picked after their results were known. Of the eight rules tried, three gave no verdict on the first eval, and three gave none on the second.
+- Claude labelled the 8 tasks, with no second reader, and in that eval the agent that did each task also graded it.
+- A fourth eval isn't in the table, because its data is private. All of its 600 runs on 12 tasks passed, with and without the skill, so it had nothing left to gain.
+
+`uv run python map/own_runs.py` repeats the table from `map/own-evals.json` and the runs of the worked example.
+
 ## Limits
 
 - The skill results come from one benchmark, with few trials for each task and setup and at most 3 repeats. The [second set of runs](#a-second-set-of-runs) has no skills in it, and its planted gains borrow their spread from the first.
@@ -264,7 +283,7 @@ In the first figure, the {{ replay-I/placebo_pairs/comparisons :: int }} compari
 - A task that always fails can only gain, and one that always passes can only lose, so planted effects depend on how hard the task is.
 - The leaderboard favours runs that finished and were scored ([arXiv 2602.12670](https://arxiv.org/abs/2602.12670), appendices D and N). These trials may share that selection, and evals with many timeouts could behave worse.
 - An audit ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)) found three tasks whose grading depends on something that only the skill states. Two were confirmed by running the grader and one by reading the source. They carry about 17% of the summed lift in its data. The main result keeps them.
-- Two Claude readers later found such a rule in 22 of the 87 tasks that have public files. Skills added 37 points on those and 11 on the other 65, so [part of the average gain](../map/README.md#when-do-skills-help-most) comes from being told what the grader checks.
+- Two Claude readers later found such a rule in 22 of the 87 tasks that have public files. Skills added 37 points on those and 11 on the other 65, so [part of the average gain](../map/README.md#when-do-skills-help-most) may come from being told what the grader checks.
 - The same audit found that one agent tool, OpenHands, listed 48 built-in skills in 155 of 184 runs with skills that it checked. Seven of the 17 setups here use OpenHands, so their runs may include skills other than the ones under test. It also found four tasks whose skill folders hold only placeholders. We kept all of them.
 
 ## What was already known
@@ -300,6 +319,7 @@ uv run python -m scripts.more_sizes
 uv run python -m scripts.ab_checks
 ```
 
+- `scripts.more_sizes` writes over `expected/more-sizes.json`, so run `git diff` afterwards to see whether anything changed.
 - Use a git clone. A zip download fails, because the runner reads the commit history.
 - Over two runs, the core step took 18 to 25 minutes on GitHub's Ubuntu machine and 37 to 44 on its Windows machine.
 - The second study took about 70 minutes on one Windows laptop, mostly with one worker. Its code is tested on Ubuntu too, but the full study ran on Windows only.

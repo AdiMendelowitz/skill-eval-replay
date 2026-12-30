@@ -71,7 +71,7 @@ This is the chance of each count when the labels "with skills" and "without" are
 9. The wrong-sign rate and the exaggeration are means over the setups that had a verdict. The number of setups is printed for both 8 and 9.
 10. In the core table evalstats shows "cannot speak" below 15 tasks and "see part F" at 18 and 20. Part F scores the same evals as the core run, from the same seeds.
 
-The author settled readings 2 and 8 to 10 after PREREG was public at commit `2de056c` of `AdiMendelowitz/skill-eval-replay` and before any draw from the real rows.
+I settled readings 2 and 8 to 10 after PREREG was public at commit `2de056c` of `AdiMendelowitz/skill-eval-replay` and before any draw from the real rows.
 
 ## How the runs were carried out (2026-12-22)
 
@@ -139,6 +139,23 @@ No number, result or rule changed.
 - RESULTS now says that four tasks have only placeholders in their skill folders, as an audit found, and why it counts 14 tasks lower with skills where the README counts 13.
 - Two Claude readers judged the public files of 87 tasks by [a rule written before they started](../map/READING-RULE.md). They looked for rules that only the skill states, ready-made answers and graders that check something stated nowhere. The page on where skills help shows the results, and `map/without_hidden_rules.py` repeats the section 8 decision without the 22 tasks that have such a rule. It is not in PREREG and cannot change the headline or the outcome sentence.
 - The same page gained a section on agents, prices and upgrades. Its questions were chosen after the results.
+
+### My own skills (2026-12-30)
+
+RESULTS gained a section that applies the rules to three evals of my own skills, with `map/own_runs.py` and `map/own-evals.json`. The evals were finished before the section was planned. No result of the study uses them.
+
+### Corrections after a review of all pages (2026-12-30)
+
+No result or rule changed. These statements were corrected:
+
+- The README said that the recorded gains are 20 points averaged over the agent setups. That figure came from a random half of each setup's tasks, and it is gone. The 18 points over all tasks stay.
+- AB-CHECKS called counting lost runs as fails the worst case. It isn't, because the lost runs could have gone against skills more often than that.
+- AB-CHECKS now says that two rows of its table on stronger agents average random choices of setups, and the third compares all of them at once.
+- RESULTS said that part of the average gain comes from being told what the grader checks. It now says "may come", because the comparison was made after the results.
+- The page on where skills help said that gains repeat more than losses. Gains repeat at 1.7 times their usual rate and losses at 1.8 times.
+- The same page counted 10 of 13 upgrades from a list made by hand. The upgrades are now picked by a rule written before their gains were looked at: the next version of the same line and size, run in the same program. That gives 9 of 13.
+- The same page now says which of the audit's three tasks the two readers didn't confirm, and how their answers compare with the earlier reading.
+- The skills map said that on the easiest tasks 48% of pairs stayed the same because runs already passed. It counted every unchanged pair with at least one pass. Every run passed in 43%.
 
 ## The second dataset (2026-12-23 and 2026-12-24)
 
