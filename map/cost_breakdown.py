@@ -1,6 +1,6 @@
 """Where the saving per passed task comes from: cost, tokens, minutes and steps per run of 39 agent setups, with and without skills.
 
-  uv run python cost_breakdown.py
+  uv run python map/cost_breakdown.py
 
 The numbers are Vals AI's own (vals-breakdown.json, CC BY 4.0). A "typical" change is the median over the setups that report it.
 """

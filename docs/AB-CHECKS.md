@@ -19,6 +19,8 @@ The intervals come from drawing the tasks again at random, many times over.
 | Three tasks with [questioned grading](https://arxiv.org/abs/2611.33943) left out | They are among the biggest gains | 15.8 points, 11.3 to 20.5 |
 | Each agent setup alone | An average can hide a setup that got worse | 8.0 to 24.5 points, positive in 17 of 17 |
 
+The two rows on lost runs cover all tasks of these setups, also the tasks with too few runs for the average.
+
 Counting every run as independent gives 18.3 points, plus or minus 2.0. That interval is less than half as wide as it should be.
 
 In a [simulated A/B test](https://github.com/AdiMendelowitz/ab-test-forensics/blob/main/case_studies/02_metric_that_told_two_stories/README.md) the same mistake gave 16.8% false positives, against 4.5% when users were counted. In [another](https://github.com/AdiMendelowitz/ab-test-forensics/blob/main/case_studies/01_lost_logs_found_lift/README.md), records lost on one side raised them from 5.1% to 10.7%.

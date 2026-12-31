@@ -2,7 +2,7 @@
 
   uv run python map/hidden_rules.py
 
-Run in the root of skill-eval-stats, with hidden-rules.json beside this file. Reads only, calls no model.
+Run in the root of the repository, with hidden-rules.json beside this file. Reads only, calls no model.
 map/READING-RULE.md holds the rule that the readers followed.
 """
 import json

@@ -4,7 +4,7 @@
 # ///
 """Writes out/skills_map.html: every task and agent setup of the first dataset, with the patterns in them.
 
-  uv run skills_map.py [folder of the study]
+  uv run map/skills_map.py [folder of the study]
 """
 import sys
 sys.dont_write_bytecode = True

@@ -1,4 +1,5 @@
-"""Tests of the scripts that read the published results, on small made-up files."""
+"""Tests of the scripts that read the published results, on small made-up files and on the published
+files themselves."""
 import sys
 sys.dont_write_bytecode = True
 import contextlib
@@ -16,7 +17,7 @@ from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import second_dataset          # first: it sets one BLAS thread before numpy loads
-from scripts import build_chart, build_figures, build_readme, plan, replay_check, second_fetch, swapped_folders
+from scripts import build_chart, build_figures, build_readme, plan, replay_check, replay_f, second_fetch, swapped_folders
 
 
 class ReplayCheck(unittest.TestCase):
@@ -321,6 +322,25 @@ class SwappedFolders(unittest.TestCase):
                 swapped_folders.study(changed, files, second_dataset.DATA)
 
 
+class PartsFAndH(unittest.TestCase):
+    def test_part_f_matches_only_when_it_is_whole_and_in_the_band(self):
+        def line(rate=0.0094, scenarios=60, replications=18000):
+            return replay_f.reading(dict(rate=rate, scenarios=scenarios, replications=replications, band=[0.004, 0.014]))
+
+        self.assertEqual(line(), "match: 0.0094 is consistent with the published 0.009")
+        self.assertIn("outside 0.004 to 0.014", line(rate=0.02))
+        self.assertIn("only 17700 of 18000 replications in 59 of 60", line(scenarios=59, replications=17700))
+        self.assertTrue(line(rate=None, scenarios=0, replications=0).startswith("mismatch: only 0 of 18000"))
+
+    def test_part_h_counts_every_verdict_once(self):
+        rule = dict(draws=100, unresolved=20, agrees=30, opposite=10, helps=25, harms=15)
+        with mock.patch.object(build_readme, "load", return_value={"rules": {"a|3": rule, "b|3": "cannot speak"}}):
+            self.assertEqual(build_readme.counted(), {"a|3": dict(verdict_rate=0.5, wrong_sign_share=0.25)})
+        with mock.patch.object(build_readme, "load", return_value={"rules": {"a|3": dict(rule, helps=26)}}):
+            with self.assertRaisesRegex(ValueError, "the counts of part H add up"):
+                build_readme.counted()
+
+
 class SentenceGuards(unittest.TestCase):
     names = ("replay-core", "leave-one-out", "replay-F", "replay-G", "replay-H", "replay-I")
 
@@ -353,7 +373,9 @@ class SentenceGuards(unittest.TestCase):
         self.fails("4 evals in 100", lambda f: rate(f, "A|3x3", helps="0.060000"))
         self.fails("left out", lambda f: f["leave-one-out"]["setups"].update(differ=["x"]))
         self.fails("two side checks", lambda f: f["leave-one-out"]["models"]["runs"][0].update(spread_dependent=True))
-        self.fails("all four match", lambda f: f["replay-G"].update(result="no match"))
+        self.fails("all three match", lambda f: f["replay-G"].update(result="no match"))
+        self.fails("the right data file", lambda f: f["replay-H"].update(result="no match"))
+        self.fails("only 41 and 15 of the 392 pairs", lambda f: f["replay-H"]["rules"]["dotnet|5"].update(pairs_with_a_verdict=16))
         self.fails("significant harm",
                    lambda f: f["replay-core"]["summary"]["part_e"]["all_setups"]["tasks"][0].update(harm=True))
         self.fails("0.2 points", lambda f: f["derived"].update(widest_interval=0.0021))

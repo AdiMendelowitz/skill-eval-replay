@@ -43,7 +43,7 @@ Five checks were added after the rules were published:
 - With one setup left out at a time, 17 of 17 runs give the same recommendation.
 - With one model left out at a time, 14 of 14 do.
 - In 1 of the setup runs and 1 of the model runs, the decision changes when effects vary less or more between tasks.
-- Without the three tasks that an audit questioned ([limits](#limits)), the main comparison recommends 9 x 1. False verdicts are 8.3% at 3 x 3 and 5.0% at 9 x 1, and correct ones 21.4% and 18.4%. The same holds when effects vary less or more between tasks.
+- Without the three tasks that an audit questioned ([limits](#limits)), the main comparison recommends 9 x 1. False verdicts are 8.3% at 3 x 3 and 5.0% at 9 x 1, and correct ones 21.4% and 18.4%. The same holds when effects vary less or more between tasks. The spread of the effects was estimated again without the three tasks, so this check changes two things at once.
 - Without the 22 tasks where [only the skill states a rule that the grader checks](../map/README.md#when-do-skills-help-most), the main comparison also recommends 9 x 1. False verdicts are 7.1% at 3 x 3 and 4.4% at 9 x 1, and correct ones 20.6% and 18.2%. The recommendation changes to neither layout when effects vary less between tasks.
 
 ## What changes from setup to setup?
@@ -57,12 +57,12 @@ Five checks were added after the rules were published:
 
 - An added 20-point gain is noticed in 20.3% to 22.6% of three-task evals, so this hardly depends on the setup.
 - Nine tasks give fewer false verdicts in 17 of 17 setups. The saving is at least as large as the loss in 12 of 17. Both counts were made after the results.
-- On the recorded runs, nine tasks give up more. The rule says "helps" in 20.9% of evals at 3 x 3 and in 15.1% at 9 x 1.
+- On the recorded runs, nine tasks give up more. The rule says "helps" in 20.9% of evals at 3 x 3 and in 15.1% at 9 x 1. These evals come from one random half of each setup's tasks. Separately written code that used all of the tasks gave 22.9% and 17.6%, about 2 points more each, in the same order.
 - The recorded results also vary more, because the gains differ between setups. The true answer isn't known for recorded runs, so these are only shares of verdicts.
 
 ## How often does a verdict change?
 
-Two evals of the same nine tasks, each with its own runs, gave different SkillCheck verdicts in 20.8% of cases. If any positive difference counts as "helps", they differed in 31.8%.
+Two evals of the same nine tasks, each with its own runs, gave different SkillCheck verdicts in 20.8% of cases. If any positive difference counts as "helps", they differed in 31.8%. These evals come from the same random halves. Separately written code that used all of the tasks gave 23.4% for SkillCheck, 2.6 points more.
 
 ## What if the gain is smaller, or there is none?
 
@@ -235,11 +235,11 @@ Can a skill make an agent worse? We did not find significant harm on any of the 
 - Each task has its own permutation test for a lower pass rate with skills, stratified by setup, with Benjamini-Hochberg at 10%.
 - More tasks score lower with skills than one shared effect would produce, so the benefit varies by task ([the reanalysis](S2.md)).
 - A task with no true effect can still score lower by chance. An independent reanalysis ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)) also found no significant loss on any task.
-- Some losses may still be real. In that paper, agent and task pairs picked for an apparent loss averaged about 7 points lower with skills on held-out trials.
+- Some losses may still be real. In that paper, agent and task pairs picked for an apparent loss averaged about 7 points lower with skills on held-out trials. For 15 of the 89, even the runs of all setups together could not have shown harm on their own. The task closest to being flagged was suricata-custom-exfil. It scored 11 points lower with skills over all setups (p = 0.004) and 19 points lower in the 17 setups of this study (p = 0.0014), where a task flagged alone needs 0.0011.
 
 ## Recreated projects
 
-Does this code reproduce what others published? We recreated one result from each of four projects, and all four match. The readings for these parts, F to I, were written down after the core results had been seen.
+Does this code reproduce what others published? We recreated one result from each of three projects, and all three match. For the fourth, SWE-Skills-Bench, we didn't recreate a published result. We checked that we had the right data file and drew new small evals from it. The readings for these parts, F to I, were written down after the core results had been seen.
 
 ### F, evalstats
 
@@ -263,17 +263,20 @@ How many runs does an eval need? This project studies that question, and the rer
 
 ### H, SWE-Skills-Bench
 
-How often does a small eval point the wrong way? The rerun of this project is a match (input md5 as PREREG, 392 skill and setup pairs).
+How often does a small eval point the wrong way? We drew small evals from this project's data, 1,000 for each size and each of its 392 pairs of a skill and an agent setup.
 
 Each drawn set of batches is compared with the remaining ones, which pushes near-zero effects towards opposite signs. A wrong-sign share near 50% is therefore not pure noise.
 
 <!-- figure table-results-7 -->
 <picture>
   <source media="(max-width: 768px)" srcset="img/table-results-7-phone-dark.svg">
-  <img alt="Any positive difference, Batches drawn: 3, Evals with a verdict: 63.9%, Verdicts with the wrong sign: 49.5%. Any positive difference, Batches drawn: 5, Evals with a verdict: 75.2%, Verdicts with the wrong sign: 49.3%. NVIDIA thresholds (adapted), Batches drawn: 3, Evals with a verdict: 24.7%, Verdicts with the wrong sign: 50.0%. NVIDIA thresholds (adapted), Batches drawn: 5, Evals with a verdict: 25.5%, Verdicts with the wrong sign: 51.0%. Paired t test, Batches drawn: 3, Evals with a verdict: 0.7%, Verdicts with the wrong sign: 62.4%. Paired t test, Batches drawn: 5, Evals with a verdict: 0.8%, Verdicts with the wrong sign: 68.8%. dotnet sign test, Batches drawn: 5, Evals with a verdict: 0.1%, Verdicts with the wrong sign: 63.3%." src="img/table-results-7-dark.svg">
+  <img alt="Any positive difference, Batches drawn: 3, Evals with a verdict: 67.3%, Wrong sign, all verdicts together: 48.8%, Wrong sign, average of the pairs: 49.5%, Pairs with a verdict: 288. Any positive difference, Batches drawn: 5, Evals with a verdict: 82.4%, Wrong sign, all verdicts together: 48.8%, Wrong sign, average of the pairs: 49.3%, Pairs with a verdict: 288. NVIDIA thresholds (adapted), Batches drawn: 3, Evals with a verdict: 26.3%, Wrong sign, all verdicts together: 43.7%, Wrong sign, average of the pairs: 50.0%, Pairs with a verdict: 199. NVIDIA thresholds (adapted), Batches drawn: 5, Evals with a verdict: 28.8%, Wrong sign, all verdicts together: 42.8%, Wrong sign, average of the pairs: 51.0%, Pairs with a verdict: 166. Paired t test, Batches drawn: 3, Evals with a verdict: 0.7%, Wrong sign, all verdicts together: 45.9%, Wrong sign, average of the pairs: 62.4%, Pairs with a verdict: 74. Paired t test, Batches drawn: 5, Evals with a verdict: 0.9%, Wrong sign, all verdicts together: 28.1%, Wrong sign, average of the pairs: 68.8%, Pairs with a verdict: 41. dotnet sign test, Batches drawn: 5, Evals with a verdict: 0.2%, Wrong sign, all verdicts together: 20.3%, Wrong sign, average of the pairs: 63.3%, Pairs with a verdict: 15." src="img/table-results-7-dark.svg">
 </picture>
 <!-- /figure -->
 
+- The two wrong-sign columns count differently. "All verdicts together" counts every verdict once, so the pairs with many verdicts weigh most. "Average of the pairs" gives every pair with a verdict the same weight, even a pair with only one verdict.
+- With 5 batches, the two strictest rules, paired t and the dotnet sign test, have the lowest shares in the first of these columns and the highest in the second. They rarely give a verdict, and only 41 and 15 of the 392 pairs got any. So this data doesn't settle which rule points the wrong way least often.
+- Draws whose remaining batches point neither way are left out of all the shares.
 - The remaining batches point neither way in 17.9% of draws with 3 batches and 24.9% with 5.
 - The dotnet sign test cannot speak with 3 batches, and skill-eval-harness cannot with either number.
 
@@ -296,6 +299,9 @@ Does a skill do more than a placebo, a file that should have no effect? The reru
 <!-- /figure -->
 
 In the first figure, the 10 comparisons pair the project's 5 placebo arms. The exact intervals of the second one are in `expected/replay-I.json`.
+
+- The project has only 15 tasks, so its 95% intervals of the cost ratio may be too narrow. In a simulation with 12 tasks they held the true value about 90% of the time ([METHOD, section 8](METHOD.md#8-coverage-study)). 15 tasks weren't simulated.
+- The comparisons share the same placebo arms, so they aren't separate tests, and the share of them with a verdict is not an error rate.
 
 ## My own skills
 

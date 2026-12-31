@@ -501,7 +501,7 @@ def means(units, evals):
 
 
 def bare(unit):
-    """The unit without its verdict patterns and gate figures."""
+    """The unit without its verdict patterns and the figures of gate 2. Gate 1 stays."""
     if isinstance(unit, dict):
         return {k: bare(v) for k, v in unit.items() if k not in ("patterns", "gate2")}
     return unit

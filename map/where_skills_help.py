@@ -2,7 +2,7 @@
 
   uv run python map/where_skills_help.py
 
-Run in the root of skill-eval-stats, with task-domains.json beside this file. Reads only, calls no model.
+Run in the root of the repository, with task-domains.json beside this file. Reads only, calls no model.
 Exploratory: the questions were chosen after the results were seen. The domains and labels are SkillsBench's own.
 """
 import json

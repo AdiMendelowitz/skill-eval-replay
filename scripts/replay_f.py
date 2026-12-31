@@ -204,11 +204,19 @@ def reproduction():
                 published=0.009, band=[0.004, 0.014])
 
 
+def reading(rep):
+    """The match or mismatch line of a reproduction."""
+    whole = (rep["scenarios"], rep["replications"]) == (60, 18000)          # every scenario, 300 times
+    ok = whole and rep["band"][0] <= rep["rate"] <= rep["band"][1]
+    line = (f"match: {rep['rate']:.4f} is consistent with the published 0.009" if ok else
+            f"mismatch: reproduction rate {rep['rate']} is outside 0.004 to 0.014" if whole else
+            f"mismatch: only {rep['replications']} of 18000 replications in {rep['scenarios']} of 60 scenarios")
+    return line
+
+
 def main():
     rep = reproduction()
-    ok = rep["rate"] is not None and rep["band"][0] <= rep["rate"] <= rep["band"][1]
-    line = (f"match: {rep['rate']:.4f} is consistent with the published 0.009" if ok else
-            f"mismatch: reproduction rate {rep['rate']} is outside 0.004 to 0.014")
+    line = reading(rep)
     body, _ = transfer()
     common.write("F", line, dict(reproduction=rep, transfer=body),
                  dict(commit="bf7beee94ee4e518583625d7f618235a1838d01f", version="0.3.4"))

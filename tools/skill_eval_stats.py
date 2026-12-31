@@ -1,4 +1,4 @@
-"""Deterministic statistics for skill evaluations; no network access.
+"""Statistics for skill evaluations, repeatable when a seed is given; no network access.
 
 Part A (record analysis) carries the archived arithmetic unchanged; arm names, fixture names,
 comparison pairs and report text are supplied by the caller through a config mapping.
@@ -449,7 +449,7 @@ def analyse(records, prereg, stage="final", config=None):
         result["power"] = power_report(cells, comparisons[pilot_label], records, c, cfg)  # pilot shape only
     if stage == "s3":
         for comparison in comparisons.values():
-            for key in ("rule1_pass", "practical_pass"):  # no rule is tested at this stage
+            for key in ("rule1_pass", "practical_pass"):  # no overall rule is judged at this stage; the parts keep their own pass_test
                 comparison.pop(key)
     if cfg["open_point"] is not None:
         result["open_point"] = cfg["open_point"]

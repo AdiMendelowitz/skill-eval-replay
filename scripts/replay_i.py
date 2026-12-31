@@ -1,4 +1,5 @@
-"""Part I: skill-placebo main run. Reads its records only; the statistics here are this repository's own code.
+"""Part I: skill-placebo main run. Reads its records only. The statistics are this repository's own code,
+except evalstats, which runs in its own environment.
 
   uv run python -m scripts.replay_i          (needs the v0.1.0 agent logs extracted under out/placebo_logs/x)
 
@@ -98,7 +99,7 @@ def repository_interval(treat, control, tasks, number):
 
 
 def rule_verdicts(pairs):
-    """Section 4 rules on each placebo pair: w and wo are (1, tasks, trials) of pass or fail."""
+    """Section 4 rules on each placebo pair: w and wo are (tasks, trials) of pass or fail."""
     counts, records, sizes = {}, [], []
     for w, wo in pairs:
         records.append(dict(w=w.tolist(), wo=wo.tolist()))

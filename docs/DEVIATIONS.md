@@ -157,6 +157,23 @@ No result or rule changed. These statements were corrected:
 - The same page now says which of the audit's three tasks the two readers didn't confirm, and how their answers compare with the earlier reading.
 - The skills map said that on the easiest tasks 48% of pairs stayed the same because runs already passed. It counted every unchanged pair with at least one pass. Every run passed in 43%.
 
+### Corrections after a full check (2026-12-31)
+
+Every Python script of this repository at v1.1.1 was checked for comments that don't match the code, and the side analyses were reviewed. The main numbers were calculated again from the raw data with separately written code, which isn't in this repository. No saved result or rule changed.
+
+- **What agreed:** the counts of runs, tasks and setups, the average gain, the harm test, the numbers of S2, and the choice of nine tasks at the low, central and high spread.
+- **What came out differently:** in most cases SkillCheck gave a verdict slightly more often in the new code. With planted gains and placebos the gap was at most 1.1 points. On recorded runs, where the new code used all tasks and not a random half, it was 2.0 to 2.6 points. We haven't tested what causes these gaps.
+- **What wasn't calculated again:** the second dataset, parts F to I, and the checks that leave setups, models or tasks out.
+
+These statements were corrected:
+
+- RESULTS said that one result from each of four projects was recreated. For SWE-Skills-Bench only the data file was checked.
+- The table of part H showed the wrong-sign share averaged over the pairs without saying so. It now also shows the share of all verdicts, which was added after the results. "Evals with a verdict" now counts all evals together too.
+- RESULTS now says that its figures for recorded runs come from a random half of each setup's tasks, and gives the new code's figures for all tasks too.
+- AB-CHECKS now says that its two rows on lost runs cover all tasks of the 17 setups.
+- RESULTS and S2 name more limits: few tasks and shared arms in part I, two changes at once in the check without three tasks, 15 tasks where the data could not have shown harm, and what the second model and the two nulls in S2 leave out.
+- Thirteen comments in the code were corrected, and part F now reports a match only when all its replications are there.
+
 ## The second dataset (2026-12-23 and 2026-12-24)
 
 - The rules of part 2 were corrected twice before their fingerprint was saved: once for the names of the report files, and once because a check failed by chance on made-up data. No result file had been opened.

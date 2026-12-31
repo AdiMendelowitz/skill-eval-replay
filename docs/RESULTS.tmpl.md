@@ -37,12 +37,12 @@ Five checks were added after the rules were published:
 
 - An added 20-point gain is noticed in {{ derived/noticed_low :: pct1 }} to {{ derived/noticed_high :: pct1 }} of three-task evals, so this hardly depends on the setup.
 - Nine tasks give fewer false verdicts in {{ derived/fewer_false :: int }} of {{ derived/setups :: int }} setups. The saving is at least as large as the loss in {{ derived/covered :: int }} of {{ derived/setups :: int }}. Both counts were made after the results.
-- On the recorded runs, nine tasks give up more. The rule says "helps" in {{ replay-core/summary/real_labels/3x3/rules/skillcheck/helps :: pct1 }} of evals at 3 x 3 and in {{ replay-core/summary/real_labels/9x1/rules/skillcheck/helps :: pct1 }} at 9 x 1.
+- On the recorded runs, nine tasks give up more. The rule says "helps" in {{ replay-core/summary/real_labels/3x3/rules/skillcheck/helps :: pct1 }} of evals at 3 x 3 and in {{ replay-core/summary/real_labels/9x1/rules/skillcheck/helps :: pct1 }} at 9 x 1. These evals come from one random half of each setup's tasks. Separately written code that used all of the tasks gave 22.9% and 17.6%, about 2 points more each, in the same order.
 - The recorded results also vary more, because the gains differ between setups. The true answer isn't known for recorded runs, so these are only shares of verdicts.
 
 ## How often does a verdict change?
 
-Two evals of the same nine tasks, each with its own runs, gave different SkillCheck verdicts in {{ replay-core/summary/real_labels/9x1/rules/skillcheck/flip_rate :: pct1 }} of cases. If any positive difference counts as "helps", they differed in {{ replay-core/summary/real_labels/9x1/rules/any_difference/flip_rate :: pct1 }}.
+Two evals of the same nine tasks, each with its own runs, gave different SkillCheck verdicts in {{ replay-core/summary/real_labels/9x1/rules/skillcheck/flip_rate :: pct1 }} of cases. If any positive difference counts as "helps", they differed in {{ replay-core/summary/real_labels/9x1/rules/any_difference/flip_rate :: pct1 }}. These evals come from the same random halves. Separately written code that used all of the tasks gave 23.4% for SkillCheck, 2.6 points more.
 
 ## What if the gain is smaller, or there is none?
 
@@ -204,11 +204,11 @@ Can a skill make an agent worse? We did not find significant harm on any of the 
 - Each task has its own permutation test for a lower pass rate with skills, stratified by setup, with Benjamini-Hochberg at 10%.
 - More tasks score lower with skills than one shared effect would produce, so the benefit varies by task ([the reanalysis](S2.md)).
 - A task with no true effect can still score lower by chance. An independent reanalysis ([arXiv 2611.33943](https://arxiv.org/abs/2611.33943)) also found no significant loss on any task.
-- Some losses may still be real. In that paper, agent and task pairs picked for an apparent loss averaged about 7 points lower with skills on held-out trials.
+- Some losses may still be real. In that paper, agent and task pairs picked for an apparent loss averaged about 7 points lower with skills on held-out trials. For 15 of the 89, even the runs of all setups together could not have shown harm on their own. The task closest to being flagged was suricata-custom-exfil. It scored 11 points lower with skills over all setups (p = 0.004) and 19 points lower in the 17 setups of this study (p = 0.0014), where a task flagged alone needs 0.0011.
 
 ## Recreated projects
 
-Does this code reproduce what others published? We recreated one result from each of four projects, and all four match. The readings for these parts, F to I, were written down after the core results had been seen.
+Does this code reproduce what others published? We recreated one result from each of three projects, and all three match. For the fourth, SWE-Skills-Bench, we didn't recreate a published result. We checked that we had the right data file and drew new small evals from it. The readings for these parts, F to I, were written down after the core results had been seen.
 
 ### F, evalstats
 
@@ -227,20 +227,23 @@ How many runs does an eval need? This project studies that question, and the rer
 
 ### H, SWE-Skills-Bench
 
-How often does a small eval point the wrong way? The rerun of this project is a {{ replay-H/result :: paren }}.
+How often does a small eval point the wrong way? We drew small evals from this project's data, 1,000 for each size and each of its {{ replay-H/pairs :: int }} pairs of a skill and an agent setup.
 
 Each drawn set of batches is compared with the remaining ones, which pushes near-zero effects towards opposite signs. A wrong-sign share near 50% is therefore not pure noise.
 
-| Rule | Batches drawn | Evals with a verdict | Verdicts with the wrong sign |
-|---|---|---|---|
-| Any positive difference | 3 | {{ replay-H/rules/any_difference|3/verdict_rate :: pct1 }} | {{ replay-H/rules/any_difference|3/wrong_sign_share :: pct1 }} |
-| Any positive difference | 5 | {{ replay-H/rules/any_difference|5/verdict_rate :: pct1 }} | {{ replay-H/rules/any_difference|5/wrong_sign_share :: pct1 }} |
-| NVIDIA thresholds (adapted) | 3 | {{ replay-H/rules/nvidia|3/verdict_rate :: pct1 }} | {{ replay-H/rules/nvidia|3/wrong_sign_share :: pct1 }} |
-| NVIDIA thresholds (adapted) | 5 | {{ replay-H/rules/nvidia|5/verdict_rate :: pct1 }} | {{ replay-H/rules/nvidia|5/wrong_sign_share :: pct1 }} |
-| Paired t test | 3 | {{ replay-H/rules/paired_t|3/verdict_rate :: pct1 }} | {{ replay-H/rules/paired_t|3/wrong_sign_share :: pct1 }} |
-| Paired t test | 5 | {{ replay-H/rules/paired_t|5/verdict_rate :: pct1 }} | {{ replay-H/rules/paired_t|5/wrong_sign_share :: pct1 }} |
-| dotnet sign test | 5 | {{ replay-H/rules/dotnet|5/verdict_rate :: pct1 }} | {{ replay-H/rules/dotnet|5/wrong_sign_share :: pct1 }} |
+| Rule | Batches drawn | Evals with a verdict | Wrong sign, all verdicts together | Wrong sign, average of the pairs | Pairs with a verdict |
+|---|---|---|---|---|---|
+| Any positive difference | 3 | {{ counted/any_difference|3/verdict_rate :: pct1 }} | {{ counted/any_difference|3/wrong_sign_share :: pct1 }} | {{ replay-H/rules/any_difference|3/wrong_sign_share :: pct1 }} | {{ replay-H/rules/any_difference|3/pairs_with_a_verdict :: int }} |
+| Any positive difference | 5 | {{ counted/any_difference|5/verdict_rate :: pct1 }} | {{ counted/any_difference|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/any_difference|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/any_difference|5/pairs_with_a_verdict :: int }} |
+| NVIDIA thresholds (adapted) | 3 | {{ counted/nvidia|3/verdict_rate :: pct1 }} | {{ counted/nvidia|3/wrong_sign_share :: pct1 }} | {{ replay-H/rules/nvidia|3/wrong_sign_share :: pct1 }} | {{ replay-H/rules/nvidia|3/pairs_with_a_verdict :: int }} |
+| NVIDIA thresholds (adapted) | 5 | {{ counted/nvidia|5/verdict_rate :: pct1 }} | {{ counted/nvidia|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/nvidia|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/nvidia|5/pairs_with_a_verdict :: int }} |
+| Paired t test | 3 | {{ counted/paired_t|3/verdict_rate :: pct1 }} | {{ counted/paired_t|3/wrong_sign_share :: pct1 }} | {{ replay-H/rules/paired_t|3/wrong_sign_share :: pct1 }} | {{ replay-H/rules/paired_t|3/pairs_with_a_verdict :: int }} |
+| Paired t test | 5 | {{ counted/paired_t|5/verdict_rate :: pct1 }} | {{ counted/paired_t|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/paired_t|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/paired_t|5/pairs_with_a_verdict :: int }} |
+| dotnet sign test | 5 | {{ counted/dotnet|5/verdict_rate :: pct1 }} | {{ counted/dotnet|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/dotnet|5/wrong_sign_share :: pct1 }} | {{ replay-H/rules/dotnet|5/pairs_with_a_verdict :: int }} |
 
+- The two wrong-sign columns count differently. "All verdicts together" counts every verdict once, so the pairs with many verdicts weigh most. "Average of the pairs" gives every pair with a verdict the same weight, even a pair with only one verdict.
+- With 5 batches, the two strictest rules, paired t and the dotnet sign test, have the lowest shares in the first of these columns and the highest in the second. They rarely give a verdict, and only 41 and 15 of the 392 pairs got any. So this data doesn't settle which rule points the wrong way least often.
+- Draws whose remaining batches point neither way are left out of all the shares.
 - The remaining batches point neither way in {{ replay-H/rules/any_difference|3/unresolved_share :: pct1 }} of draws with 3 batches and {{ replay-H/rules/any_difference|5/unresolved_share :: pct1 }} with 5.
 - The dotnet sign test cannot speak with 3 batches, and skill-eval-harness cannot with either number.
 
@@ -253,6 +256,9 @@ Does a skill do more than a placebo, a file that should have no effect? The reru
 <!-- figure costs -->
 
 In the first figure, the {{ replay-I/placebo_pairs/comparisons :: int }} comparisons pair the project's {{ replay-I/placebo_pairs/placebo_arms :: int }} placebo arms. The exact intervals of the second one are in `expected/replay-I.json`.
+
+- The project has only 15 tasks, so its 95% intervals of the cost ratio may be too narrow. In a simulation with 12 tasks they held the true value about 90% of the time ([METHOD, section 8](METHOD.md#8-coverage-study)). 15 tasks weren't simulated.
+- The comparisons share the same placebo arms, so they aren't separate tests, and the share of them with a verdict is not an error rate.
 
 ## My own skills
 

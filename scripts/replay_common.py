@@ -23,7 +23,8 @@ def env_python(name):
 
 
 def clean_environment():
-    """The environment for a process that runs someone else's code: no tokens."""
+    """The environment for a process that runs someone else's code, without the GitHub, Anthropic and Hugging Face
+    tokens named here. Any other key stays."""
     return {k: v for k, v in os.environ.items()
             if k not in ("GH_TOKEN", "GITHUB_TOKEN", "ANTHROPIC_API_KEY", "HF_TOKEN")}
 

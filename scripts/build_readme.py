@@ -4,7 +4,7 @@ pictures of docs/METHOD.md, docs/S2.md and docs/DEVIATIONS.md between their figu
   uv run python -m scripts.build_readme [--public] [--check]
 
 A slot is `{{ path :: format }}`: the path starts with a file name in expected/ without .json (or `data`, counted from
-the data files, or `derived` and `second`, worked out from the results files) and goes down by keys and list positions, separated
+the data files, or `derived`, `second` and `counted`, worked out from the results files) and goes down by keys and list positions, separated
 by "/". `a + b` adds two paths. A slot that starts with @ is a block the code writes. --public leaves out
 docs/README.earlier.md; --check writes nothing and exits 1 when a page or picture differs from a fresh build.
 """
@@ -51,6 +51,18 @@ def derived():
                 openhands=sum(s["name"].startswith("openhands|") for s in core["setups"]),
                 recorded_gain=sum(float(s["c"]["reference"]["mean"]) for s in core["setups"])/len(rows),
                 widest_interval=max((m[2] - m[1])/2 for m in means.values()))
+
+
+def counted():
+    """Part H with every verdict counted once, where its results file averages over the pairs."""
+    out = {}
+    for name, rule in load("replay-H")["rules"].items():
+        if isinstance(rule, str):                        # a rule that cannot speak at this size
+            continue
+        resolved, verdicts = rule["draws"] - rule["unresolved"], rule["agrees"] + rule["opposite"]
+        need(verdicts == rule["helps"] + rule["harms"], "the counts of part H add up", (name, rule))
+        out[name] = dict(verdict_rate=verdicts/resolved, wrong_sign_share=rule["opposite"]/verdicts)
+    return out
 
 
 def second_derived():
@@ -176,6 +188,8 @@ def load(name):
         return data_counts()
     if name == "derived":
         return derived()
+    if name == "counted":
+        return counted()
     path = ROOT/"expected"/f"{name}.json"
     if not path.is_file():
         raise KeyError(f"no results file {name}.json")
@@ -273,7 +287,8 @@ def block(words, files, public):
                 "The recommendation changes when effects vary less or more between tasks.")
         return ("- Without the three tasks that an audit questioned ([limits](#limits)), the main comparison recommends "
                 f"{recommend}. False verdicts are {rate['false 3x3']} at 3 x 3 and {rate['false 9x1']} at 9 x 1, and "
-                f"correct ones {rate['correct 3x3']} and {rate['correct 9x1']}. {last}")
+                f"correct ones {rate['correct 3x3']} and {rate['correct 9x1']}. {last} The spread of the effects was "
+                "estimated again without the three tasks, so this check changes two things at once.")
     if name == "@outcome":
         outcome, follow = build_chart.outcome_sentences(core["summary"]["headline"]["main"])
         return " ".join([outcome, *follow])
@@ -358,8 +373,12 @@ def require_sentences(files):
         need(not loo[name]["differ"], "the recommendation stayed the same when any one was left out", loo[name]["differ"])
     disagreed = sum(r["spread_dependent"] for name in ("setups", "models") for r in loo[name]["runs"])
     need(disagreed == 2, "two side checks disagreed", disagreed)
-    matches = [resolve(f"replay-{p}/result", files) for p in "FGHI"]
-    need(all(m.startswith("match: ") for m in matches), "all four match", matches)
+    matches = [resolve(f"replay-{p}/result", files) for p in "FGI"]
+    need(all(m.startswith("match: ") for m in matches), "all three match", matches)
+    batches = resolve("replay-H/result", files)
+    need(batches == "match: input md5 as PREREG, 392 skill and setup pairs", "the right data file", batches)
+    few = [resolve(f"replay-H/rules/{r}|5/pairs_with_a_verdict", files) for r in ("paired_t", "dotnet")]
+    need(few == [41, 15], "only 41 and 15 of the 392 pairs", few)
     harmed = [t["task"] for part in core["summary"]["part_e"].values() for t in part["tasks"] if t["harm"]]
     need(not harmed, "we did not find significant harm", harmed)
     need(100*extra["widest_interval"] <= 0.2, "at most 0.2 points either way", 100*extra["widest_interval"])

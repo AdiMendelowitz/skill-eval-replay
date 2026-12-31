@@ -249,7 +249,7 @@ def any_difference(w, wo):
     return _verdict(total > 0, total < 0)
 
 
-# ---------------------------------------------------------------- paired t, tools/evalstats.py passrate_diff at 6612e34
+# ---------------------------------------------------------------- paired t, passrate_diff of tools/skill_eval_stats.py, at 6612e34 (then tools/evalstats.py)
 def t_bounds(w, wo, level=0.95):
     """lo, hi, defined. Zero spread of the task differences is tested on the integers."""
     t = _successes(w, wo)

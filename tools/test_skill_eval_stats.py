@@ -157,7 +157,8 @@ class ConfigParameters(unittest.TestCase):
 
 
 def reference_bca(Ca, Cb, Sa, Sb, B, seed, level=0.95):
-    """Slow loop implementation of method section 3, used as an independent reference."""
+    """Slow loop version of method section 3 for data where every resample has a success in both arms, used as an
+    independent reference."""
     T = len(Ca)
     theta = math.log((sum(Ca)/sum(Sa))/(sum(Cb)/sum(Sb)))
     rng = np.random.default_rng(seed)
